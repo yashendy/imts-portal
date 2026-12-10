@@ -1,5 +1,5 @@
 // ============================================================================
-// بوابة الطالب والشهادة الذكية - الصفوف الرابع والخامس والسادس الابتدائي
+// بوابة الطالب والشهادة العرضية بالخط اليدوي - الصفوف الرابع والخامس والسادس
 // معهد الدراسات الإدارية والفنية (I.M.T.S)
 // ============================================================================
 
@@ -43,6 +43,13 @@ function clearError() {
     errorBox.style.display = "none";
 }
 
+function formatStylizedInstituteTitle(name) {
+    if (!name || name.includes("معهد الدراسات الإدارية والفنية")) {
+        return "معـهـد الدراســات<br>الإداريـة والفنيــة";
+    }
+    return name;
+}
+
 async function initPortal() {
     const [cfg, allExams, mode] = await Promise.all([
         getPortalConfig(),
@@ -58,9 +65,10 @@ async function initPortal() {
     }
 
     document.getElementById("header-institute-name").textContent = portalConfig.settings.instituteName;
-    document.getElementById("cert-inst-name").textContent = portalConfig.settings.instituteName;
-    document.getElementById("cert-inst-short").textContent = portalConfig.settings.instituteShort || "I.M.T.S";
-    document.getElementById("cert-director-title").textContent = portalConfig.settings.directorTitle || "مديرة المعهد";
+    document.getElementById("cert-inst-name").innerHTML = formatStylizedInstituteTitle(portalConfig.settings.instituteName);
+    const shortRaw = portalConfig.settings.instituteShort || "I.M.T.S.";
+    document.getElementById("cert-inst-short").textContent = shortRaw.endsWith(".") ? shortRaw : `${shortRaw}.`;
+    document.getElementById("cert-director-title").textContent = `الإدارة / ${portalConfig.settings.directorTitle || "مديرة المعهد"}`;
 
     if (portalConfig.settings.requireStudentCode === false) {
         secretCodeField.style.display = "none";
@@ -137,6 +145,76 @@ inlineExamSelect.addEventListener("change", () => {
     }
 });
 
+function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+// مولد تباين بشري ثابت ومحدد (يجعل كل كلمة وكل رقم بزاوية وضغطة قلم طبيعية غير متكررة آلياً)
+function seededJitter(seedStr, step) {
+    let h = 2166136261 ^ step;
+    for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return ((h >>> 0) % 1000) / 1000; // 0.0 .. 0.999
+}
+
+function renderHandwrittenArabic(text, seedKey) {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    return words
+        .map((w, idx) => {
+            const r1 = seededJitter(seedKey, idx * 3 + 1);
+            const r2 = seededJitter(seedKey, idx * 3 + 2);
+            const r3 = seededJitter(seedKey, idx * 3 + 3);
+            const dy = ((r1 - 0.55) * 3.4).toFixed(2);     // -1.8px .. +1.5px
+            const rot = ((r2 - 0.55) * 3.8).toFixed(2);    // -2.1deg .. +1.7deg
+            const op = (0.9 + r3 * 0.09).toFixed(2);       // ضغطة الحبر
+            return `<span class="hand-word" style="transform: translateY(${dy}px) rotate(${rot}deg); opacity:${op};">${escapeHtml(w)}</span>`;
+        })
+        .join(" ");
+}
+
+function renderHandwrittenScore(val, cellIdx, seedKey, penClass = "", isTotal = false) {
+    const str = String(val ?? "");
+    const c1 = seededJitter(seedKey, cellIdx * 11 + 1);
+    const c2 = seededJitter(seedKey, cellIdx * 11 + 2);
+    const c3 = seededJitter(seedKey, cellIdx * 11 + 3);
+
+    const cellDx = ((c1 - 0.5) * 6).toFixed(1);       // إزاحة أفقية طبيعية داخل الخانة
+    const cellDy = ((c2 - 0.5) * 3).toFixed(1);       // إزاحة رأسية طبيعية
+    const cellRot = ((c3 - 0.52) * 6.4).toFixed(2);   // ميل طبيعي مختلف لكل خانة
+
+    if (str === "غ" || str === "—") {
+        return `<span class="hand-score-pen ${penClass}" style="transform: translate(${cellDx}px, ${cellDy}px) rotate(${cellRot}deg);">${escapeHtml(str)}</span>`;
+    }
+
+    const digitsHtml = [...str]
+        .map((ch, dIdx) => {
+            const d1 = seededJitter(seedKey, cellIdx * 31 + dIdx * 7 + 1);
+            const d2 = seededJitter(seedKey, cellIdx * 31 + dIdx * 7 + 2);
+            const d3 = seededJitter(seedKey, cellIdx * 31 + dIdx * 7 + 3);
+            const dy = ((d1 - 0.5) * 3.2).toFixed(2);
+            const rot = ((d2 - 0.5) * 7.5).toFixed(2);
+            const sc = (0.94 + d3 * 0.13).toFixed(2);
+            const mx = ((d1 - 0.45) * 1.4).toFixed(2);
+            return `<span class="hand-digit" style="transform: translateY(${dy}px) rotate(${rot}deg) scale(${sc}); margin: 0 ${mx}px;">${escapeHtml(ch)}</span>`;
+        })
+        .join("");
+
+    const underlineSvg = isTotal
+        ? `<svg class="total-pen-underline" viewBox="0 0 80 10" preserveAspectRatio="none" aria-hidden="true">
+               <path d="M3 4 Q 40 1.5, 77 3.5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" opacity="0.82"/>
+               <path d="M7 8.2 Q 42 6.2, 73 7.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"/>
+           </svg>`
+        : "";
+
+    const totalCls = isTotal ? "total-pen" : "";
+    return `<span class="hand-score-pen ${penClass} ${totalCls}" style="transform: translate(${cellDx}px, ${cellDy}px) rotate(${cellRot}deg);">${digitsHtml}${underlineSvg}</span>`;
+}
+
 function renderCertificateAndInsights(examId) {
     const exam = publishedExams.find((x) => x.id === examId) || publishedExams[0];
     const gradeMeta = getGradeMeta(activeStudent.gradeId);
@@ -147,43 +225,48 @@ function renderCertificateAndInsights(examId) {
         activeStudent.religionType
     );
     const examScores = activeStudentAllScores[exam.id] || {};
+    const seedBase = `${activeStudent.seatNumber}_${exam.id}`;
 
     document.getElementById("search-section").style.display = "none";
     document.getElementById("result-workspace").style.display = "block";
 
-    document.getElementById("cert-exam-title").textContent = `شهادة درجات ${exam.name} — العام الدراسي ${exam.academicYear}`;
-    document.getElementById("cert-stage-label").textContent = `المرحلة الابتدائية — المنهج المصري (${activeStudent.system === "لغات" ? "قسم اللغات" : "القسم العربي"})`;
+    // عناوين الشهادة المطابقة للصورة
+    document.getElementById("cert-exam-title").textContent = `شهادة درجات ${exam.name} ${exam.academicYear}`;
 
     const isFemale = activeStudent.gender === "أنثى";
-    document.getElementById("cert-name-label").textContent = isFemale ? "اسم الطالبة:" : "اسم الطالب:";
-    document.getElementById("cert-student-name").textContent = activeStudent.name;
-    document.getElementById("cert-seat-number").textContent = activeStudent.seatNumber;
-    document.getElementById("cert-grade-name").textContent = gradeMeta.name;
-    document.getElementById("cert-system-track").textContent = activeStudent.system === "لغات" ? "قسم اللغات (Languages)" : "القسم العربي";
+    document.getElementById("cert-name-label").textContent = isFemale ? "اسم الطالبة /" : "اسم الطالب /";
+    document.getElementById("cert-student-name").innerHTML = renderHandwrittenArabic(activeStudent.name, `${seedBase}_name`);
+    document.getElementById("cert-grade-name").innerHTML = renderHandwrittenArabic(gradeMeta.shortName, `${seedBase}_grade`);
+    document.getElementById("cert-system-track").innerHTML = renderHandwrittenArabic(activeStudent.system, `${seedBase}_sys`);
 
+    // بناء الجدول الأفقي المطابق لشهادة المعهد (من اليمين لليسار: المادة/الدرجات -> المواد -> المجموع في إطار مزدوج)
     const container = document.getElementById("cert-tables-container");
     const coreSubjects = subjects.filter((s) => s.inTotal);
-    const extraSubjects = subjects.filter((s) => !s.inTotal);
 
     let totalObtained = 0;
     let totalMax = 0;
+    let totalMin = 0;
     let failedCount = 0;
-    const fullMarkSubjects = [];
     const subjectResultsForCompass = [];
 
-    let coreRows = "";
-    coreSubjects.forEach((sub) => {
+    let subHeadersHtml = "";
+    let maxCellsHtml = "";
+    let minCellsHtml = "";
+    let studentHandCellsHtml = "";
+
+    coreSubjects.forEach((sub, idx) => {
         const rawVal = examScores[sub.code];
         const isAbsent = rawVal === "غ";
         const hasScore = rawVal !== undefined && rawVal !== null && rawVal !== "";
         const numScore = (!hasScore || isAbsent) ? 0 : Number(rawVal);
 
         totalMax += Number(sub.max);
+        totalMin += Number(sub.min);
         if (hasScore && !isAbsent) totalObtained += numScore;
 
         const isFail = hasScore && (isAbsent || numScore < Number(sub.min));
         if (isFail) failedCount++;
-        if (hasScore && !isAbsent && numScore >= Number(sub.max)) fullMarkSubjects.push(sub.displayName);
+        const isFull = hasScore && !isAbsent && numScore >= Number(sub.max);
 
         subjectResultsForCompass.push({
             code: sub.code,
@@ -193,93 +276,54 @@ function renderCertificateAndInsights(examId) {
             category: sub.category
         });
 
-        const pctSub = hasScore && !isAbsent ? Math.round((numScore / Number(sub.max)) * 100) : 0;
-        const app = !hasScore ? "لم يُرصد" : (isAbsent ? "غائب" : getGeneralAppreciation(pctSub).label);
-        const cellClass = isFail ? "score-fail" : (numScore >= Number(sub.max) ? "score-full" : "");
+        const penClass = isFail ? "fail-mark" : (isFull ? "full-mark" : "");
+        const displayScore = !hasScore ? "—" : (isAbsent ? "غ" : numScore);
 
-        coreRows += `
-            <tr>
-                <td class="subject-name-cell">${sub.displayName}</td>
-                <td>${sub.max}</td>
-                <td>${sub.min}</td>
-                <td class="${cellClass}">${!hasScore ? "—" : (isAbsent ? "غ" : numScore)}</td>
-                <td>${app}</td>
-            </tr>
-        `;
+        subHeadersHtml += `<th class="sub-col-head">${sub.displayName}</th>`;
+        maxCellsHtml += `<td>${sub.max}</td>`;
+        minCellsHtml += `<td>${sub.min}</td>`;
+        studentHandCellsHtml += `<td>${renderHandwrittenScore(displayScore, idx + 1, seedBase, penClass, false)}</td>`;
     });
 
-    const overallPct = totalMax > 0 ? Math.round((totalObtained / totalMax) * 1000) / 10 : 0;
-    const overallApp = getGeneralAppreciation(overallPct);
+    // إضافة عمود "المجموع" في أقصى اليسار بالإطار المزدوج المميز وشرطة القلم اليدوية
+    subHeadersHtml += `<th class="total-double-head">المجموع</th>`;
+    maxCellsHtml += `<td class="total-col-printed">${totalMax}</td>`;
+    minCellsHtml += `<td class="total-col-printed">${totalMin}</td>`;
+    studentHandCellsHtml += `<td>${renderHandwrittenScore(totalObtained, 99, seedBase, "", true)}</td>`;
 
-    let html = `
-        <div class="cert-section-heading">أولاً: المواد الأساسية المضافة للمجموع الكلي</div>
-        <div class="table-scroll-wrap">
-            <table class="official-grades-table">
-                <thead>
-                    <tr>
-                        <th style="text-align:right; padding-right:14px;">المادة الدراسية</th>
-                        <th>الدرجة الكبرى</th>
-                        <th>درجة النجاح</th>
-                        <th>درجة ${isFemale ? "الطالبة" : "الطالب"}</th>
-                        <th>التقدير</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${coreRows}
-                    <tr class="total-summary-row">
-                        <td class="subject-name-cell">المجموع الكلي والنسبة المئوية</td>
-                        <td>${totalMax}</td>
-                        <td>${totalMax / 2}</td>
-                        <td>${totalObtained} (${overallPct}%)</td>
-                        <td>${overallApp.label}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    const spanCols = coreSubjects.length + 1;
+
+    container.innerHTML = `
+        <table class="imts-horiz-table">
+            <thead>
+                <tr>
+                    <th rowspan="2" class="side-label-col">المادة / الدرجات</th>
+                    <th colspan="${spanCols}" class="subjects-top-banner">المواد</th>
+                </tr>
+                <tr>
+                    ${subHeadersHtml}
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="printed-max-row">
+                    <td class="side-label-col">الدرجة الكبرى</td>
+                    ${maxCellsHtml}
+                </tr>
+                <tr class="printed-min-row">
+                    <td class="side-label-col">الدرجة الصغرى</td>
+                    ${minCellsHtml}
+                </tr>
+                <tr class="student-hand-row">
+                    <td class="side-label-col">درجة ${isFemale ? "الطالبة" : "الطالب"}</td>
+                    ${studentHandCellsHtml}
+                </tr>
+            </tbody>
+        </table>
     `;
 
-    if (extraSubjects.length > 0) {
-        let extraRows = "";
-        extraSubjects.forEach((sub) => {
-            const rawVal = examScores[sub.code];
-            const isAbsent = rawVal === "غ";
-            const hasScore = rawVal !== undefined && rawVal !== null && rawVal !== "";
-            const numScore = (!hasScore || isAbsent) ? 0 : Number(rawVal);
-            const passed = hasScore && !isAbsent && numScore >= Number(sub.min);
-
-            extraRows += `
-                <tr>
-                    <td class="subject-name-cell">${sub.displayName}</td>
-                    <td>${sub.max}</td>
-                    <td>${sub.min}</td>
-                    <td>${!hasScore ? "—" : (isAbsent ? "غ" : numScore)}</td>
-                    <td>${!hasScore ? "لم يُرصد" : (isAbsent ? "غائب" : (passed ? "اجتاز بنجاح" : "يحتاج متابعة"))}</td>
-                </tr>
-            `;
-        });
-
-        html += `
-            <div class="cert-section-heading">ثانياً: أنشطة ومهارات غير مضافة للمجموع</div>
-            <div class="table-scroll-wrap">
-                <table class="official-grades-table">
-                    <thead>
-                        <tr>
-                            <th style="text-align:right; padding-right:14px;">المادة / النشاط</th>
-                            <th>الدرجة الكبرى</th>
-                            <th>درجة النجاح</th>
-                            <th>الدرجة</th>
-                            <th>الحالة</th>
-                        </tr>
-                    </thead>
-                    <tbody>${extraRows}</tbody>
-                </table>
-            </div>
-        `;
-    }
-
-    container.innerHTML = html;
-
-    // صياغة البيان الرسمي الختامي حسب النوع
+    // التقدير العام بخط اليد العربي (رقعة)
+    const overallPct = totalMax > 0 ? Math.round((totalObtained / totalMax) * 1000) / 10 : 0;
+    const overallApp = getGeneralAppreciation(overallPct);
     currentMaxTotal = totalMax || 140;
     currentPct = overallPct;
 
@@ -289,12 +333,11 @@ function renderCertificateAndInsights(examId) {
     const statementEl = document.getElementById("cert-final-statement");
 
     if (failedCount === 0 && overallPct >= 50) {
-        statementEl.textContent = `${noun}/ ${activeStudent.name} ${verbPass} ${exam.name} بنجاح ${verbGot} على تقدير عام: (${overallApp.label}) بنسبة ${overallPct}%`;
+        statementEl.textContent = `${noun} / ${activeStudent.name} — ${verbPass} الاختبارات بنجاح ${verbGot} على تقدير عام : (${overallApp.label} — ${overallPct}%)`;
     } else {
-        statementEl.textContent = `${noun}/ ${activeStudent.name} — النسبة الحالية ${overallPct}% (يوصى بمتابعة المواد الداعمة مع معلمي المعهد)`;
+        statementEl.textContent = `${noun} / ${activeStudent.name} — النسبة الحالية (${overallPct}%) • يوصى بمتابعة المواد الداعمة`;
     }
 
-    renderSmartHonors(exam.id, overallPct, fullMarkSubjects, coreSubjects);
     renderVerificationQR(activeStudent.seatNumber, exam.id, totalObtained);
     renderProgressHistory(coreSubjects);
     renderStrengthCompass(subjectResultsForCompass);
@@ -357,8 +400,8 @@ function renderVerificationQR(seatNumber, examId, totalObtained) {
     if (typeof QRCode !== "undefined") {
         new QRCode(qrBox, {
             text: verifyUrl,
-            width: 74,
-            height: 74,
+            width: 66,
+            height: 66,
             colorDark: "#0c4a6e",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M
@@ -475,11 +518,11 @@ document.getElementById("download-pdf-btn").addEventListener("click", async () =
 
     try {
         const opt = {
-            margin: [6, 6, 6, 6],
+            margin: [5, 5, 5, 5],
             filename: `IMTS_Certificate_${activeStudent?.seatNumber || "student"}.pdf`,
             image: { type: "jpeg", quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true },
-            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+            html2canvas: { scale: 2, useCORS: true, windowWidth: 1120 },
+            jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
         };
         await html2pdf().set(opt).from(el).save();
     } finally {

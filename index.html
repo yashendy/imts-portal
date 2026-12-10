@@ -7,11 +7,20 @@
     <title>بوابة النتائج والشهادات المعتمدة - معهد IMTS</title>
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Caveat:wght@600;700&family=Playpen+Sans+Arabic:wght@500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
+    <!-- فلتر محاكاة ملمس حبر القلم الطبيعي على الورق -->
+    <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+        <defs>
+            <filter id="pen-ink-texture" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" seed="7" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
 
     <header class="portal-topbar no-print">
         <div class="topbar-brand">
@@ -79,7 +88,7 @@
         <section id="result-workspace" style="display: none;">
             <div class="cert-toolbar no-print">
                 <div class="toolbar-group">
-                    <button type="button" id="download-pdf-btn" class="btn-tool btn-pdf">📥 تحميل الشهادة PDF</button>
+                    <button type="button" id="download-pdf-btn" class="btn-tool btn-pdf">📥 تحميل الشهادة PDF (عرضية)</button>
                     <button type="button" id="print-cert-btn" class="btn-tool btn-print">🖨️ طباعة الشهادة</button>
                 </div>
                 <div class="toolbar-group">
@@ -88,51 +97,87 @@
                 </div>
             </div>
 
-            <!-- ورقة الشهادة الرسمية -->
-            <div id="official-certificate-paper" class="certificate-paper">
-                <div class="cert-frame-outer">
-                    <div class="cert-header">
-                        <div class="cert-logo-box">
-                            <img src="logo.png" alt="شعار المعهد" class="cert-logo-img">
-                        </div>
-                        <div class="cert-title-center">
-                            <h2 class="cert-institute-title" id="cert-inst-name">معهد الدراسات الإدارية والفنية</h2>
-                            <div class="cert-exam-subtitle" id="cert-exam-title">شهادة درجات الفصل الدراسي الثاني 2025-2026</div>
-                            <div class="cert-stage-caption" id="cert-stage-label">المرحلة الابتدائية — المنهج المصري المعتمد</div>
-                        </div>
-                        <div class="cert-emblem-right">
-                            <span class="cert-acronym" id="cert-inst-short">I.M.T.S</span>
-                        </div>
-                    </div>
+            <!-- ورقة الشهادة العرضية المطابقة لتصميم معهد IMTS بالألوان والخط اليدوي -->
+            <div class="certificate-scroll-viewport">
+                <div id="official-certificate-paper" class="imts-landscape-cert">
+                    <!-- الشريط الزخرفي الملون يمين ويسار الشهادة -->
+                    <div class="cert-kids-strip strip-right" aria-hidden="true"></div>
+                    <div class="cert-kids-strip strip-left" aria-hidden="true"></div>
 
-                    <div class="cert-student-meta">
-                        <div class="meta-item"><strong id="cert-name-label">اسم الطالب:</strong> <span id="cert-student-name"></span></div>
-                        <div class="meta-item"><strong>رقم الجلوس:</strong> <span id="cert-seat-number"></span></div>
-                        <div class="meta-item"><strong>الصف الدراسي:</strong> <span id="cert-grade-name"></span></div>
-                        <div class="meta-item"><strong>القسم التعليمي:</strong> <span id="cert-system-track"></span></div>
-                    </div>
+                    <!-- زخارف الزوايا الملونة اللطيفة -->
+                    <div class="corner-flower flower-top-right" aria-hidden="true">✿</div>
+                    <div class="corner-flower flower-bottom-right" aria-hidden="true">❀</div>
+                    <div class="corner-flower flower-bottom-left" aria-hidden="true">✿</div>
 
-                    <!-- جداول درجات الطالب -->
-                    <div id="cert-tables-container"></div>
+                    <div class="imts-cert-inner">
+                        <!-- الهيدر الثلاثي: يمين I.M.T.S. | وسط اسم المعهد | يسار الشعار الدائري -->
+                        <div class="imts-top-header">
+                            <div class="imts-wordmark-right">
+                                <span class="imts-slanted-logo" id="cert-inst-short">I.M.T.S.</span>
+                            </div>
 
-                    <!-- البيان الختامي والأوسمة -->
-                    <div class="cert-statement-banner" id="cert-final-statement"></div>
-                    <div class="cert-honors-strip" id="cert-honors-strip"></div>
+                            <div class="imts-center-heading">
+                                <h2 class="imts-kufi-title" id="cert-inst-name">
+                                    معـهـد الدراســات<br>الإداريـة والفنيــة
+                                </h2>
+                                <div class="imts-heading-divider"></div>
+                                <div class="imts-exam-line" id="cert-exam-title">شهادة درجات الفصل الدراسي الثاني 2025-2026</div>
+                            </div>
 
-                    <!-- تذييل الشهادة: رمز التحقق QR + التوقيع الرسمي -->
-                    <div class="cert-footer-grid">
-                        <div class="qr-verify-block">
-                            <div id="cert-qr-box" class="qr-canvas-box" aria-label="رمز التحقق من صحة الشهادة"></div>
-                            <div class="qr-verify-text">
-                                <strong>شهادة إلكترونية معتمدة وموثقة</strong><br>
-                                امسح رمز QR بالموبايل للتحقق الرسمي من صحة الشهادة<br>
-                                كود التوثيق: <span class="qr-code-serial" id="cert-verify-code"></span>
+                            <div class="imts-seal-left">
+                                <div class="seal-ring">
+                                    <img src="logo.png" alt="شعار المعهد" class="imts-seal-img">
+                                </div>
                             </div>
                         </div>
 
-                        <div class="signature-block">
-                            <p class="signature-title" id="cert-director-title">مديرة المعهد</p>
-                            <img src="signature.png" alt="توقيع مديرة المعهد" class="signature-img">
+                        <!-- سطر بيانات الطالب بالنقاط والخط اليدوي (رقعة) -->
+                        <div class="imts-handwritten-info-bar">
+                            <div class="info-segment">
+                                <span class="printed-label" id="cert-name-label">اسم الطالب /</span>
+                                <span class="dotted-slot slot-name"><span class="hand-ink-ar" id="cert-student-name"></span></span>
+                            </div>
+                            <div class="info-segment">
+                                <span class="printed-label">الصف :</span>
+                                <span class="dotted-slot slot-grade"><span class="hand-ink-ar" id="cert-grade-name"></span></span>
+                                <span class="printed-label">(الابتدائي)</span>
+                            </div>
+                            <div class="info-segment">
+                                <span class="printed-label">الشعبة :</span>
+                                <span class="dotted-slot slot-sys"><span class="hand-ink-ar" id="cert-system-track"></span></span>
+                            </div>
+                        </div>
+
+                        <!-- الجدول الأفقي الرسمي للمواد والمجموع والدرجات بخط اليد -->
+                        <div id="cert-tables-container" class="imts-horizontal-table-wrap"></div>
+
+                        <!-- سطر التقدير العام بخط اليد -->
+                        <div class="imts-statement-and-honors">
+                            <div class="hand-statement-line" id="cert-final-statement"></div>
+                        </div>
+
+                        <!-- التذييل: يمين QR التحقق | يسار ختم المعهد المستطيل المائل والإدارة والتوقيع -->
+                        <div class="imts-bottom-footer">
+                            <div class="qr-verify-block">
+                                <div id="cert-qr-box" class="qr-canvas-box" aria-label="رمز التحقق من صحة الشهادة"></div>
+                                <div class="qr-verify-text">
+                                    <strong>شهادة إلكترونية موثقة</strong><br>
+                                    امسح الرمز للتحقق الرسمي<br>
+                                    <span class="qr-code-serial" id="cert-verify-code"></span>
+                                </div>
+                            </div>
+
+                            <div class="imts-stamp-signature-area">
+                                <!-- الختم المستطيل المائل المطابق للصورة -->
+                                <div class="tilted-institute-stamp" aria-hidden="true">
+                                    <span>معهد الدراسات الإدارية والفنية</span>
+                                    <small>شؤون الطلاب والامتحانات</small>
+                                </div>
+                                <div class="admin-sign-col">
+                                    <p class="admin-sign-label" id="cert-director-title">الإدارة / مديرة المعهد</p>
+                                    <img src="signature.png" alt="توقيع مديرة المعهد" class="signature-img">
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
