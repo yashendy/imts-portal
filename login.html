@@ -3,150 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دخول الإدارة - معهد IMTS</title>
-    <!-- استدعاء الخطوط -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #2c3e50;
-            --accent: #B3393E;
-            --bg: #F4F7F9;
-        }
-
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .login-card {
-            background: #fff;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 100%;
-            max-width: 400px;
-            border-top: 5px solid var(--accent);
-        }
-
-        .login-card h2 {
-            font-family: 'Amiri', serif;
-            color: var(--primary);
-            font-size: 28px;
-            margin-bottom: 30px;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-            text-align: right;
-        }
-
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #555;
-        }
-
-        .input-group input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-
-        .input-group input:focus {
-            border-color: var(--primary);
-            outline: none;
-        }
-
-        button {
-            background: linear-gradient(to bottom, var(--accent), #9c2e32);
-            color: #fff;
-            border: none;
-            padding: 15px;
-            width: 100%;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #6e1f22;
-            transition: all 0.1s ease;
-        }
-
-        button:active {
-            box-shadow: 0 0 0 #6e1f22;
-            transform: translateY(4px);
-        }
-
-        #login-error {
-            color: var(--accent);
-            margin-top: 15px;
-            font-weight: bold;
-            min-height: 20px;
-        }
-    </style>
+    <meta name="description" content="بوابة الدخول الموحدة للإدارة والمعلمين بمعهد الدراسات الإدارية والفنية IMTS.">
+    <title>دخول الكادر التعليمي والإدارة - معهد IMTS</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-    <div class="login-card">
-        <h2>تسجيل دخول الإدارة</h2>
-                
-        <div class="input-group">
-            <label>البريد الإلكتروني</label>
-            <input type="email" id="email" placeholder="example@imts.com">
+    <header class="portal-topbar">
+        <div class="topbar-brand">
+            <img src="logo.png" alt="شعار معهد IMTS" class="topbar-logo">
+            <div class="topbar-title-group">
+                <span class="topbar-name">معهد الدراسات الإدارية والفنية</span>
+                <span class="topbar-sub">بوابة الإدارة وهيئة التدريس (الصفوف الرابع والخامس والسادس)</span>
+            </div>
         </div>
-
-        <div class="input-group">
-            <label>كلمة المرور</label>
-            <input type="password" id="password" placeholder="••••••••">
+        <div class="topbar-actions">
+            <a href="index.html" class="staff-portal-link">بوابة نتائج الطلاب</a>
         </div>
+    </header>
 
-        <button id="login-btn">دخول لوحة التحكم</button>
-        <a href="index.html" class="back-home-btn">العودة للصفحة الرئيسية</a>
-        
-        <p id="login-error"></p>
-    </div>
+    <main class="portal-main">
+        <section class="search-hero-card" style="max-width:475px;">
+            <div class="search-hero-header">
+                <img src="logo.png" alt="شعار المعهد" class="search-hero-logo">
+                <h1>تسجيل دخول الإدارة والمعلمين</h1>
+                <p>يتم توجيهك تلقائياً للوحة الإدارة أو لوحة رصد المعلم حسب صلاحية حسابك</p>
+            </div>
+
+            <form id="staff-login-form">
+                <div class="form-field">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-control" placeholder="name@imts.edu.eg" dir="ltr" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" dir="ltr" required>
+                </div>
+
+                <button type="submit" id="login-btn" class="btn-primary-action">دخول لوحة العمل</button>
+                <div id="login-error" class="search-error-box" role="alert"></div>
+            </form>
+
+            <!-- دخول سريع للتجربة في الوضع المحلي -->
+            <div class="demo-samples-box" id="staff-demo-box">
+                <div class="demo-samples-title">دخول سريع لتجربة المستويات والصلاحيات:</div>
+                <div class="demo-chips">
+                    <button type="button" class="demo-chip" data-email="admin@imts.edu.eg" data-pass="admin123">الإدارة (كامل الصلاحيات)</button>
+                    <button type="button" class="demo-chip" data-email="math@imts.edu.eg" data-pass="123456">معلم الرياضيات & ICT</button>
+                    <button type="button" class="demo-chip" data-email="arabic@imts.edu.eg" data-pass="123456">معلمة العربي والدراسات</button>
+                    <button type="button" class="demo-chip" data-email="english@imts.edu.eg" data-pass="123456">معلمة English & Science</button>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script type="module">
-        import { auth } from "./firebase-config.js";
-        import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+        import { loginStaff, getCurrentStaffSession, getConnectionMode } from "./js/db-service.js";
 
-        const loginBtn = document.getElementById("login-btn");
+        const existing = getCurrentStaffSession();
+        if (existing) {
+            window.location.href = existing.role === "admin" ? "admin.html" : "teacher.html";
+        }
+
+        getConnectionMode().then((mode) => {
+            if (mode === "supabase") {
+                document.getElementById("staff-demo-box").style.display = "none";
+            }
+        });
+
+        const form = document.getElementById("staff-login-form");
         const emailInput = document.getElementById("email");
         const passInput = document.getElementById("password");
-        const errorMsg = document.getElementById("login-error");
+        const loginBtn = document.getElementById("login-btn");
+        const errBox = document.getElementById("login-error");
 
-        loginBtn.addEventListener("click", async () => {
-            const email = emailInput.value.trim();
-            const password = passInput.value.trim();
+        document.querySelectorAll(".demo-chip").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                emailInput.value = btn.dataset.email;
+                passInput.value = btn.dataset.pass;
+                form.requestSubmit();
+            });
+        });
 
-            if (!email || !password) {
-                errorMsg.innerText = "يرجى إدخال البيانات كاملة";
-                return;
-            }
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            errBox.style.display = "none";
+            loginBtn.disabled = true;
+            loginBtn.textContent = "جاري التحقق من الصلاحيات...";
 
             try {
-                loginBtn.disabled = true;
-                loginBtn.innerText = "جاري التحقق...";
-                
-                await signInWithEmailAndPassword(auth, email, password);
-                window.location.href = "admin.html"; 
-                
-            } catch (error) {
-                console.error(error);
-                errorMsg.innerText = "بيانات الدخول غير صحيحة";
+                const user = await loginStaff(emailInput.value, passInput.value);
+                window.location.href = user.role === "admin" ? "admin.html" : "teacher.html";
+            } catch (err) {
+                errBox.textContent = err.message || "تعذر تسجيل الدخول";
+                errBox.style.display = "block";
                 loginBtn.disabled = false;
-                loginBtn.innerText = "دخول لوحة التحكم";
+                loginBtn.textContent = "دخول لوحة العمل";
             }
         });
     </script>

@@ -3,68 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة نتائج معهد IMTS</title>
+    <meta name="description" content="البوابة الإلكترونية الرسمية لنتائج وشهادات طلاب معهد الدراسات الإدارية والفنية IMTS للصفوف الرابع والخامس والسادس الابتدائي (عربي ولغات).">
+    <title>بوابة النتائج والشهادات المعتمدة - معهد IMTS</title>
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-    <!-- تم إضافة no-print هنا ليختفي عند الطباعة -->
-    <div class="admin-login-link no-print">
-        <a href="login.html" class="admin-btn-small">دخول الإدارة</a>
-    </div>
 
-    <div id="search-section" class="search-container">
-        <h2 class="title-diwani">استعلام نتائج معهد IMTS</h2>
-        <input type="text" id="student-id-input" placeholder="أدخل رقم الجلوس">
-        <button id="search-btn">عرض الشهادة الرسمية</button>
-    </div>
-
-    <div id="certificate-section" class="certificate-wrapper" style="display: none;">
-        <div class="close-cert-container no-print">
-            <button id="close-cert-btn" class="close-btn">× إغلاق الشهادة والعودة للبحث</button>
+    <header class="portal-topbar no-print">
+        <div class="topbar-brand">
+            <img src="logo.png" alt="شعار معهد IMTS" class="topbar-logo">
+            <div class="topbar-title-group">
+                <span class="topbar-name" id="header-institute-name">معهد الدراسات الإدارية والفنية</span>
+                <span class="topbar-sub">بوابة الشهادات والتقييم الذكي — الصفوف الرابع والخامس والسادس الابتدائي (عربي / لغات)</span>
+            </div>
         </div>
+        <div class="topbar-actions">
+            <a href="verify.html" class="staff-portal-link">التحقق من شهادة</a>
+            <a href="login.html" class="staff-portal-link" id="staff-login-nav">دخول المعلمين والإدارة</a>
+        </div>
+    </header>
 
-        <div class="cert-border">
-            <div class="cert-header">
-                <div class="header-logo-left">
-                    <img src="logo.png" alt="شعار" class="logo-img">
-                </div>
-                <div class="header-text-center">
-                    <h1 class="main-title">معهد الدراسات الإدارية والفنية</h1>
-                    <h2 class="sub-title">شهادة درجات الفصل الدراسي الثاني 2025-2026</h2>
-                </div>
-                <div class="header-logo-right">
-                    <h2 class="logo-text">I.M.T.S</h2>
+    <main class="portal-main">
+        <!-- شاشة استعلام الطالب -->
+        <section id="search-section" class="search-hero-card no-print">
+            <div class="search-hero-header">
+                <img src="logo.png" alt="شعار المعهد" class="search-hero-logo">
+                <h1>استعلام نتائج وشهادات الطلاب</h1>
+                <p>استعرض درجات الاختبارات وحمّل الشهادة الرسمية المعتمدة بصيغة PDF</p>
+                <div class="stages-ribbon">
+                    <span class="stage-tag g4">الصف الرابع الابتدائي</span>
+                    <span class="stage-tag g5">الصف الخامس الابتدائي</span>
+                    <span class="stage-tag g6">الصف السادس الابتدائي</span>
                 </div>
             </div>
 
-            <div class="student-info-row">
-                <p><span id="cert-name-label"><strong>اسم الطالب:</strong></span> <span id="cert-name"></span></p>
-                <p><strong>الصف:</strong> <span id="cert-level"></span></p>
-                <p><strong>الشعبة:</strong> <span id="cert-system"></span></p>
-                <p><strong>رقم الجلوس:</strong> <span id="cert-id"></span></p>
+            <form id="student-search-form">
+                <div class="form-field">
+                    <label for="exam-select">الفترة الامتحانية / الاختبار</label>
+                    <select id="exam-select" class="form-control" required></select>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-field">
+                        <label for="student-id-input">رقم الجلوس</label>
+                        <input type="text" id="student-id-input" class="form-control" placeholder="مثال: 501" required>
+                    </div>
+                    <div class="form-field" id="secret-code-field">
+                        <label for="student-code-input">كود الطالب السري</label>
+                        <input type="password" id="student-code-input" class="form-control" placeholder="مثال: 5010">
+                    </div>
+                </div>
+
+                <button type="submit" id="search-btn" class="btn-primary-action">عرض وتحميل الشهادة الرسمية</button>
+                <div id="search-error" class="search-error-box" role="alert"></div>
+            </form>
+
+            <!-- نماذج سريعة للمعاينة للصفوف الرابع والخامس والسادس -->
+            <div class="demo-samples-box" id="demo-samples-box">
+                <div class="demo-samples-title">نماذج سريعة لتجربة الشهادات (عربي ولغات):</div>
+                <div class="demo-chips">
+                    <button type="button" class="demo-chip" data-seat="401" data-code="4010">٤ ابتدائي عربي (401)</button>
+                    <button type="button" class="demo-chip" data-seat="402" data-code="4020">٤ ابتدائي لغات (402)</button>
+                    <button type="button" class="demo-chip" data-seat="501" data-code="5010">٥ ابتدائي لغات — وسام التطور (501)</button>
+                    <button type="button" class="demo-chip" data-seat="601" data-code="6010">٦ ابتدائي عربي (601)</button>
+                    <button type="button" class="demo-chip" data-seat="602" data-code="6020">٦ ابتدائي لغات (602)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الشهادة الرسمية والتحليلات الذكية -->
+        <section id="result-workspace" style="display: none;">
+            <div class="cert-toolbar no-print">
+                <div class="toolbar-group">
+                    <button type="button" id="download-pdf-btn" class="btn-tool btn-pdf">📥 تحميل الشهادة PDF</button>
+                    <button type="button" id="print-cert-btn" class="btn-tool btn-print">🖨️ طباعة الشهادة</button>
+                </div>
+                <div class="toolbar-group">
+                    <select id="switch-exam-inline" class="form-control" style="width: auto; padding: 8px 14px;" aria-label="تبديل الاختبار"></select>
+                    <button type="button" id="close-cert-btn" class="btn-tool btn-back">× عودة للبحث</button>
+                </div>
             </div>
 
-            <div class="main-content">
-                <table id="grades-table-main" class="grades-table-horizontal">
-                    <!-- سيتم توليده عبر student.js -->
-                </table>
-            </div>
+            <!-- ورقة الشهادة الرسمية -->
+            <div id="official-certificate-paper" class="certificate-paper">
+                <div class="cert-frame-outer">
+                    <div class="cert-header">
+                        <div class="cert-logo-box">
+                            <img src="logo.png" alt="شعار المعهد" class="cert-logo-img">
+                        </div>
+                        <div class="cert-title-center">
+                            <h2 class="cert-institute-title" id="cert-inst-name">معهد الدراسات الإدارية والفنية</h2>
+                            <div class="cert-exam-subtitle" id="cert-exam-title">شهادة درجات الفصل الدراسي الثاني 2025-2026</div>
+                            <div class="cert-stage-caption" id="cert-stage-label">المرحلة الابتدائية — المنهج المصري المعتمد</div>
+                        </div>
+                        <div class="cert-emblem-right">
+                            <span class="cert-acronym" id="cert-inst-short">I.M.T.S</span>
+                        </div>
+                    </div>
 
-            <div class="cert-footer">
-                <div class="result-statement" id="statement"></div>
-                <div class="signature-section">
-                    <div class="signature-box">
-                        <p>مديرة المعهد</p>
-                        <img src="signature.png" class="signature-img">
+                    <div class="cert-student-meta">
+                        <div class="meta-item"><strong id="cert-name-label">اسم الطالب:</strong> <span id="cert-student-name"></span></div>
+                        <div class="meta-item"><strong>رقم الجلوس:</strong> <span id="cert-seat-number"></span></div>
+                        <div class="meta-item"><strong>الصف الدراسي:</strong> <span id="cert-grade-name"></span></div>
+                        <div class="meta-item"><strong>القسم التعليمي:</strong> <span id="cert-system-track"></span></div>
+                    </div>
+
+                    <!-- جداول درجات الطالب -->
+                    <div id="cert-tables-container"></div>
+
+                    <!-- البيان الختامي والأوسمة -->
+                    <div class="cert-statement-banner" id="cert-final-statement"></div>
+                    <div class="cert-honors-strip" id="cert-honors-strip"></div>
+
+                    <!-- تذييل الشهادة: رمز التحقق QR + التوقيع الرسمي -->
+                    <div class="cert-footer-grid">
+                        <div class="qr-verify-block">
+                            <div id="cert-qr-box" class="qr-canvas-box" aria-label="رمز التحقق من صحة الشهادة"></div>
+                            <div class="qr-verify-text">
+                                <strong>شهادة إلكترونية معتمدة وموثقة</strong><br>
+                                امسح رمز QR بالموبايل للتحقق الرسمي من صحة الشهادة<br>
+                                كود التوثيق: <span class="qr-code-serial" id="cert-verify-code"></span>
+                            </div>
+                        </div>
+
+                        <div class="signature-block">
+                            <p class="signature-title" id="cert-director-title">مديرة المعهد</p>
+                            <img src="signature.png" alt="توقيع مديرة المعهد" class="signature-img">
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <button id="print-btn" class="main-btn-print no-print">طباعة الشهادة الآن</button>
-        </div>
-    </div>
+            <!-- الإضافات الذكية خارج الصندوق (تختفي عند الطباعة الرسمية) -->
+            <div class="smart-insights-section no-print" id="smart-insights-section">
+                <div class="insights-header">
+                    <h2>لوحة التحليل البصري وبوصلة التميز الأكاديمي</h2>
+                    <p>قراءة ذكية لمستوى الطالب وتطوره الشهري وأدوات التخطيط للاختبارات القادمة (تظهر على الموقع فقط ولا تُطبع مع الشهادة الرسمية)</p>
+                </div>
 
-    <script type="module" src="student.js?v=1.4"></script>
+                <div class="insights-grid">
+                    <!-- 1. مسار تطور المستوى عبر الشهور والاختبارات -->
+                    <div class="insight-card">
+                        <h3>مسار تطور المستوى عبر الاختبارات</h3>
+                        <div id="exam-history-bars" class="progress-bars-list"></div>
+                    </div>
+
+                    <!-- 2. بوصلة نقاط القوة والتميز (للصفوف 4 و 5 و 6) -->
+                    <div class="insight-card" id="strength-compass-card">
+                        <h3>بوصلة نقاط القوة والتميز للطالب</h3>
+                        <div class="advisor-recommendation">
+                            <span style="font-size:0.8rem; color:var(--ink-mid);">البصمة الأكاديمية للطالب:</span>
+                            <span class="advisor-track-name" id="compass-profile-title"></span>
+                            <div id="compass-advice-text" style="font-size:0.86rem; color:var(--ink-dark);"></div>
+                        </div>
+                        <div class="compass-highlights">
+                            <div class="compass-mini-box">
+                                <span style="color:var(--emerald); font-weight:700; display:block;">★ نقطة التميز الأعلى:</span>
+                                <strong id="compass-best-sub"></strong>
+                            </div>
+                            <div class="compass-mini-box">
+                                <span style="color:var(--gold-warm); font-weight:700; display:block;">🎯 أولوية التركيز القادمة:</span>
+                                <strong id="compass-focus-sub"></strong>
+                            </div>
+                        </div>
+                        <div id="compass-metrics-bars" class="progress-bars-list"></div>
+                    </div>
+
+                    <!-- 3. محاكي الهدف (محتاج أجيب كام؟) -->
+                    <div class="insight-card" id="target-simulator-card">
+                        <h3>محاكي الهدف ("محتاج أجيب كام الاختبار الجاي؟")</h3>
+                        <p style="font-size:0.85rem; color:var(--ink-mid); margin:0 0 10px;">
+                            حرّك المؤشر لتحديد النسبة التراكمية التي تطمح لتحقيقها ومعرفة الدرجة المطلوبة:
+                        </p>
+                        <div class="simulator-slider-wrap">
+                            <div class="progress-row-label">
+                                <span>الهدف المطلوب:</span>
+                                <strong id="target-pct-display" style="color:var(--ocean-blue); font-size:1.05rem;">92%</strong>
+                            </div>
+                            <input type="range" id="target-pct-slider" class="simulator-slider" min="60" max="100" value="92">
+                        </div>
+                        <div id="simulator-output" class="simulator-result-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/student-app.js"></script>
 </body>
 </html>
