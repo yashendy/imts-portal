@@ -30,7 +30,7 @@ export function render(r,slip,cert){
  <div class="sum"><div class="n">${c.got} <small>/ ${c.max}</small></div><div class="g"><b>${!done?'غير مكتملة':c.low.length?'يحتاج متابعة':c.label}</b><span>${c.pct}%</span></div></div>
  <table class="marks"><tbody>${c.rows.map(x=>`<tr class="${x.low?'low':x.full?'full':''}"><th scope="row">${x.name}${x.abs?'<small>غائب</small>':x.low?`<small>أقل من ${x.min}</small>`:''}</th><td class="bar"><div class="track"><i style="width:${x.n/x.max*100}%"></i></div></td><td class="v"><b>${x.show}</b> <span>/ ${x.max}</span></td></tr>`).join('')}</tbody></table>
  <p class="note">${say}</p>`;
- const q=qrcode(0,'M');q.addData(SITE+'?seat='+r.seat);q.make();
+ const q=qrcode(0,'M');q.addData(SITE+'?pdf='+r.seat);q.make();
  const row=(cls,h,f,t)=>`<tr class="${cls}"><th class="h">${h}</th>${c.rows.map(f).join('')}<td class="tot">${t}</td></tr>`;
  cert.innerHTML=`<div class="kids r"></div><div class="kids l"></div>
  <div class="top"><div class="w">I.M.T.S.</div><div class="t"><b>معهد الدراسات الإدارية والفنية</b><span>شهادة درجات ${EXAM} <bdi dir="rtl">${YEAR}</bdi></span></div><img src="logo.png" alt=""></div>
@@ -38,7 +38,7 @@ export function render(r,slip,cert){
  <table><thead><tr><th class="h">المادة</th>${c.rows.map(x=>`<th>${x.name}</th>`).join('')}<th class="tot">المجموع</th></tr></thead><tbody>
  ${row('','الدرجة الكبرى',x=>`<td>${x.max}</td>`,c.max)}${row('','الدرجة الصغرى',x=>`<td>${x.min}</td>`,c.min)}${row('got','درجة '+st,x=>`<td class="${x.low?'lo':''}">${x.show}</td>`,c.got)}</tbody></table>
  <div class="say">${say}${done?` (<bdi dir="ltr">${c.pct}%</bdi>)`:''}</div>
- <div class="foot"><div class="qr">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}<div><b>للتأكد من الشهادة</b><br>صوّر الرمز وقارن الدرجات</div></div><div class="slot">مكان ختم المعهد</div><div class="sign"><b>مديرة المعهد</b><img src="signature.png" alt="توقيع مديرة المعهد"></div></div>`;
+ <div class="foot"><div class="qr">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}<div><b>الشهادة PDF</b><br>صوّر الرمز للطباعة أو التأكد</div></div><div class="slot">مكان ختم المعهد</div><div class="sign"><b>مديرة المعهد</b><img src="signature.png" alt="توقيع مديرة المعهد"></div></div>`;
  return done;
 }
 export function fitCert(c,f){if(!f.clientWidth)return;const k=f.clientWidth/c.offsetWidth;c.style.transform=`scale(${k})`;f.style.height=c.offsetHeight*k+'px';}

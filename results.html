@@ -27,6 +27,8 @@ main{max-width:600px;margin:0 auto;padding:28px 16px 40px}
 .err{min-height:28px;margin-top:10px;color:var(--red);font-weight:700}
 .acts{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0;background:var(--bg)}
 .acts .btn:first-child{flex:1}
+.pdf{text-align:center;padding-top:14vh}.pdf h1{font-size:24px;line-height:1.5;margin:14px 0 4px;color:var(--blue)}.pdf p{margin:0 0 20px;color:var(--mid)}.pdf img{width:96px}.pdf .btn{display:grid;place-items:center;width:100%;margin-top:12px;text-decoration:none}
+.off{position:fixed;top:0;left:0;width:287mm;opacity:0;pointer-events:none;z-index:-1}
 .prev h3{margin:20px 0 8px;font-size:17px}
 @page{size:A4 landscape;margin:5mm}
 @media (prefers-reduced-motion:no-preference){.track i{animation:g .5s ease-out}@keyframes g{from{width:0}}}
@@ -49,6 +51,14 @@ main{max-width:600px;margin:0 auto;padding:28px 16px 40px}
   <button class="btn" id="go">اعرض النتيجة</button>
   <div class="err" id="err" role="alert"></div>
 </form>
+<section class="pdf" id="pdf" hidden>
+  <img src="logo.png" alt="شعار المعهد">
+  <h1 id="ph" role="status">بنجهّز الشهادة…</h1>
+  <p id="pt">ثواني وملف PDF هيفتح.</p>
+  <a class="btn" id="popen" hidden>افتح ملف الشهادة PDF</a>
+  <button class="btn" id="pagain" hidden>جرّب تاني</button>
+  <button class="btn quiet" id="pshow" hidden>اعرض النتيجة على الشاشة</button>
+</section>
 <section id="result" hidden>
   <div class="slip" id="slip"></div>
   <div class="acts"><button class="btn" id="print">اطبع أو احفظ PDF</button><button class="btn quiet" id="back">رقم تاني</button></div>
@@ -84,7 +94,24 @@ async function look(raw){
 $('search').onsubmit=e=>{e.preventDefault();look($('seat').value)};
 $('back').onclick=()=>{$('result').hidden=true;$('search').hidden=false;$('seat').value='';$('seat').focus()};
 $('print').onclick=()=>window.print();
-const linked=new URLSearchParams(location.search).get('seat');if(linked){$('seat').value=digits(linked);look(linked)}
+// ===== رمز QR على الشهادة: يجهّز ملف PDF ويفتحه مباشرة =====
+async function openPdf(raw){
+ const seat=digits(raw),stop=(h,t,again)=>{$('ph').textContent=h;$('pt').textContent=t;$('pagain').hidden=!again;$('pshow').hidden=false};
+ $('search').hidden=$('result').hidden=true;$('pdf').hidden=false;$('popen').hidden=$('pagain').hidden=$('pshow').hidden=true;
+ $('ph').textContent='بنجهّز الشهادة…';$('pt').textContent='ثواني وملف PDF هيفتح.';
+ $('pagain').onclick=()=>openPdf(raw);$('pshow').onclick=()=>{$('pdf').hidden=true;$('search').hidden=false;$('seat').value=seat;look(seat)};
+ let r;try{r=seat&&await getResult(seat)}catch(e){console.error(e);return stop('الشهادة ما اتحمّلتش','راجع الإنترنت وجرّب تاني.',true)}
+ if(!r){stop('مفيش نتيجة منشورة للرقم ده','راجع الرقم أو اسأل إدارة المعهد.');$('pshow').hidden=true;return}
+ const box=document.createElement('div'),cert=document.createElement('div');box.className='off';box.setAttribute('aria-hidden','true');cert.className='cert';box.append(cert);document.body.append(box);
+ try{
+  if(!render(r,document.createElement('div'),cert))return stop('الشهادة لسه مش مكتملة','فيه درجات ناقصة. اسأل إدارة المعهد.');
+  const {certPdf}=await import('./results-pdf.js'),file=await certPdf(cert,`شهادة ${r.name} ${r.seat}`),url=URL.createObjectURL(file);
+  $('popen').href=url;$('popen').hidden=false;$('pshow').hidden=false;$('ph').textContent='الشهادة جاهزة';$('pt').textContent='لو الملف ما فتحش لوحده، دوس على الزر.';
+  location.assign(url);
+ }catch(e){console.error(e);stop('ملف PDF ما اتجهّزش','راجع الإنترنت وجرّب تاني، أو اعرض النتيجة واطبعها من الشاشة.',true)}
+ finally{box.remove()}
+}
+const qs=new URLSearchParams(location.search),pdfSeat=qs.get('pdf'),linked=qs.get('seat');if(pdfSeat)openPdf(pdfSeat);else if(linked){$('seat').value=digits(linked);look(linked)}
 </script>
 </body>
 </html>
