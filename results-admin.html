@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>إدارة النتائج | معهد الدراسات الإدارية والفنية</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Cairo:wght@400;700&family=Reem+Kufi:wght@700&display=swap">
@@ -74,6 +75,8 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button></nav>
 <main id="gate" class="gate">
 <form class="box" id="login"><h1 id="lt">دخول الإدارة</h1><p id="lp" hidden>استخدم البريد اللي المدير أضافه، واختار كلمة سر من 8 حروف أو أكتر.</p><label for="email">البريد</label><input id="email" type="email" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="mode">أول مرة أدخل</button><button type="button" id="forgot">نسيت كلمة السر</button></div></form>
+<form class="box" id="reset" hidden><h1>كلمة سر جديدة</h1><p id="rwho"></p><label for="np">كلمة السر الجديدة</label><input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><label for="np2">اكتبها تاني</label><input id="np2" type="password" autocomplete="new-password" dir="ltr" required><button class="btn">احفظ كلمة السر</button></form>
+<form class="box" id="paste" hidden><p>الرسالة بتوصل خلال دقايق. افتح رابطها، ولو الصفحة قالت إن الرابط منتهي، انسخ الرابط من الرسالة والصقه هنا.</p><label for="plink">الرابط اللي وصلك</label><input id="plink" dir="ltr" autocomplete="off" required><button class="btn">كمّل</button></form>
 <div class="box" id="blocked" hidden><p id="why"></p><div class="row"><button class="btn" id="verify" hidden>ابعت رابط التأكيد</button><button class="btn quiet" id="again">جرّب تاني</button></div></div>
 <p id="gerr" role="alert"></p>
 </main>
@@ -116,7 +119,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" integrity="sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz" crossorigin="anonymous" defer></script>
 <script type="module">
-import {getAuth,connectAuthEmulator,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
+import {getAuth,connectAuthEmulator,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,verifyPasswordResetCode,confirmPasswordReset,applyActionCode,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,runTransaction,setDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
 import {EXAM,EXAM_ID,YEAR,ROSTER_YEAR,GRADES,NAMES,MAX,$,esc,compute,render,fitCert} from './results-shared.js';
@@ -353,7 +356,8 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   say(`اتقرت درجات ${rows.length} طالب من «${f.name}».${not?` فيه ${not} طالب مش في الملف.`:''}${kept?` فيه ${kept} خانة فاضية في الملف، وسبنا درجتها القديمة.`:''}`,true)}
  catch(x){say(/[\u0600-\u06ff]/.test(x.message)?x.message:'حصلت مشكلة في قراءة الملف. راجع القالب وجرّب تاني.')}};
 // ===== الدخول =====
-const auth=getAuth(app);if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
+const auth=getAuth(app);auth.languageCode='ar';   // رسائل البريد بالعربي
+if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
 let signup=false;
 const AUTHERR={'auth/network-request-failed':'مفيش اتصال بالإنترنت.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرّب تاني.','auth/email-already-in-use':'البريد ده له كلمة سر بالفعل. ادخل بيها، أو دوس «نسيت كلمة السر».','auth/weak-password':'كلمة السر ضعيفة. اختار واحدة أطول.','auth/operation-not-allowed':'الدخول بالبريد مش متفعّل في Firebase. بلّغ المدير.','auth/admin-restricted-operation':'إنشاء الحسابات مقفول في Firebase. بلّغ المدير.'};
 $('mode').onclick=()=>{signup=!signup;$('lt').textContent=signup?'أول دخول':'دخول الإدارة';$('lp').hidden=!signup;$('lb').textContent=signup?'اعمل كلمة السر':'دخول';$('mode').textContent=signup?'عندي كلمة سر':'أول مرة أدخل';$('pass').autocomplete=signup?'new-password':'current-password';$('gerr').textContent=''};
@@ -361,23 +365,44 @@ $('login').onsubmit=async e=>{e.preventDefault();$('gerr').textContent='';const 
  if(signup&&pw.length<8){$('gerr').textContent='كلمة السر لازم تكون 8 حروف أو أكتر.';return}
  $('lb').disabled=true;
  try{await setPersistence(auth,browserSessionPersistence);
-  if(signup){const u=(await createUserWithEmailAndPassword(auth,mail,pw)).user;await sendEmailVerification(u);$('why').textContent='بعتنالك رابط التأكيد على بريدك. افتحه وارجع دوس «جرّب تاني».'}
+  if(signup){const u=(await createUserWithEmailAndPassword(auth,mail,pw)).user;await sendEmailVerification(u);$('paste').hidden=false;$('why').textContent='بعتنالك رابط التأكيد على بريدك. افتحه وارجع دوس «جرّب تاني».'}
   else await signInWithEmailAndPassword(auth,mail,pw)}
  catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||(signup?'الحساب ما اتعملش. راجع البريد وجرّب تاني.':'البريد أو كلمة السر غير صحيحة.')}
  finally{$('lb').disabled=false;$('pass').value=''}};
 $('forgot').onclick=async()=>{const mail=$('email').value.trim();if(!mail){$('gerr').textContent='اكتب بريدك فوق الأول.';return}
- try{await sendPasswordResetEmail(auth,mail);$('gerr').textContent='لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.'}catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||'لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.'}};
+ try{await sendPasswordResetEmail(auth,mail);$('gerr').textContent='لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.';$('paste').hidden=false}catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||'لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.'}};
 $('out').onclick=async()=>{if(dirty.size){try{await write([...dirty][0],[],[])}catch(e){fail(e,'التعديل الأخير ما اتحفظش، فما خرجناش.');return}}await signOut(auth);location.reload()};
 $('again').onclick=async()=>{await auth.currentUser?.reload();await auth.currentUser?.getIdToken(true);enter(auth.currentUser)};
-$('verify').onclick=async()=>{try{await sendEmailVerification(auth.currentUser);$('why').textContent='بعتنالك رابط التأكيد. افتحه من بريدك وارجع دوس «جرّب تاني».'}catch{$('gerr').textContent='الرابط ما اتبعتش. جرّب كمان شوية.'}};
+$('verify').onclick=async()=>{try{await sendEmailVerification(auth.currentUser);$('paste').hidden=false;$('why').textContent='بعتنالك رابط التأكيد. افتحه من بريدك وارجع دوس «جرّب تاني».'}catch{$('gerr').textContent='الرابط ما اتبعتش. جرّب كمان شوية.'}};
+// ===== روابط البريد: تغيير كلمة السر وتأكيد البريد =====
+let action=null;
+const BADLINK={'auth/expired-action-code':'الرابط ده انتهت مدته. اطلب رابط جديد.','auth/invalid-action-code':'الرابط ده اتستخدم قبل كده أو طلبت رابط أحدث منه. افتح آخر رسالة وصلتك.','auth/network-request-failed':'مفيش اتصال بالإنترنت.','auth/user-disabled':'الحساب ده موقوف في Firebase.','auth/user-not-found':'الحساب ده مش موجود.'};
+function backToLogin(msg,mail){action=null;$('reset').hidden=true;$('paste').hidden=true;if(mail)$('email').value=mail;enter(auth.currentUser);$('gerr').textContent=msg}
+async function useLink(mode,code){
+ action=mode;for(const id of['login','reset','paste','blocked'])$(id).hidden=true;$('gerr').textContent='جاري فحص الرابط…';
+ try{
+  if(mode==='resetPassword'){const mail=await verifyPasswordResetCode(auth,code);$('rwho').textContent=mail;$('reset').hidden=false;$('gerr').textContent='';$('np').focus();
+   $('reset').onsubmit=async e=>{e.preventDefault();const pw=$('np').value;if(pw.length<8){$('gerr').textContent='كلمة السر لازم تكون 8 حروف أو أكتر.';return}if(pw!==$('np2').value){$('gerr').textContent='الكلمتين مش زي بعض.';return}
+    const b=$('reset').querySelector('button');b.disabled=true;
+    try{await confirmPasswordReset(auth,code,pw);$('reset').reset();backToLogin('كلمة السر اتغيّرت. ادخل بيها دلوقتي.',mail)}
+    catch(x){console.error(x.code);$('gerr').textContent=BADLINK[x.code]||AUTHERR[x.code]||'كلمة السر ما اتغيّرتش. جرّب تاني.'}finally{b.disabled=false}}}
+  else{await auth.authStateReady();await applyActionCode(auth,code);try{await auth.currentUser?.reload();await auth.currentUser?.getIdToken(true)}catch(x){console.warn(x.code);await signOut(auth)}
+   backToLogin(auth.currentUser?'':'بريدك اتأكد. ادخل دلوقتي.')}
+ }catch(x){console.error(x.code);backToLogin(BADLINK[x.code]||'الرابط ما اشتغلش. اطلب رابط جديد.')}
+}
+function readLink(q){const mode=q.get('mode'),code=q.get('oobCode');return code&&['resetPassword','verifyEmail'].includes(mode)?[mode,code]:null}
+$('paste').onsubmit=e=>{e.preventDefault();let l=null;try{l=readLink(new URL($('plink').value.trim()).searchParams)}catch{}$('plink').value='';l?useLink(...l):$('gerr').textContent='ده مش رابط من رسالة Firebase. انسخ الرابط كامل.'};
 async function enter(u){
+ if(action)return;
  me=null;$('nav').hidden=true;$('work').hidden=true;$('gate').hidden=false;$('login').hidden=!!u;$('blocked').hidden=!u;$('out').hidden=!u;$('verify').hidden=true;$('gerr').textContent='';if(!u)return;
  $('why').textContent='جاري التأكد من الصلاحية…';
  if(!u.emailVerified){$('why').textContent='لازم تأكد بريدك الأول.';$('verify').hidden=false;return}
  try{const s=await getDoc(staffRef(u.email));if(!s.exists()||!s.data().active){$('why').textContent=s.exists()?'الحساب ده موقوف. كلّم المدير الرئيسي.':'البريد ده مش من حسابات الإدارة. كلّم المدير الرئيسي يضيفه.';return}me=s.data()}
  catch(e){console.error(e);$('why').textContent='ما قدرناش نتأكد من صلاحية الحساب.';return}
- $('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=me.role!=='owner';show('marks');
+ $('paste').hidden=true;$('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=me.role!=='owner';show('marks');
 }
+const incoming=readLink(new URLSearchParams(location.search));
+if(incoming){history.replaceState(null,'',location.pathname);useLink(...incoming)}   // نشيل الكود من شريط العنوان
 onAuthStateChanged(auth,enter);
 </script>
 </body>
