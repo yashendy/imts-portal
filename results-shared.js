@@ -1,5 +1,5 @@
 // عند بداية ترم جديد غيّري السطور الثلاثة دي فقط
-export const EXAM='الفصل الدراسي الأول', YEAR='2026-2027';
+export const EXAM='الفصل الدراسي الأول', YEAR='2026\u200f - \u200f2027'  /* علامات الاتجاه بتخلّي 2026 على اليمين */;
 export const EXAM_ID='2026-2027_t1';          // جزء من رقم سجل النتيجة، بحروف إنجليزية
 export const ROSTER_YEAR='2026/2027';         // السنة كما هي مكتوبة في كشوف الأسماء
 export const SITE='https://yashendy.github.io/imts-portal/results.html';           // الرابط داخل رمز QR
@@ -33,7 +33,7 @@ export function render(r,slip,cert){
  const q=qrcode(0,'M');q.addData(SITE+'?seat='+r.seat);q.make();
  const row=(cls,h,f,t)=>`<tr class="${cls}"><th class="h">${h}</th>${c.rows.map(f).join('')}<td class="tot">${t}</td></tr>`;
  cert.innerHTML=`<div class="kids r"></div><div class="kids l"></div>
- <div class="top"><div class="w">I.M.T.S.</div><div class="t"><b>معهد الدراسات الإدارية والفنية</b><span>شهادة درجات ${EXAM} <bdi dir="ltr">${YEAR}</bdi></span></div><img src="logo.png" alt=""></div>
+ <div class="top"><div class="w">I.M.T.S.</div><div class="t"><b>معهد الدراسات الإدارية والفنية</b><span>شهادة درجات ${EXAM} <bdi dir="rtl">${YEAR}</bdi></span></div><img src="logo.png" alt=""></div>
  <div class="info${r.name.length>28?' long':''}"><div>اسم ${st}: <i>${esc(r.name)}</i></div><div>الصف: <i>${GRADES[r.g]}</i></div><div>الشعبة: <i>${r.s}</i></div><div>رقم الجلوس: <i>${r.seat}</i></div></div>
  <table><thead><tr><th class="h">المادة</th>${c.rows.map(x=>`<th>${x.name}</th>`).join('')}<th class="tot">المجموع</th></tr></thead><tbody>
  ${row('','الدرجة الكبرى',x=>`<td>${x.max}</td>`,c.max)}${row('','الدرجة الصغرى',x=>`<td>${x.min}</td>`,c.min)}${row('got','درجة '+st,x=>`<td class="${x.low?'lo':''}">${x.show}</td>`,c.got)}</tbody></table>

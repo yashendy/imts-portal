@@ -60,7 +60,7 @@ main{max-width:600px;margin:0 auto;padding:28px 16px 40px}
 import {doc,getDoc} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {db} from './results-firebase.js';
 import {EXAM,EXAM_ID,YEAR,$,digits,render,fitCert} from './results-shared.js';
-$('exam').innerHTML=`نتيجة ${EXAM} <bdi dir="ltr">${YEAR}</bdi>`;
+$('exam').innerHTML=`نتيجة ${EXAM} <bdi dir="rtl">${YEAR}</bdi>`;
 // قراءة سجل واحد فقط. القواعد تمنع عرض قائمة النتائج.
 async function getResult(seat){
  const s=await getDoc(doc(db,'imtsPublicResults',`${EXAM_ID}_${seat}`));if(!s.exists())return null;
