@@ -64,6 +64,7 @@ header>div{flex:1}#out{background:none;border:1px solid #ffffff80;color:#fff;bor
 nav{display:flex;gap:4px;background:#083751;padding:0 16px;overflow-x:auto}nav button{border:0;background:none;color:#d3e5ef;min-height:48px;padding:0 16px;cursor:pointer;border-bottom:4px solid transparent;white-space:nowrap}nav button[aria-current=page]{color:#fff;font-weight:700;border-color:#f0a51e}nav button:focus-visible{outline-offset:-4px}
 .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}.links button{border:0;background:none;color:var(--blue);text-decoration:underline;min-height:40px;padding:0;cursor:pointer}
 .fields{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:14px}.fields label{font-weight:700;font-size:15px}.fields input,.fields select,.one input{display:block;width:100%;height:46px;border:2px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;font-weight:400}
+.find{margin:12px 0}.find label{display:block;font-weight:700;font-size:15px;max-width:440px}.find input{display:block;width:100%;height:46px;border:2px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;font-weight:400}#mn{margin-top:8px;color:var(--mid)}
 table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{border-color:#b5c6d1}
 #saved{font-size:14px;color:var(--mid)}
 @media(max-width:760px){.fields{grid-template-columns:1fr}.classes{grid-template-columns:repeat(2,1fr)}.g .nm{min-width:150px}.pub .btn{width:100%}}
@@ -93,6 +94,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <section id="review" hidden>
   <div class="box">
     <div class="row"><h2>مراجعة الدرجات</h2><span id="saved" role="status"></span></div>
+    <div class="find"><label>ابحث بالاسم أو رقم الجلوس في الفصل ده<input id="mq" type="search" autocomplete="off"></label><div id="mn" role="status" hidden></div></div>
     <div class="state" id="state"></div>
     <ul class="probs" id="probs"></ul>
     <div class="wrap"><table class="g"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
@@ -154,6 +156,16 @@ function toResult(r,c=cls){const[g,s]=c.split('-'),m={};for(const x of subs(c)){
  return{seat:r.seat,name:r.name,f:r.sex==='أنثى',g,s,exempt:r.m.religion==='معفى',m}}
 const sigFor=(c,r)=>{const x=toResult(r,c);x.m=Object.fromEntries(Object.entries(x.m).sort());return JSON.stringify(x)},sig=r=>sigFor(cls,r);
 const status=(r,c=cls)=>r.bad?['e','فيه خطأ']:r.held?['h','محجوبة']:!r.any?['h','لسه مفيش']:r.gaps?['m',r.gaps===1?'ناقص درجة':'ناقص درجات']:r.pub===sigFor(c,r)?['g1','منشورة']:r.pub?['m','اتعدلت، انشر تاني']:['g1','جاهزة'];
+// بحث بأي جزء من الاسم وبأي ترتيب، من غير فرق في الهمزات والمسافات، أو برقم الجلوس
+const flat=v=>clean(v).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064b-\u065f\u0640]/g,'');
+const hit=(r,q)=>{const w=flat(q).split(' ').filter(Boolean),n=flat(r.name).replace(/ /g,'');return w.every(x=>n.includes(x)||r.seat.includes(x))};
+function filterMarks(){
+ const q=$('mq').value,rows=store[cls]||[];let n=0;
+ [...$('tb').rows].forEach((tr,i)=>{const on=hit(rows[i],q);tr.hidden=!on;n+=on});
+ $('mn').hidden=!clean(q);$('mn').innerHTML=n?`ظاهر ${n} من ${rows.length}. زر النشر بيشمل الفصل كله، مش الظاهر بس.`:'مفيش طالب بالبحث ده في الفصل. <button type="button" class="btn text">دوّر في كل الفصول</button>';
+}
+$('mq').addEventListener('input',filterMarks);
+$('mn').onclick=e=>{if(e.target.tagName!=='BUTTON')return;$('fq').value=$('mq').value;$('fc').value=$('fs').value='';show('all')};
 // ===== العرض =====
 function say(t,ok){$('msg').hidden=!t;$('msg').textContent=t||'';$('msg').className=ok?'ok':''}
 function classes(){$('classes').replaceChildren(...Object.keys(MAX).map(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',c===cls);
@@ -164,7 +176,7 @@ function draw(){
  const rows=store[cls];$('review').hidden=!rows?.length;$('tpl').disabled=$('pick').disabled=!rows?.length;if(!rows?.length)return;
  $('th').innerHTML=`<tr><th class="nm">اسم الطالب</th><th>رقم الجلوس</th><th>النوع</th>${subs().map(s=>`<th>${s.name}<small>من ${s.max}</small></th>`).join('')}<th>المجموع</th><th>الحالة</th><th></th></tr>`;
  $('tb').innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td class="nm">${esc(r.name)}</td><td>${esc(r.seat)}</td><td class="st"><select data-k="sex" aria-label="النوع">${['','ذكر','أنثى'].map(x=>`<option${x===r.sex?' selected':''}>${x}</option>`).join('')}</select></td>${subs().map(s=>`<td class="mk"><input data-k="${s.k}" data-m aria-label="${s.name}" maxlength="8" value="${esc(r.m[s.k])}"></td>`).join('')}<td class="t"></td><td class="s"></td><td class="act"><button type="button" data-a="view">معاينة</button><button type="button" data-a="hold"></button><button type="button" data-a="name">تصحيح الاسم</button></td></tr>`).join('');
- refresh();
+ refresh();filterMarks();
 }
 function refresh(){
  const rows=store[cls],probs=check(rows);
@@ -178,7 +190,7 @@ function refresh(){
  const n=f=>rows.filter(f).length,bad=n(r=>r.bad),gap=n(r=>!r.bad&&!r.held&&r.gaps),ready=n(canPub);
  $('state').innerHTML=`<span><b>${rows.length}</b> طالب</span><span class="g"><b>${ready}</b> جاهز للنشر</span><span class="m"><b>${gap}</b> ناقص درجات</span><span class="e"><b>${bad}</b> فيه أخطاء</span>`;
  $('probs').hidden=!probs.length;$('probs').innerHTML=probs.map((p,i)=>`<li><button type="button" data-p="${i}">${esc(p.t)}</button></li>`).join('');
- $('probs').onclick=e=>{const p=probs[e.target.dataset.p];if(!p)return;const el=$('tb').rows[p.i].querySelector(`[data-k="${p.k}"]`);el.scrollIntoView({block:'center',inline:'center'});el.focus({preventScroll:true})};
+ $('probs').onclick=e=>{const p=probs[e.target.dataset.p];if(!p)return;$('mq').value='';filterMarks();const el=$('tb').rows[p.i].querySelector(`[data-k="${p.k}"]`);el.scrollIntoView({block:'center',inline:'center'});el.focus({preventScroll:true})};
  $('publish').disabled=!!bad||!ready;
  $('pubText').textContent=bad?'صحّح الأخطاء الأول، وبعدها النشر هيتفتح.':ready?`${ready} نتيجة جاهزة${gap?`، و${gap} ناقصة مش هتتنشر`:''}.`:gap?`${gap} نتيجة ناقصة درجات.`:'مفيش تعديلات محتاجة نشر.';
  classes();
@@ -239,7 +251,7 @@ async function load(c){
 }
 async function open(c){
  if(dirty.size){try{await write([...dirty][0],[],[])}catch(e){fail(e,'التعديل الأخير ما اتحفظش، فما اتنقلناش لفصل تاني.');return}}
- cls=c;say('');$('saved').textContent='';if(!store[c]){$('review').hidden=true;$('tpl').disabled=$('pick').disabled=true;classes();$('upTitle').textContent='جاري تحميل الكشف…';
+ cls=c;$('mq').value='';say('');$('saved').textContent='';if(!store[c]){$('review').hidden=true;$('tpl').disabled=$('pick').disabled=true;classes();$('upTitle').textContent='جاري تحميل الكشف…';
   try{const left=await load(c);if(cls!==c)return;draw();if(!store[c].length)say(`مفيش طلاب مسجلين في ${title()} لسنة ${ROSTER_YEAR}.`);else if(left.length)say(`فيه نتايج منشورة لأرقام مش في الكشف الحالي: ${left.join('، ')}. راجعها.`)}
   catch(e){if(cls!==c)return;$('upTitle').textContent=title();delete store[c];e.message==='ROSTER'?say('فيه طالب في الكشف ناقصه اسم أو رقم جلوس. راجع كشف الأسماء.'):fail(e,'الكشف ما اتحمّلش.')}
  }else draw();
@@ -275,8 +287,8 @@ async function loadAll(){
  try{await Promise.all(Object.keys(MAX).map(load));if(tab==='all')drawAll()}
  catch(e){Object.keys(MAX).forEach(c=>delete store[c]);$('ab').innerHTML='';e.message==='ROSTER'?say('فيه طالب في الكشف ناقصه اسم أو رقم جلوس. راجع كشف الأسماء.'):fail(e,'النتائج ما اتحمّلتش.')}
 }
-function filtered(){const q=plain($('fq').value),c0=$('fc').value,s0=$('fs').value;
- return Object.keys(MAX).filter(c=>!c0||c===c0).flatMap(c=>(store[c]||[]).map((r,i)=>({c,r,i,st:stateOf(r,c)}))).filter(x=>(!q||plain(x.r.name).includes(q)||x.r.seat.includes(q))&&(!s0||x.st[1]===s0))}
+function filtered(){const q=$('fq').value,c0=$('fc').value,s0=$('fs').value;
+ return Object.keys(MAX).filter(c=>!c0||c===c0).flatMap(c=>(store[c]||[]).map((r,i)=>({c,r,i,st:stateOf(r,c)}))).filter(x=>hit(x.r,q)&&(!s0||x.st[1]===s0))}
 const calc=x=>x.r.any&&!x.r.bad?compute(toResult(x.r,x.c)):null;
 function drawAll(){
  const list=filtered(),n=t=>list.filter(x=>x.st[1]===t).length;
