@@ -1,0 +1,60 @@
+/* مشترك بين صفحة النتيجة وصفحة الإدارة: كشف الشاشة والشهادة */
+:root{--ink:#14283a;--mid:#50667a;--line:#d5dfe6;--blue:#0c4a6e;--bg:#e9f0f4;--paper:#fff;--red:#b81f2d;--green:#0b6b4b;--amber:#8a5300}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Cairo,Tahoma,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f0a51e;outline-offset:2px}
+/* كشف النتيجة على الشاشة */
+.slip{background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.who{background:var(--blue);color:#fff;padding:18px 20px}
+.who h2{margin:0;font-size:23px;line-height:1.5;text-wrap:balance}
+.who p{margin:2px 0 0;color:#d3e5ef;font-size:15px}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sum .n{font-size:46px;font-weight:700;line-height:1.15;color:var(--blue);direction:ltr;white-space:nowrap}
+.sum .n small{font-size:20px;color:var(--mid);font-weight:400}
+.sum .g{text-align:left}
+.sum .g b{display:block;font-size:22px;line-height:1.4}
+.sum .g span{color:var(--mid)}
+.marks{width:100%;border-collapse:collapse}
+.marks th,.marks td{padding:10px 20px;border-bottom:1px solid #e8eef2;text-align:right;font-weight:400}
+.marks tr:last-child>*{border-bottom:0}
+.marks th small{display:block;color:var(--red);font-weight:700;font-size:13px;line-height:1.4}
+.marks .bar{width:34%;padding-inline:0}
+.track{height:8px;border-radius:4px;background:#e3ebf0;overflow:hidden}
+.track i{display:block;height:100%;background:#3b87ae}
+.marks .v{text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.marks .v b{font-size:20px}
+.marks .v span{color:var(--mid)}
+.full .track i{background:var(--green)} .full .v b{color:var(--green)}
+.low .track i{background:var(--red)} .low .v b{color:var(--red)}
+.note{margin:0;padding:12px 20px;border-top:1px solid var(--line);color:var(--mid);font-size:15px}
+.frame{overflow:hidden;position:relative;border:1px solid var(--line);border-radius:4px;background:#fff}
+/* الشهادة: مقاسات بالملليمتر على A4 عرضي */
+.cert{overflow:hidden;width:287mm;height:198mm;position:relative;background:#fffef9;border:1mm solid var(--blue);padding:7mm 17mm 6mm;color:var(--ink);transform-origin:top right;display:flex;flex-direction:column;justify-content:space-between;line-height:1.4;font-size:4.4mm}
+.cert:before{content:"";position:absolute;inset:1.6mm;border:.35mm solid #d99a3a;pointer-events:none}
+.kids{position:absolute;top:5mm;bottom:5mm;width:8mm;background:center top/7.4mm 35.8mm repeat-y url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 136'%3E%3Cg fill='none' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='14' cy='8' r='4' stroke='%230284c7' fill='%23e0f2fe'/%3E%3Cpath d='M14 12v10M14 15L7 9M14 15l7-6M14 22l-5 8M14 22l5 8' stroke='%230284c7'/%3E%3Ccircle cx='14' cy='42' r='4' stroke='%23d97706' fill='%23fef3c7'/%3E%3Cpath d='M14 46v10M14 49L7 43M14 49l7-6M14 56l-5 8M14 56l5 8' stroke='%23d97706'/%3E%3Ccircle cx='14' cy='76' r='4' stroke='%230d9488' fill='%23ccfbf1'/%3E%3Cpath d='M14 80v10M14 83L7 77M14 83l7-6M14 90l-5 8M14 90l5 8' stroke='%230d9488'/%3E%3Ccircle cx='14' cy='110' r='4' stroke='%23e11d48' fill='%23ffe4e6'/%3E%3Cpath d='M14 114v10M14 117l-7-6M14 117l7-6M14 124l-5 8M14 124l5 8' stroke='%23e11d48'/%3E%3C/g%3E%3C/svg%3E")}
+.kids.r{right:4.5mm}.kids.l{left:4.5mm}
+.top{display:grid;grid-template-columns:48mm 1fr 48mm;align-items:center}
+.top .w{font:italic 900 11mm/1 "Arial Black",Impact,Arial,sans-serif;color:var(--blue);direction:ltr;text-align:right}
+.top .t{text-align:center}
+.top .t b{display:block;font:700 10mm/1.35 "Reem Kufi",Cairo,sans-serif;color:var(--blue)}
+.top .t span{display:inline-block;border-top:.5mm solid #d99a3a;margin-top:1.5mm;padding:1.5mm 8mm 0;font-size:6mm;font-weight:700;color:#9b292e}
+.top img{width:29mm;justify-self:end}
+.info{display:flex;justify-content:center;gap:7mm;font-size:5mm;white-space:nowrap;font-weight:700}
+.info i{font:400 8mm/1.25 "Aref Ruqaa",serif;color:#0e3b94;border-bottom:.4mm dotted #64748b;padding:0 3mm;margin-inline-start:1mm}
+.info.long{gap:4mm;font-size:4.6mm}.info.long i{font-size:6.2mm;padding:0 2mm}
+.cert table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+.cert th,.cert td{border:.35mm solid #1e3a5f;text-align:center;padding:2.2mm 1mm;font-weight:700}
+.cert thead th{background:#e6f1f8;color:var(--blue);font-size:4.2mm;line-height:1.35;height:16mm}
+.cert .h{width:33mm;background:#e6f1f8;color:var(--blue)}
+.cert .tot{background:#fdf0c8!important;color:#7c3f0c!important;border-inline-start-width:.9mm}
+.cert .got td,.cert .got th{border-block:.9mm solid var(--blue);padding-block:2.5mm}
+.cert .got td{font-size:9mm;line-height:1.2;color:#103c94}
+.cert .got td.lo{color:var(--red)}
+.say{text-align:center;font:400 8mm/1.4 "Aref Ruqaa",serif;color:#0e3b94}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;font-size:4mm}
+.qr{display:flex;align-items:center;gap:3mm}.qr svg{width:25mm;height:25mm;display:block}
+.slot{justify-self:center;border:.4mm dashed #7a8fa1;color:#50667a;padding:4mm 8mm;text-align:center}
+.slot.s{justify-self:end}
+.sign{justify-self:end;text-align:center}.sign img{display:block;height:15mm;margin:auto}

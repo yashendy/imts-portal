@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إدارة النتائج | معهد الدراسات الإدارية والفنية</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Cairo:wght@400;700&family=Reem+Kufi:wght@700&display=swap">
+<link rel="stylesheet" href="results.css">
+<link rel="icon" href="logo.png">
+<style>
+.demo{background:#fff4d6;color:#6b4700;text-align:center;font-size:14px;padding:5px 16px}
+header{background:var(--blue);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:12px}
+header img{width:46px;background:#fff;border-radius:50%;padding:3px}
+header b{display:block;font-size:18px;line-height:1.4}header span{font-size:14px;color:#d3e5ef}
+main{max-width:1240px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:24px;margin:0 0 14px}
+h2{font-size:18px;margin:0 0 8px}
+.classes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
+.classes button{min-height:62px;border:2px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;line-height:1.4;padding:6px}
+.classes button b{display:block}.classes button small{color:var(--mid)}
+.classes button[aria-pressed=true]{border-color:var(--blue);background:#dcebf4}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.box p{margin:0 0 12px;color:var(--mid)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;border-radius:9px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.btn:hover:enabled{background:#083751}.btn:disabled{background:#93a7b4;border-color:#93a7b4;cursor:not-allowed}
+.btn.quiet{background:transparent;color:var(--blue)}.btn.quiet:hover{background:#dbe7ee}
+.btn.text{border-color:transparent;background:transparent;color:var(--blue);text-decoration:underline;padding:0 8px}
+.btn.text:hover{background:#dbe7ee}
+#msg{margin-bottom:16px;border-radius:10px;padding:10px 16px;font-weight:700;background:#fbe3e5;color:#8a1420;white-space:pre-line}
+#msg.ok{background:#dcf1e7;color:#07543a}
+.state{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:10px}
+.state b{font-size:22px}.state .e b{color:var(--red)}.state .m b{color:var(--amber)}.state .g b{color:var(--green)}
+.probs{margin:0 0 12px;padding:10px 14px;background:#fdf0f1;border-radius:8px;list-style:none;max-height:210px;overflow:auto}
+.probs button{border:0;background:none;color:#8a1420;text-align:right;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:70vh}
+table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:980px}
+.g th,.g td{border-bottom:1px solid #e3ebf0;padding:4px 5px;text-align:center}
+.g thead th{position:sticky;top:0;background:#e6f1f8;color:var(--blue);font-size:14px;line-height:1.35;z-index:2;padding:8px 5px}
+.g thead small{display:block;font-weight:400;color:var(--mid)}
+.g .nm{position:sticky;right:0;background:var(--paper);z-index:1;min-width:200px}
+.g thead .nm{z-index:3;background:#e6f1f8}
+.g input,.g select{width:100%;height:38px;border:1px solid transparent;border-radius:6px;background:transparent;text-align:center}
+.g .nm input{text-align:right}.g .mk{min-width:62px}.g .st{min-width:96px}
+.g input:hover,.g select:hover{border-color:#a9bdc9}
+.g .bad{background:#fbd9dc!important;border-color:var(--red)!important}
+.g .gap{background:#fff0cc;border-color:#d9a441}
+.g .lo{color:var(--red);font-weight:700}
+.g td.t{font-weight:700;white-space:nowrap}
+.tag{font-size:14px;font-weight:700;white-space:nowrap}
+.tag.e{color:var(--red)}.tag.m{color:var(--amber)}.tag.g1{color:var(--green)}.tag.h{color:var(--mid)}
+.act{white-space:nowrap}
+.act button{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;min-height:40px;padding:0 6px}
+.pub{position:sticky;bottom:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;z-index:4}
+dialog{border:0;border-radius:14px;padding:18px;width:min(620px,calc(100vw - 20px));max-height:92vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0a2233a8}
+dialog h2{margin:0}dialog .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#dlgCert{margin-top:14px}
+header>div{flex:1}#out{background:none;border:1px solid #ffffff80;color:#fff;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+.gate{max-width:440px;padding-top:7vh}.gate label{display:block;font-weight:700;margin-top:12px}.gate input{width:100%;height:50px;border:2px solid var(--line);border-radius:9px;padding:0 12px}.gate .btn{margin-top:16px}#gerr{color:var(--red);font-weight:700}
+nav{display:flex;gap:4px;background:#083751;padding:0 16px;overflow-x:auto}nav button{border:0;background:none;color:#d3e5ef;min-height:48px;padding:0 16px;cursor:pointer;border-bottom:4px solid transparent;white-space:nowrap}nav button[aria-current=page]{color:#fff;font-weight:700;border-color:#f0a51e}nav button:focus-visible{outline-offset:-4px}
+.links{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}.links button{border:0;background:none;color:var(--blue);text-decoration:underline;min-height:40px;padding:0;cursor:pointer}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:14px}.fields label{font-weight:700;font-size:15px}.fields input,.fields select,.one input{display:block;width:100%;height:46px;border:2px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;font-weight:400}
+table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{border-color:#b5c6d1}
+#saved{font-size:14px;color:var(--mid)}
+@media(max-width:760px){.fields{grid-template-columns:1fr}.classes{grid-template-columns:repeat(2,1fr)}.g .nm{min-width:150px}.pub .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo" id="local" hidden>تجربة على المحاكي المحلي</div>
+<header><img src="logo.png" alt=""><div><b>إدارة النتائج</b><span id="exam"></span></div><button id="out" hidden>خروج</button></header>
+<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button></nav>
+<main id="gate" class="gate">
+<form class="box" id="login"><h1 id="lt">دخول الإدارة</h1><p id="lp" hidden>استخدم البريد اللي المدير أضافه، واختار كلمة سر من 8 حروف أو أكتر.</p><label for="email">البريد</label><input id="email" type="email" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="mode">أول مرة أدخل</button><button type="button" id="forgot">نسيت كلمة السر</button></div></form>
+<div class="box" id="blocked" hidden><p id="why"></p><div class="row"><button class="btn" id="verify" hidden>ابعت رابط التأكيد</button><button class="btn quiet" id="again">جرّب تاني</button></div></div>
+<p id="gerr" role="alert"></p>
+</main>
+<main id="work" hidden>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<div data-page="marks">
+<h1>اختار الفصل</h1>
+<div class="classes" id="classes"></div>
+<section class="box" id="up">
+  <h2 id="upTitle"></h2>
+  <p>القالب بينزل بأسماء الفصل وأرقام الجلوس من قاعدة البيانات. اكتب «غ» للغائب، و«معفى» في خانة الدين للطالب المعفى.</p>
+  <div class="row"><button class="btn quiet" id="tpl">نزّل قالب Excel</button><button class="btn" id="pick">ارفع ملف الدرجات</button><input type="file" id="file" accept=".xlsx" hidden></div>
+</section>
+<section id="review" hidden>
+  <div class="box">
+    <div class="row"><h2>مراجعة الدرجات</h2><span id="saved" role="status"></span></div>
+    <div class="state" id="state"></div>
+    <ul class="probs" id="probs"></ul>
+    <div class="wrap"><table class="g"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div class="pub"><span id="pubText"></span><button class="btn" id="publish">انشر النتائج</button></div>
+</section>
+</div>
+<section class="box" data-page="all" hidden>
+  <h1>كل النتائج</h1>
+  <div class="fields"><label>ابحث بالاسم أو رقم الجلوس<input id="fq" type="search" autocomplete="off"></label><label>الفصل<select id="fc"></select></label><label>الحالة<select id="fs"></select></label><button class="btn quiet" id="fx">نزّل Excel</button></div>
+  <div class="state" id="as"></div>
+  <div class="wrap"><table class="g wide"><thead><tr><th class="nm">اسم الطالب</th><th>رقم الجلوس</th><th>الفصل</th><th>المجموع</th><th>النسبة</th><th>التقدير</th><th>الحالة</th><th></th></tr></thead><tbody id="ab"></tbody></table></div>
+</section>
+<section class="box" data-page="staff" hidden>
+  <h1>الحسابات والصلاحيات</h1>
+  <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء.</p>
+  <form class="fields" id="addStaff"><label>البريد<input id="ne" type="email" dir="ltr" autocomplete="off" required></label><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>الصلاحية<select id="nr"><option value="results">مسؤول نتائج</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
+  <div class="wrap"><table class="g wide"><thead><tr><th class="nm">الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
+</section>
+</main>
+<dialog id="view" aria-labelledby="vt"><div class="hd"><h2 id="vt">اللي ولي الأمر هيشوفه</h2><button class="btn quiet" data-x>اقفل</button></div><div class="slip" id="dlgSlip"></div><div id="dlgCert"><div class="frame" id="frame"><div class="cert" id="cert"></div></div></div></dialog>
+<dialog id="ren" aria-labelledby="rt"><form id="renForm"><h2 id="rt">تصحيح اسم الطالب</h2><p id="renOld"></p><label class="one">الاسم الصحيح<input id="renNew" maxlength="120" autocomplete="off" required></label><p id="renErr" role="alert" style="color:var(--red)"></p><div class="row"><button class="btn">احفظ الاسم</button><button type="button" class="btn quiet" data-x>رجوع</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="at"><h2 id="at">تأكيد النشر</h2><p id="askText"></p><div class="row"><button class="btn" id="yes">أيوه، انشر</button><button class="btn quiet" data-x>رجوع</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" integrity="sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz" crossorigin="anonymous" defer></script>
+<script type="module">
+import {getAuth,connectAuthEmulator,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
+import {doc,getDoc,getDocs,collection,query,where,runTransaction,setDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
+import {app,db,LOCAL} from './results-firebase.js';
+import {EXAM,EXAM_ID,YEAR,ROSTER_YEAR,GRADES,NAMES,MAX,$,esc,compute,render,fitCert} from './results-shared.js';
+$('exam').textContent=EXAM+' '+YEAR;
+const store={};            // كشف كل فصل بعد تحميله: صفوف + رقم نسخة للحماية من تعديل شخصين معًا
+const revs={};
+let cls='p4-عربي',me=null,tab='marks';
+const key=(c=cls)=>`${c[1]}-${c.endsWith('لغات')?'languages':'arabic'}`;
+const parts=()=>cls.split('-'),lang=()=>parts()[1]==='لغات';
+const subs=(c=cls)=>Object.entries(MAX[c]).map(([k,max])=>({k,max,name:NAMES[k][c.endsWith('لغات')?1:0]}));
+const title=(c=cls)=>{const[g,s]=c.split('-');return`${GRADES[g]} ${s}`};
+const clean=v=>String(v??'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace('٫','.').replace(/\s+/g,' ').trim();
+const plain=v=>clean(v).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064b-\u065f\u0640]/g,'').replace(/^ال/,'').replace(/ ال/g,' ');
+// ===== قواعد فحص كل خانة =====
+function markState(v,s){
+ if(v==='')return'gap';
+ if(v==='غ')return'ok';
+ if(v==='معفى')return s.k==='religion'?'ok':'bad';
+ return/^\d+(\.\d{1,2})?$/.test(v)&&Number(v)<=s.max?'ok':'bad';
+}
+function check(rows,c=cls){
+ const probs=[];
+ rows.forEach((r,i)=>{
+  r.err={};r.gaps=0;r.any=false;const add=(k,t)=>{r.err[k]=t;probs.push({i,k,t:`${r.name}: ${t}`})};
+  for(const s of subs(c)){const v=r.m[s.k],st=markState(v,s);if(v)r.any=true;if(st==='gap')r.gaps++;if(st==='bad')add(s.k,`${s.name} «${v}» غير صحيحة، النهاية ${s.max}`)}
+  if(r.any&&!r.sex)add('sex','اختار ذكر أو أنثى');
+  r.bad=Object.keys(r.err).length>0;
+ });
+ return probs;
+}
+function toResult(r,c=cls){const[g,s]=c.split('-'),m={};for(const x of subs(c)){const v=r.m[x.k];if(v!==''&&v!=='معفى')m[x.k]=v==='غ'?v:Number(v)}
+ return{seat:r.seat,name:r.name,f:r.sex==='أنثى',g,s,exempt:r.m.religion==='معفى',m}}
+const sigFor=(c,r)=>{const x=toResult(r,c);x.m=Object.fromEntries(Object.entries(x.m).sort());return JSON.stringify(x)},sig=r=>sigFor(cls,r);
+const status=(r,c=cls)=>r.bad?['e','فيه خطأ']:r.held?['h','محجوبة']:!r.any?['h','لسه مفيش']:r.gaps?['m',r.gaps===1?'ناقص درجة':'ناقص درجات']:r.pub===sigFor(c,r)?['g1','منشورة']:r.pub?['m','اتعدلت، انشر تاني']:['g1','جاهزة'];
+// ===== العرض =====
+function say(t,ok){$('msg').hidden=!t;$('msg').textContent=t||'';$('msg').className=ok?'ok':''}
+function classes(){$('classes').replaceChildren(...Object.keys(MAX).map(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',c===cls);
+ const n=store[c]?.length,p=store[c]?.filter(r=>r.pub&&!r.held).length;b.innerHTML=`<b>${title(c)}</b><small>${n===undefined?'':n?`${p} من ${n} منشور`:'مفيش طلاب'}</small>`;
+ b.onclick=()=>open(c);return b}))}
+function draw(){
+ classes();$('upTitle').textContent=`درجات ${title()} من ${Object.values(MAX[cls]).reduce((a,b)=>a+b)}`;
+ const rows=store[cls];$('review').hidden=!rows?.length;$('tpl').disabled=$('pick').disabled=!rows?.length;if(!rows?.length)return;
+ $('th').innerHTML=`<tr><th class="nm">اسم الطالب</th><th>رقم الجلوس</th><th>النوع</th>${subs().map(s=>`<th>${s.name}<small>من ${s.max}</small></th>`).join('')}<th>المجموع</th><th>الحالة</th><th></th></tr>`;
+ $('tb').innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td class="nm">${esc(r.name)}</td><td>${esc(r.seat)}</td><td class="st"><select data-k="sex" aria-label="النوع">${['','ذكر','أنثى'].map(x=>`<option${x===r.sex?' selected':''}>${x}</option>`).join('')}</select></td>${subs().map(s=>`<td class="mk"><input data-k="${s.k}" data-m aria-label="${s.name}" maxlength="8" value="${esc(r.m[s.k])}"></td>`).join('')}<td class="t"></td><td class="s"></td><td class="act"><button type="button" data-a="view">معاينة</button><button type="button" data-a="hold"></button><button type="button" data-a="name">تصحيح الاسم</button></td></tr>`).join('');
+ refresh();
+}
+function refresh(){
+ const rows=store[cls],probs=check(rows);
+ [...$('tb').rows].forEach((tr,i)=>{const r=rows[i];
+  for(const el of tr.querySelectorAll('[data-k]')){const k=el.dataset.k,s='m'in el.dataset&&subs().find(x=>x.k===k),v=s?r.m[k]:'';
+   el.classList.toggle('bad',!!r.err[k]);el.title=r.err[k]||'';el.setAttribute('aria-invalid',!!r.err[k]);
+   if(s){el.classList.toggle('gap',v==='');el.classList.toggle('lo',!r.err[k]&&(v==='غ'||v!==''&&Number(v)<s.max/2))}}
+  const c=r.bad?null:compute(toResult(r));tr.querySelector('.t').textContent=c?`${c.max} / ${c.got}`:'–';if(c)tr.querySelector('.t').innerHTML=`<bdi dir="ltr">${c.got} / ${c.max}</bdi>`;
+  const[k,t]=status(r);tr.querySelector('.s').innerHTML=`<span class="tag ${k}">${t}</span>`;
+  tr.querySelector('[data-a=view]').disabled=r.bad;tr.querySelector('[data-a=hold]').textContent=r.held?'إلغاء الحجب':'حجب'});
+ const n=f=>rows.filter(f).length,bad=n(r=>r.bad),gap=n(r=>!r.bad&&!r.held&&r.gaps),ready=n(canPub);
+ $('state').innerHTML=`<span><b>${rows.length}</b> طالب</span><span class="g"><b>${ready}</b> جاهز للنشر</span><span class="m"><b>${gap}</b> ناقص درجات</span><span class="e"><b>${bad}</b> فيه أخطاء</span>`;
+ $('probs').hidden=!probs.length;$('probs').innerHTML=probs.map((p,i)=>`<li><button type="button" data-p="${i}">${esc(p.t)}</button></li>`).join('');
+ $('probs').onclick=e=>{const p=probs[e.target.dataset.p];if(!p)return;const el=$('tb').rows[p.i].querySelector(`[data-k="${p.k}"]`);el.scrollIntoView({block:'center',inline:'center'});el.focus({preventScroll:true})};
+ $('publish').disabled=!!bad||!ready;
+ $('pubText').textContent=bad?'صحّح الأخطاء الأول، وبعدها النشر هيتفتح.':ready?`${ready} نتيجة جاهزة${gap?`، و${gap} ناقصة مش هتتنشر`:''}.`:gap?`${gap} نتيجة ناقصة درجات.`:'مفيش تعديلات محتاجة نشر.';
+ classes();
+}
+const canPub=r=>!r.bad&&!r.held&&!r.gaps&&r.pub!==sig(r);
+$('tb').addEventListener('change',e=>{const el=e.target,k=el.dataset.k;if(!k)return;const r=store[cls][el.closest('tr').dataset.i];let v=clean(el.value);
+ if('m'in el.dataset){v=norm(v);r.m[k]=v}else r[k]=v;el.value=v;refresh();save()});
+$('tb').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;const r=store[cls][e.target.closest('tr').dataset.i];
+ if(a==='hold'){hold(r);return}
+ if(a==='name'){rename(cls,r);return}
+ render(toResult(r),$('dlgSlip'),$('cert'));$('dlgCert').hidden=r.gaps>0;$('view').showModal();fitCert($('cert'),$('frame'))});
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+addEventListener('resize',()=>fitCert($('cert'),$('frame')));
+$('publish').onclick=()=>{const rows=store[cls],n=rows.filter(canPub).length,g=rows.filter(r=>r.gaps&&!r.held).length;
+ $('askText').textContent=`هتنشر نتائج ${n} طالب في ${title()}. أي حد معاه رقم الجلوس هيقدر يشوفها.${g?` فيه ${g} طالب ناقصهم درجات ومش هيتنشروا.`:''}`;$('ask').showModal()};
+$('yes').onclick=async()=>{
+ const c=cls,list=store[c].filter(canPub);$('yes').disabled=true;
+ try{await write(c,list,[]);list.forEach(r=>r.pub=sigs.get(r));say(`اتنشرت ${list.length} نتيجة. أولياء الأمور يقدروا يشوفوها دلوقتي.`,true)}
+ catch(e){fail(e,'النشر ما تمّش، ومفيش نتيجة اتغيّرت.')}
+ finally{$('yes').disabled=false;$('ask').close();refresh()}};
+async function hold(r){
+ const c=cls,was=r.held,pub=r.pub;r.held=!was;r.pub=null;
+ try{await write(c,[],r.held&&pub?[r]:[]);say(r.held?`اتحجبت نتيجة ${r.name}.`:`اتلغى حجب ${r.name}. انشر عشان النتيجة تظهر.`,true)}
+ catch(e){r.held=was;r.pub=pub;fail(e,'الحجب ما اتغيّرش.')}
+ refresh()}
+// ===== قاعدة البيانات =====
+const sheetRef=c=>doc(db,'imtsMarkSheets',`${EXAM_ID}_${key(c)}`),pubRef=s=>doc(db,'imtsPublicResults',`${EXAM_ID}_${s}`);
+const sigs=new WeakMap();let timer=0,edits=0,chain=Promise.resolve(),dirty=new Set();
+function fail(e,t){console.error(e);say(e.message==='STALE'?'حد تاني عدّل الكشف ده. حدّث الصفحة عشان تشوف آخر نسخة، وبعدها كمّل.':e.code==='permission-denied'?`${t} الحساب مالوش صلاحية.`:`${t} راجع الإنترنت وجرّب تاني.`)}
+// المسودة والنشر والحجب بيتكتبوا في عملية واحدة: يا كله يتم يا ولا حاجة
+function write(c,publish,remove){
+ clearTimeout(timer);
+ const job=chain.then(async()=>{
+  const at=edits,now=store[c],rows={};publish.forEach(r=>sigs.set(r,sigFor(c,r)));
+  now.forEach(r=>{if(r.any||r.held||r.sex)rows[r.seat]={sex:r.sex,marks:{...r.m},held:!!r.held,pub:publish.includes(r)?sigs.get(r):r.pub||null}});
+  const next=(revs[c]||0)+1;
+  await runTransaction(db,async t=>{
+   const s=await t.get(sheetRef(c));if((s.exists()?s.data().rev:0)!==(revs[c]||0))throw Error('STALE');
+   t.set(sheetRef(c),{examId:EXAM_ID,classKey:key(c),rev:next,rows,updatedBy:auth.currentUser.uid,updatedAt:serverTimestamp()});
+   for(const r of publish){const x=JSON.parse(sigs.get(r));t.set(pubRef(r.seat),{examId:EXAM_ID,seat:x.seat,name:x.name,female:x.f,grade:Number(x.g[1]),track:key(c).split('-')[1],exempt:x.exempt,marks:x.m,publishedAt:serverTimestamp()})}
+   for(const r of remove)t.delete(pubRef(r.seat));
+  });
+  revs[c]=next;if(at===edits)dirty.delete(c);if(c===cls&&at===edits)$('saved').textContent='كل التعديلات محفوظة';
+ });
+ chain=job.catch(()=>{});return job;
+}
+function save(){const c=cls;edits++;dirty.add(c);$('saved').textContent='جاري الحفظ…';clearTimeout(timer);timer=setTimeout(()=>write(c,[],[]).catch(e=>{if(c===cls)$('saved').textContent='لسه مش محفوظ';fail(e,'التعديل ما اتحفظش.')}),700)}
+addEventListener('beforeunload',e=>{if(dirty.size)e.preventDefault()});
+async function load(c){
+ const q=n=>getDocs(query(collection(db,n),where('classKey','==',key(c))));
+ const [en,pu,sh]=await Promise.all([q('imtsPupilEnrollments'),q('imtsPrivatePupils'),getDoc(sheetRef(c))]);
+ const names=new Map(pu.docs.map(d=>[d.id,d.data().name])),old=sh.exists()?sh.data():{rev:0,rows:{}};
+ revs[c]=old.rev;
+ const list=en.docs.map(d=>d.data()).filter(d=>d.year===ROSTER_YEAR&&d.status==='active').sort((a,b)=>a.rosterSerial-b.rosterSerial);
+ if(list.some(d=>!names.get(d.pupilId)||!/^\d{1,12}$/.test(d.seat)))throw Error('ROSTER');
+ store[c]=list.map(d=>{const o=old.rows[d.seat];return{id:d.pupilId,seat:d.seat,name:names.get(d.pupilId),sex:o?.sex||'',held:!!o?.held,pub:o?.pub||null,m:Object.fromEntries(subs(c).map(s=>[s.k,o?.marks?.[s.k]??'']))}});
+ check(store[c],c);const seats=new Set(list.map(d=>d.seat));return Object.entries(old.rows).filter(([s,o])=>o.pub&&!seats.has(s)).map(([s])=>s);
+}
+async function open(c){
+ if(dirty.size){try{await write([...dirty][0],[],[])}catch(e){fail(e,'التعديل الأخير ما اتحفظش، فما اتنقلناش لفصل تاني.');return}}
+ cls=c;say('');$('saved').textContent='';if(!store[c]){$('review').hidden=true;$('tpl').disabled=$('pick').disabled=true;classes();$('upTitle').textContent='جاري تحميل الكشف…';
+  try{const left=await load(c);if(cls!==c)return;draw();if(!store[c].length)say(`مفيش طلاب مسجلين في ${title()} لسنة ${ROSTER_YEAR}.`);else if(left.length)say(`فيه نتايج منشورة لأرقام مش في الكشف الحالي: ${left.join('، ')}. راجعها.`)}
+  catch(e){if(cls!==c)return;$('upTitle').textContent=title();delete store[c];e.message==='ROSTER'?say('فيه طالب في الكشف ناقصه اسم أو رقم جلوس. راجع كشف الأسماء.'):fail(e,'الكشف ما اتحمّلش.')}
+ }else draw();
+}
+// ===== تصحيح الاسم =====
+let renaming=null;
+function rename(c,r){renaming={c,r};$('renOld').textContent=`رقم الجلوس ${r.seat}. الاسم الحالي: ${r.name}`;$('renNew').value=r.name;$('renErr').textContent='';$('ren').showModal();$('renNew').select()}
+$('renForm').onsubmit=async e=>{e.preventDefault();const{c,r}=renaming,name=String($('renNew').value).replace(/\s+/g,' ').trim(),b=$('renForm').querySelector('button');
+ if(name.length<3){$('renErr').textContent='اكتب الاسم كامل.';return}
+ if(name===r.name){$('ren').close();return}
+ if(store[c].some(x=>x!==r&&plain(x.name)===plain(name))){$('renErr').textContent='فيه طالب تاني بنفس الاسم في الفصل ده.';return}
+ b.disabled=true;
+ try{await updateDoc(doc(db,'imtsPrivatePupils',r.id),{name});r.name=name;$('ren').close();if(c===cls)draw();say(r.pub?`اتصحّح الاسم إلى «${name}». انشر النتيجة تاني عشان يظهر لولي الأمر.`:`اتصحّح الاسم إلى «${name}».`,true)}
+ catch(x){console.error(x);$('renErr').textContent=x.code==='permission-denied'?'الحساب مالوش صلاحية.':'الاسم ما اتحفظش. راجع الإنترنت وجرّب تاني.'}
+ finally{b.disabled=false}};
+// ===== التنقل بين الصفحات =====
+async function show(t){
+ if(dirty.size){try{await write([...dirty][0],[],[])}catch(e){fail(e,'التعديل الأخير ما اتحفظش، فما اتنقلناش.');return}}
+ tab=t;say('');document.querySelectorAll('[data-page]').forEach(x=>x.hidden=x.dataset.page!==t);
+ document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(t==='marks')await open(cls);if(t==='all')await loadAll();if(t==='staff')await loadStaff();
+}
+$('nav').onclick=e=>{const t=e.target.dataset.tab;if(t&&t!==tab)show(t)};
+// ===== كل النتائج =====
+const KEYS=['arabic','math','social','science','english','religion','technology','highlevel'];
+$('fc').innerHTML='<option value="">كل الفصول</option>'+Object.keys(MAX).map(c=>`<option value="${c}">${title(c)}</option>`).join('');
+const STATES=['منشورة','جاهزة','اتعدلت، انشر تاني','ناقص درجات','فيه خطأ','محجوبة','لسه مفيش'];
+$('fs').innerHTML='<option value="">كل الحالات</option>'+STATES.map(x=>`<option>${x}</option>`).join('');
+const stateOf=(r,c)=>{const x=status(r,c);return x[1]==='ناقص درجة'?['m','ناقص درجات']:x};
+async function loadAll(){
+ $('ab').innerHTML='<tr><td colspan="8">جاري تحميل النتائج…</td></tr>';
+ // نقرا من القاعدة كل مرة عشان تظهر تعديلات باقي المسؤولين
+ try{await Promise.all(Object.keys(MAX).map(load));if(tab==='all')drawAll()}
+ catch(e){Object.keys(MAX).forEach(c=>delete store[c]);$('ab').innerHTML='';e.message==='ROSTER'?say('فيه طالب في الكشف ناقصه اسم أو رقم جلوس. راجع كشف الأسماء.'):fail(e,'النتائج ما اتحمّلتش.')}
+}
+function filtered(){const q=plain($('fq').value),c0=$('fc').value,s0=$('fs').value;
+ return Object.keys(MAX).filter(c=>!c0||c===c0).flatMap(c=>(store[c]||[]).map((r,i)=>({c,r,i,st:stateOf(r,c)}))).filter(x=>(!q||plain(x.r.name).includes(q)||x.r.seat.includes(q))&&(!s0||x.st[1]===s0))}
+const calc=x=>x.r.any&&!x.r.bad?compute(toResult(x.r,x.c)):null;
+function drawAll(){
+ const list=filtered(),n=t=>list.filter(x=>x.st[1]===t).length;
+ $('as').innerHTML=`<span><b>${list.length}</b> طالب</span><span class="g"><b>${n('منشورة')}</b> منشورة</span><span class="m"><b>${n('ناقص درجات')+n('اتعدلت، انشر تاني')}</b> محتاجة متابعة</span>`;
+ $('ab').innerHTML=list.map(x=>{const k=calc(x),full=k&&!x.r.gaps;return`<tr><td class="nm txt">${esc(x.r.name)}</td><td>${x.r.seat}</td><td>${title(x.c)}</td><td class="t">${k?`<bdi dir="ltr">${k.got} / ${k.max}</bdi>`:'–'}</td><td>${full?`<bdi dir="ltr">${k.pct}%</bdi>`:'–'}</td><td>${full?(k.low.length?'يحتاج متابعة':k.label):'–'}</td><td><span class="tag ${x.st[0]}">${x.st[1]}</span></td><td class="act"><button type="button" data-c="${x.c}" data-i="${x.i}">افتح</button></td></tr>`}).join('')||'<tr><td colspan="8">مفيش نتائج بالاختيارات دي.</td></tr>';
+}
+for(const id of['fq','fc','fs'])$(id).addEventListener('input',drawAll);
+$('ab').onclick=async e=>{const c=e.target.dataset.c;if(!c)return;const i=e.target.dataset.i;cls=c;await show('marks');const tr=$('tb').rows[i];tr?.scrollIntoView({block:'center'});tr?.querySelector('[data-m]').focus({preventScroll:true})};
+$('fx').onclick=async()=>{
+ const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('كل النتائج',{views:[{rightToLeft:true,state:'frozen',ySplit:1}]});
+ ws.addRow(['رقم الجلوس','اسم الطالب','الفصل',...KEYS.map(k=>NAMES[k][0]),'المجموع','من','النسبة','التقدير','الحالة']);
+ for(const x of filtered()){const k=calc(x),full=k&&!x.r.gaps;ws.addRow([x.r.seat,x.r.name,title(x.c),...KEYS.map(s=>{const v=x.r.m[s]??'';return/^\d/.test(v)?Number(v):v}),k?k.got:'',k?k.max:'',full?k.pct/100:'',full?(k.low.length?'يحتاج متابعة':k.label):'',x.st[1]])}
+ ws.columns.forEach((c,i)=>c.width=i===1?34:15);ws.getColumn(14).numFmt='0.0%';ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C4A6E'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});ws.autoFilter={from:'A1',to:'P1'};
+ saveFile(await wb.xlsx.writeBuffer(),`كل النتائج ${EXAM}.xlsx`)};
+// ===== الحسابات: للمدير الرئيسي فقط، والقواعد بتأكد ده =====
+const ROLE={owner:'مدير رئيسي',results:'مسؤول نتائج'};let staff=[];
+const staffRef=e=>doc(db,'imtsAdmins',e),staffDoc=x=>({email:x.email,name:x.name,role:x.role,active:x.active,updatedBy:me.email,updatedAt:serverTimestamp()});
+async function loadStaff(){try{staff=(await getDocs(collection(db,'imtsAdmins'))).docs.map(d=>d.data()).sort((a,b)=>a.email<b.email?-1:1);drawStaff()}catch(e){fail(e,'الحسابات ما اتحمّلتش.')}}
+function drawStaff(){$('sb').innerHTML=staff.map((x,i)=>{const mine=x.email===me.email;return`<tr data-i="${i}"><td class="nm txt">${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${mine?ROLE[x.role]:`<select class="role" aria-label="صلاحية ${esc(x.name)}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${k===x.role?' selected':''}>${v}</option>`).join('')}</select>`}</td><td><span class="tag ${x.active?'g1':'h'}">${x.active?'شغال':'موقوف'}</span></td><td class="act">${mine?'حسابك':`<button type="button">${x.active?'إيقاف':'تشغيل'}</button>`}</td></tr>`}).join('')}
+async function saveStaff(x,done){try{await setDoc(staffRef(x.email),staffDoc(x));await loadStaff();say(done,true)}catch(e){await loadStaff();fail(e,'التعديل ما اتحفظش.')}}
+$('sb').onchange=e=>{const x=staff[e.target.closest('tr').dataset.i];saveStaff({...x,role:e.target.value},`صلاحية ${x.name} بقت: ${ROLE[e.target.value]}.`)};
+$('sb').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const x=staff[e.target.closest('tr').dataset.i];saveStaff({...x,active:!x.active},x.active?`اتوقف حساب ${x.name}.`:`اتشغّل حساب ${x.name}.`)};
+$('addStaff').onsubmit=async e=>{e.preventDefault();const x={email:$('ne').value.trim().toLowerCase(),name:$('nn').value.replace(/\s+/g,' ').trim(),role:$('nr').value,active:true};
+ if(staff.some(y=>y.email===x.email)){say('البريد ده مضاف قبل كده.');return}
+ await saveStaff(x,`اتضاف ${x.name}. خليه يفتح الصفحة ويدوس «أول مرة أدخل» بنفس البريد.`);if(staff.some(y=>y.email===x.email))$('addStaff').reset()};
+// ===== Excel =====
+function saveFile(buf,name){const u=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const norm=v=>{const p=plain(v);return['غ','غائب','غايب'].includes(p)?'غ':['معفي','معفاه'].includes(p)?'معفى':clean(v)};
+const HEAD={seat:['رقم الجلوس','جلوس','seat'],name:['اسم الطالب','الاسم','اسم الطالبه','name'],sex:['النوع','الجنس','gender']};
+const cellText=c=>{let v=c.value;if(v&&typeof v==='object')v=v.result??(v.richText?v.richText.map(t=>t.text).join(''):v.text??(v.formula||v.sharedFormula?'':v.error??''));return clean(typeof v==='number'?Math.round(v*1e6)/1e6:v)};
+async function parse(buf){
+ const wb=new ExcelJS.Workbook();try{await wb.xlsx.load(buf)}catch{throw Error('الملف ما اتفتحش. احفظه من Excel بصيغة xlsx وارفعه تاني.')}
+ const ws=wb.worksheets.find(w=>w.state==='visible'&&w.rowCount>0);if(!ws)throw Error('الملف فاضي.');
+ const all=[];const width=Math.min(ws.columnCount,40);
+ for(let n=1;n<=Math.min(ws.rowCount,600);n++)all.push(Array.from({length:width},(_,c)=>cellText(ws.getRow(n).getCell(c+1))));
+ const has=(row,keys)=>row.findIndex(x=>x&&keys.some(k=>plain(k)===plain(x)));
+ const h=all.slice(0,12).findIndex(r=>has(r,HEAD.name)>=0);if(h<0)throw Error('مش لاقي صف العناوين. لازم يكون فيه عمود «اسم الطالب».');
+ const hr=all[h],col={};for(const k in HEAD)col[k]=has(hr,HEAD[k]);
+ const miss=[];if(col.seat<0)miss.push('رقم الجلوس');if(col.sex<0)miss.push('النوع');
+ const other=!lang()&&has(hr,NAMES.highlevel)>=0;if(other)throw Error(`الملف فيه المستوى الرفيع، يعني غالبًا كشف لغات. انت مختار ${title()}.`);
+ for(const s of subs()){col[s.k]=has(hr,[...NAMES[s.k],s.k,...(s.k==='technology'?['تكنولوجيا']:s.k==='social'?['الدراسات']:[])]);if(col[s.k]<0)miss.push(s.name)}
+ if(miss.length)throw Error(`الملف ناقصه أعمدة: ${miss.join('، ')}.`);
+ // لو الملف فيه صف «الدرجة الكبرى» لازم يطابق درجات الفصل
+ const mi=all.findIndex((r,i)=>Math.abs(i-h)<=2&&r.some(x=>['الدرجه الكبري','الدرجه','النهايه العظمي'].map(plain).includes(plain(x)))&&i!==h);
+ if(mi>=0){const d=subs().filter(s=>Number(all[mi][col[s.k]])!==s.max);if(d.length)throw Error(`الدرجة الكبرى في الملف مش مطابقة لـ ${title()}:\n`+d.map(s=>`${s.name}: في الملف ${all[mi][col[s.k]]||'فاضية'}، والمعتمد ${s.max}`).join('\n'))}
+ const rows=all.slice(Math.max(h,mi)+1).map(r=>({seat:r[col.seat],name:r[col.name],sex:({'انثي':'أنثى','بنت':'أنثى','ذكر':'ذكر','ولد':'ذكر'})[plain(r[col.sex])]??'',m:Object.fromEntries(subs().map(s=>[s.k,norm(r[col[s.k]])]))})).filter(r=>r.seat||r.name||Object.values(r.m).some(Boolean));
+ if(!rows.length)throw Error('الملف مفيهوش طلاب تحت العناوين.');
+ if(ws.rowCount>600)throw Error('الملف أكبر من 600 صف. ارفع فصل واحد في كل ملف.');
+ return rows;
+}
+async function template(){
+ const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet(title(),{views:[{rightToLeft:true,state:'frozen',xSplit:2,ySplit:2}]}),S=subs();
+ ws.addRow(['رقم الجلوس','اسم الطالب','النوع',...S.map(s=>s.name)]);ws.addRow(['','الدرجة الكبرى','',...S.map(s=>s.max)]);
+ ws.columns.forEach((c,i)=>c.width=i===1?34:i<3?13:Math.max(12,S[i-3].name.length+3));
+ [1,2].forEach(n=>ws.getRow(n).eachCell({includeEmpty:true},c=>{c.font={bold:true,color:{argb:n===1?'FFFFFFFF':'FF0C4A6E'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:n===1?'FF0C4A6E':'FFE6F1F8'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}}));ws.getRow(1).height=32;
+ store[cls].forEach(r=>ws.addRow([r.seat,r.name,r.sex,...S.map(s=>/^\d/.test(r.m[s.k])?Number(r.m[s.k]):r.m[s.k])]));
+ for(let n=3;n<=store[cls].length+2;n++){ws.getCell(n,3).dataValidation={type:'list',allowBlank:true,formulae:['"ذكر,أنثى"'],showErrorMessage:true,errorTitle:'النوع',error:'اختار ذكر أو أنثى'};
+  S.forEach((s,i)=>{const c=ws.getCell(n,i+4),a=c.address;c.alignment={horizontal:'center'};c.dataValidation={type:'custom',allowBlank:true,formulae:[`OR(${a}="غ",${s.k==='religion'?`${a}="معفى",`:''}AND(ISNUMBER(${a}),${a}>=0,${a}<=${s.max}))`],showErrorMessage:true,errorTitle:s.name,error:`من 0 إلى ${s.max}، أو غ للغائب`}})}
+ return wb.xlsx.writeBuffer();
+}
+$('tpl').onclick=async()=>saveFile(await template(),`قالب درجات ${title()}.xlsx`);
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const target=cls;say('');
+ try{if(!/\.xlsx$/i.test(f.name))throw Error('ارفع ملف Excel بصيغة xlsx.');if(f.size>3e6)throw Error('الملف كبير. ارفع ملف الفصل الواحد من غير صور.');
+  const rows=await parse(await f.arrayBuffer());if(target!==cls)return;
+  // كل سطر لازم يطابق طالب في قاعدة البيانات بالرقم والاسم، عشان درجات طالب ما تروحش لغيره
+  const map=new Map(store[target].map(r=>[r.seat,r])),seen=new Set(),bad=[];
+  for(const x of rows){const r=map.get(x.seat);
+   if(!r)bad.push(`${x.name||'سطر بدون اسم'}: رقم الجلوس ${x.seat||'ناقص'} مش في ${title()}`);
+   else if(seen.has(x.seat))bad.push(`رقم الجلوس ${x.seat} مكرر في الملف`);
+   else if(plain(x.name)!==plain(r.name))bad.push(`رقم ${x.seat}: الاسم في الملف «${x.name}»، وفي قاعدة البيانات «${r.name}»`);
+   seen.add(x.seat)}
+  if(bad.length)throw Error(`الملف ما اترفعش، ومفيش درجة اتغيّرت:\n${bad.slice(0,12).join('\n')}${bad.length>12?`\nو${bad.length-12} غيرهم`:''}`);
+  let kept=0;
+  for(const x of rows){const r=map.get(x.seat);if(x.sex)r.sex=x.sex;for(const k in x.m){if(x.m[k])r.m[k]=x.m[k];else if(r.m[k])kept++}}
+  draw();save();const not=map.size-seen.size;
+  say(`اتقرت درجات ${rows.length} طالب من «${f.name}».${not?` فيه ${not} طالب مش في الملف.`:''}${kept?` فيه ${kept} خانة فاضية في الملف، وسبنا درجتها القديمة.`:''}`,true)}
+ catch(x){say(/[\u0600-\u06ff]/.test(x.message)?x.message:'حصلت مشكلة في قراءة الملف. راجع القالب وجرّب تاني.')}};
+// ===== الدخول =====
+const auth=getAuth(app);if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
+let signup=false;
+const AUTHERR={'auth/network-request-failed':'مفيش اتصال بالإنترنت.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرّب تاني.','auth/email-already-in-use':'البريد ده له كلمة سر بالفعل. ادخل بيها، أو دوس «نسيت كلمة السر».','auth/weak-password':'كلمة السر ضعيفة. اختار واحدة أطول.','auth/operation-not-allowed':'الدخول بالبريد مش متفعّل في Firebase. بلّغ المدير.','auth/admin-restricted-operation':'إنشاء الحسابات مقفول في Firebase. بلّغ المدير.'};
+$('mode').onclick=()=>{signup=!signup;$('lt').textContent=signup?'أول دخول':'دخول الإدارة';$('lp').hidden=!signup;$('lb').textContent=signup?'اعمل كلمة السر':'دخول';$('mode').textContent=signup?'عندي كلمة سر':'أول مرة أدخل';$('pass').autocomplete=signup?'new-password':'current-password';$('gerr').textContent=''};
+$('login').onsubmit=async e=>{e.preventDefault();$('gerr').textContent='';const mail=$('email').value.trim().toLowerCase(),pw=$('pass').value;
+ if(signup&&pw.length<8){$('gerr').textContent='كلمة السر لازم تكون 8 حروف أو أكتر.';return}
+ $('lb').disabled=true;
+ try{await setPersistence(auth,browserSessionPersistence);
+  if(signup){const u=(await createUserWithEmailAndPassword(auth,mail,pw)).user;await sendEmailVerification(u);$('why').textContent='بعتنالك رابط التأكيد على بريدك. افتحه وارجع دوس «جرّب تاني».'}
+  else await signInWithEmailAndPassword(auth,mail,pw)}
+ catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||(signup?'الحساب ما اتعملش. راجع البريد وجرّب تاني.':'البريد أو كلمة السر غير صحيحة.')}
+ finally{$('lb').disabled=false;$('pass').value=''}};
+$('forgot').onclick=async()=>{const mail=$('email').value.trim();if(!mail){$('gerr').textContent='اكتب بريدك فوق الأول.';return}
+ try{await sendPasswordResetEmail(auth,mail);$('gerr').textContent='لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.'}catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||'لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.'}};
+$('out').onclick=async()=>{if(dirty.size){try{await write([...dirty][0],[],[])}catch(e){fail(e,'التعديل الأخير ما اتحفظش، فما خرجناش.');return}}await signOut(auth);location.reload()};
+$('again').onclick=async()=>{await auth.currentUser?.reload();await auth.currentUser?.getIdToken(true);enter(auth.currentUser)};
+$('verify').onclick=async()=>{try{await sendEmailVerification(auth.currentUser);$('why').textContent='بعتنالك رابط التأكيد. افتحه من بريدك وارجع دوس «جرّب تاني».'}catch{$('gerr').textContent='الرابط ما اتبعتش. جرّب كمان شوية.'}};
+async function enter(u){
+ me=null;$('nav').hidden=true;$('work').hidden=true;$('gate').hidden=false;$('login').hidden=!!u;$('blocked').hidden=!u;$('out').hidden=!u;$('verify').hidden=true;$('gerr').textContent='';if(!u)return;
+ $('why').textContent='جاري التأكد من الصلاحية…';
+ if(!u.emailVerified){$('why').textContent='لازم تأكد بريدك الأول.';$('verify').hidden=false;return}
+ try{const s=await getDoc(staffRef(u.email));if(!s.exists()||!s.data().active){$('why').textContent=s.exists()?'الحساب ده موقوف. كلّم المدير الرئيسي.':'البريد ده مش من حسابات الإدارة. كلّم المدير الرئيسي يضيفه.';return}me=s.data()}
+ catch(e){console.error(e);$('why').textContent='ما قدرناش نتأكد من صلاحية الحساب.';return}
+ $('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=me.role!=='owner';show('marks');
+}
+onAuthStateChanged(auth,enter);
+</script>
+</body>
+</html>
