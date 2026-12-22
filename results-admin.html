@@ -113,6 +113,9 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
   <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء.</p>
   <form class="fields" id="addStaff"><label>البريد<input id="ne" type="email" dir="ltr" autocomplete="off" required></label><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>الصلاحية<select id="nr"><option value="results">مسؤول نتائج</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
   <div class="wrap"><table class="g wide"><thead><tr><th class="nm">الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
+  <h2 style="margin-top:28px">نسخة احتياطية</h2>
+  <p>ملف فيه الطلاب وأرقام الجلوس والدرجات والنتائج والحسابات، من غير كلمات السر. فيه بيانات أطفال، احفظه في مكان آمن وما تبعتوش لحد.</p>
+  <div class="row"><button class="btn quiet" id="bk">نزّل نسخة احتياطية</button><span id="bks" role="status"></span></div>
 </section>
 </main>
 <dialog id="view" aria-labelledby="vt"><div class="hd"><h2 id="vt">اللي ولي الأمر هيشوفه</h2><button class="btn quiet" data-x>اقفل</button></div><div class="slip" id="dlgSlip"></div><div id="dlgCert"><div class="frame" id="frame"><div class="cert" id="cert"></div></div></div></dialog>
@@ -124,6 +127,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 import {getAuth,connectAuthEmulator,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,verifyPasswordResetCode,confirmPasswordReset,applyActionCode,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,runTransaction,setDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
+import {makeBackup} from './backup.js';
 import {EXAM,EXAM_ID,YEAR,ROSTER_YEAR,GRADES,NAMES,MAX,$,esc,compute,render,fitCert} from './results-shared.js';
 $('exam').textContent=EXAM+' '+YEAR;
 const store={};            // كشف كل فصل بعد تحميله: صفوف + رقم نسخة للحماية من تعديل شخصين معًا
@@ -367,6 +371,12 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   draw();save();const not=map.size-seen.size;
   say(`اتقرت درجات ${rows.length} طالب من «${f.name}».${not?` فيه ${not} طالب مش في الملف.`:''}${kept?` فيه ${kept} خانة فاضية في الملف، وسبنا درجتها القديمة.`:''}`,true)}
  catch(x){say(/[\u0600-\u06ff]/.test(x.message)?x.message:'حصلت مشكلة في قراءة الملف. راجع القالب وجرّب تاني.')}};
+// ===== نسخة احتياطية: للمدير الرئيسي =====
+$('bk').onclick=async()=>{$('bk').disabled=true;$('bks').textContent='جاري تجهيز النسخة…';
+ try{const b=await makeBackup(db,['imtsAdmins','imtsPrivatePupils','imtsPupilEnrollments','imtsMarkSheets','imtsPublicResults'],me.email),u=URL.createObjectURL(new Blob([b.text],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=b.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
+  $('bks').textContent=`النسخة نزلت: ${b.counts.imtsPrivatePupils} طالب، ${b.counts.imtsMarkSheets} كشف درجات، ${b.counts.imtsPublicResults} نتيجة منشورة.`}
+ catch(e){console.error(e);$('bks').textContent=e.code==='permission-denied'?'النسخة ما اتعملتش. الحساب مالوش صلاحية.':'النسخة ما اتعملتش. راجع الإنترنت وجرّب تاني.'}
+ finally{$('bk').disabled=false}};
 // ===== الدخول =====
 const auth=getAuth(app);auth.languageCode='ar';   // رسائل البريد بالعربي
 if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
