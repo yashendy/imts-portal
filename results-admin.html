@@ -293,14 +293,14 @@ const calc=x=>x.r.any&&!x.r.bad?compute(toResult(x.r,x.c)):null;
 function drawAll(){
  const list=filtered(),n=t=>list.filter(x=>x.st[1]===t).length;
  $('as').innerHTML=`<span><b>${list.length}</b> طالب</span><span class="g"><b>${n('منشورة')}</b> منشورة</span><span class="m"><b>${n('ناقص درجات')+n('اتعدلت، انشر تاني')}</b> محتاجة متابعة</span>`;
- $('ab').innerHTML=list.map(x=>{const k=calc(x),full=k&&!x.r.gaps;return`<tr><td class="nm txt">${esc(x.r.name)}</td><td>${x.r.seat}</td><td>${title(x.c)}</td><td class="t">${k?`<bdi dir="ltr">${k.got} / ${k.max}</bdi>`:'–'}</td><td>${full?`<bdi dir="ltr">${k.pct}%</bdi>`:'–'}</td><td>${full?(k.low.length?'يحتاج متابعة':k.label):'–'}</td><td><span class="tag ${x.st[0]}">${x.st[1]}</span></td><td class="act"><button type="button" data-c="${x.c}" data-i="${x.i}">افتح</button></td></tr>`}).join('')||'<tr><td colspan="8">مفيش نتائج بالاختيارات دي.</td></tr>';
+ $('ab').innerHTML=list.map(x=>{const k=calc(x),full=k&&!x.r.gaps;return`<tr><td class="nm txt">${esc(x.r.name)}</td><td>${x.r.seat}</td><td>${title(x.c)}</td><td class="t">${k?`<bdi dir="ltr">${k.got} / ${k.max}</bdi>`:'–'}</td><td>${full?`<bdi dir="ltr">${k.pct}%</bdi>`:'–'}</td><td>${full?(k.verdict):'–'}</td><td><span class="tag ${x.st[0]}">${x.st[1]}</span></td><td class="act"><button type="button" data-c="${x.c}" data-i="${x.i}">افتح</button></td></tr>`}).join('')||'<tr><td colspan="8">مفيش نتائج بالاختيارات دي.</td></tr>';
 }
 for(const id of['fq','fc','fs'])$(id).addEventListener('input',drawAll);
 $('ab').onclick=async e=>{const c=e.target.dataset.c;if(!c)return;const i=e.target.dataset.i;cls=c;await show('marks');const tr=$('tb').rows[i];tr?.scrollIntoView({block:'center'});tr?.querySelector('[data-m]').focus({preventScroll:true})};
 $('fx').onclick=async()=>{
  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('كل النتائج',{views:[{rightToLeft:true,state:'frozen',ySplit:1}]});
  ws.addRow(['رقم الجلوس','اسم الطالب','الفصل',...KEYS.map(k=>NAMES[k][0]),'المجموع','من','النسبة','التقدير','الحالة']);
- for(const x of filtered()){const k=calc(x),full=k&&!x.r.gaps;ws.addRow([x.r.seat,x.r.name,title(x.c),...KEYS.map(s=>{const v=x.r.m[s]??'';return/^\d/.test(v)?Number(v):v}),k?k.got:'',k?k.max:'',full?k.pct/100:'',full?(k.low.length?'يحتاج متابعة':k.label):'',x.st[1]])}
+ for(const x of filtered()){const k=calc(x),full=k&&!x.r.gaps;ws.addRow([x.r.seat,x.r.name,title(x.c),...KEYS.map(s=>{const v=x.r.m[s]??'';return/^\d/.test(v)?Number(v):v}),k?k.got:'',k?k.max:'',full?k.pct/100:'',full?(k.verdict):'',x.st[1]])}
  ws.columns.forEach((c,i)=>c.width=i===1?34:15);ws.getColumn(14).numFmt='0.0%';ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C4A6E'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});ws.autoFilter={from:'A1',to:'P1'};
  saveFile(await wb.xlsx.writeBuffer(),`كل النتائج ${EXAM}.xlsx`)};
 // ===== الحسابات: للمدير الرئيسي فقط، والقواعد بتأكد ده =====
