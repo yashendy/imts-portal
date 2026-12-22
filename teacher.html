@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>رصد الدرجات | المعلم</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="results.css">
+<link rel="stylesheet" href="manage.css">
+<link rel="icon" href="logo.png">
+<style>
+.top{background:#083751;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}.top img{width:44px;height:46px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}.top b{flex:1;font-size:18px;line-height:1.4}.top small{display:block;font-weight:400}
+main{max-width:760px;margin:auto;padding:20px 16px 110px;display:block}main>*+*{margin-top:14px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:76px;padding:12px 16px;border:2px solid #c9d8e1;border-radius:12px;background:#fff;color:var(--ink);text-align:right;cursor:pointer}.sh:hover{border-color:var(--blue)}.sh b{display:block;font-size:18px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 84px 64px;gap:10px;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}.st small{color:var(--mid);display:block}.st span{line-height:1.5}
+.st input{height:48px!important;margin:0!important;text-align:center;font-size:20px;font-weight:700!important}.st input.bad{border-color:var(--red);background:#fbe3e5}
+.st button{height:48px;border:2px solid #b5c6d1;border-radius:9px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;padding:0}.st button[aria-pressed=true]{background:#5b3a00;border-color:#5b3a00;color:#fff}
+.st.rel{grid-template-columns:minmax(0,1fr) 74px 58px 58px}
+.end{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;box-shadow:0 -3px 12px #0a22331a}.end div{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<div class="demo" id="local" hidden>نسخة تجريبية ببيانات وهمية</div>
+<div class="top"><img src="logo.png" alt=""><b>رصد الدرجات<small id="who"></small></b><button class="lnk" id="out" style="color:#fff" hidden>خروج</button></div>
+<main>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<section id="gate"><p id="why">جاري التأكد من الصلاحية…</p><a id="go" href="results-admin.html" hidden>ادخل بحسابك</a></section>
+<section id="home" hidden><h1 style="font-size:24px">كشوفك</h1><p id="hs" style="margin-bottom:12px"></p><div id="hl" style="display:grid;gap:10px"></div></section>
+<section id="sheet" hidden><button class="lnk" id="back">رجوع لكشوفك</button><h1 id="t" style="font-size:24px"></h1><p id="ts"></p><div class="warn" id="note" style="margin:10px 0" hidden></div>
+<label for="q">ابحث بالاسم أو رقم الجلوس<input id="q" type="search" autocomplete="off"></label><div id="rows" style="margin-top:8px"></div></section>
+</main>
+<div class="end" id="end" hidden><div><span role="status"><b id="prog"></b><br><small id="saved"></small></span><button class="btn" id="submit">سلّم الدرجات</button></div></div>
+<dialog id="ask" aria-labelledby="at"><form method="dialog"><h2 id="at">تسليم الدرجات؟</h2><p id="ax" style="margin:10px 0 16px"></p><div class="f"><button class="btn" value="yes" id="yes">أيوه، سلّم</button><button class="btn q" value="no">رجوع</button></div></form></dialog>
+<script type="module" src="teacher.js"></script>
+</body>
+</html>

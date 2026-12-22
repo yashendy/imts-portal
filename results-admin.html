@@ -73,7 +73,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <body>
 <div class="demo" id="local" hidden>تجربة على المحاكي المحلي</div>
 <header><img src="logo.png" alt=""><div><b>إدارة النتائج</b><span id="exam"></span></div><button id="out" hidden>خروج</button></header>
-<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a id="yearsLink" href="years.html" hidden>الفصول والسنين</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a></nav>
+<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a href="teachers.html">المعلمين</a><a id="yearsLink" href="years.html" hidden>الفصول والسنين</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a></nav>
 <main id="gate" class="gate">
 <form class="box" id="login"><h1 id="lt">دخول الإدارة</h1><p id="lp" hidden>استخدم البريد اللي المدير أضافه، واختار كلمة سر من 8 حروف أو أكتر.</p><label for="email">البريد</label><input id="email" type="email" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="mode">أول مرة أدخل</button><button type="button" id="forgot">نسيت كلمة السر</button></div></form>
 <form class="box" id="reset" hidden><h1>كلمة سر جديدة</h1><p id="rwho"></p><label for="np">كلمة السر الجديدة</label><input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><label for="np2">اكتبها تاني</label><input id="np2" type="password" autocomplete="new-password" dir="ltr" required><button class="btn">احفظ كلمة السر</button></form>
@@ -110,8 +110,8 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 </section>
 <section class="box" data-page="staff" hidden>
   <h1>الحسابات والصلاحيات</h1>
-  <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء. موظف التسجيل يضيف الطلاب ويعدّل بياناتهم، وما يشوفش الدرجات.</p>
-  <form class="fields" id="addStaff"><label>البريد<input id="ne" type="email" dir="ltr" autocomplete="off" required></label><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>الصلاحية<select id="nr"><option value="results">مسؤول نتائج</option><option value="registrar">موظف تسجيل</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
+  <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء. موظف التسجيل يضيف الطلاب ويعدّل بياناتهم، وما يشوفش الدرجات. المعلم يرصد درجات مواده بس، وبتحددها من صفحة المعلمين.</p>
+  <form class="fields" id="addStaff"><label>البريد<input id="ne" type="email" dir="ltr" autocomplete="off" required></label><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>الصلاحية<select id="nr"><option value="results">مسؤول نتائج</option><option value="registrar">موظف تسجيل</option><option value="teacher">معلم</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
   <div class="wrap"><table class="g wide"><thead><tr><th class="nm">الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
   <h2 style="margin-top:28px">نسخة احتياطية</h2>
   <p>ملف فيه الطلاب وأرقام الجلوس والدرجات والنتائج والحسابات، وبيانات أولياء الأمور وسجل التعديلات، من غير كلمات السر. فيه بيانات أطفال، احفظه في مكان آمن وما تبعتوش لحد.</p>
@@ -311,7 +311,7 @@ $('fx').onclick=async()=>{
  ws.columns.forEach((c,i)=>c.width=i===1?34:15);ws.getColumn(14).numFmt='0.0%';ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C4A6E'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});ws.autoFilter={from:'A1',to:'P1'};
  saveFile(await wb.xlsx.writeBuffer(),`كل النتائج ${EXAM}.xlsx`)};
 // ===== الحسابات: للمدير الرئيسي فقط، والقواعد بتأكد ده =====
-const ROLE={owner:'مدير رئيسي',results:'مسؤول نتائج',registrar:'موظف تسجيل'};let staff=[];
+const ROLE={owner:'مدير رئيسي',results:'مسؤول نتائج',registrar:'موظف تسجيل',teacher:'معلم'};let staff=[];
 const staffRef=e=>doc(db,'imtsAdmins',e),staffDoc=x=>({email:x.email,name:x.name,role:x.role,active:x.active,updatedBy:me.email,updatedAt:serverTimestamp()});
 async function loadStaff(){try{staff=(await getDocs(collection(db,'imtsAdmins'))).docs.map(d=>d.data()).sort((a,b)=>a.email<b.email?-1:1);drawStaff()}catch(e){fail(e,'الحسابات ما اتحمّلتش.')}}
 function drawStaff(){$('sb').innerHTML=staff.map((x,i)=>{const mine=x.email===me.email;return`<tr data-i="${i}"><td class="nm txt">${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${mine?ROLE[x.role]:`<select class="role" aria-label="صلاحية ${esc(x.name)}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${k===x.role?' selected':''}>${v}</option>`).join('')}</select>`}</td><td><span class="tag ${x.active?'g1':'h'}">${x.active?'شغال':'موقوف'}</span></td><td class="act">${mine?'حسابك':`<button type="button">${x.active?'إيقاف':'تشغيل'}</button>`}</td></tr>`}).join('')}
@@ -376,7 +376,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  catch(x){say(/[\u0600-\u06ff]/.test(x.message)?x.message:'حصلت مشكلة في قراءة الملف. راجع القالب وجرّب تاني.')}};
 // ===== نسخة احتياطية: للمدير الرئيسي =====
 $('bk').onclick=async()=>{$('bk').disabled=true;$('bks').textContent='جاري تجهيز النسخة…';
- try{const b=await makeBackup(db,['imtsAdmins','imtsPrivatePupils','imtsPupilEnrollments','imtsMarkSheets','imtsPublicResults','imtsYears','imtsPupilFiles','imtsGuardians','imtsLog'],me.email),u=URL.createObjectURL(new Blob([b.text],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=b.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
+ try{const b=await makeBackup(db,['imtsAdmins','imtsPrivatePupils','imtsPupilEnrollments','imtsMarkSheets','imtsPublicResults','imtsYears','imtsPupilFiles','imtsGuardians','imtsLog','imtsTeacherSheets'],me.email),u=URL.createObjectURL(new Blob([b.text],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=b.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
   $('bks').textContent=`النسخة نزلت: ${b.counts.imtsPrivatePupils} طالب، ${b.counts.imtsMarkSheets} كشف درجات، ${b.counts.imtsPublicResults} نتيجة منشورة.`}
  catch(e){console.error(e);$('bks').textContent=e.code==='permission-denied'?'النسخة ما اتعملتش. الحساب مالوش صلاحية.':'النسخة ما اتعملتش. راجع الإنترنت وجرّب تاني.'}
  finally{$('bk').disabled=false}};
@@ -424,7 +424,7 @@ async function enter(u){
  if(!u.emailVerified){$('why').textContent='لازم تأكد بريدك الأول.';$('verify').hidden=false;return}
  try{const s=await getDoc(staffRef(u.email));if(!s.exists()||!s.data().active){$('why').textContent=s.exists()?'الحساب ده موقوف. كلّم المدير الرئيسي.':'البريد ده مش من حسابات الإدارة. كلّم المدير الرئيسي يضيفه.';return}me=s.data()}
  catch(e){console.error(e);$('why').textContent='ما قدرناش نتأكد من صلاحية الحساب.';return}
- if(me.role==='registrar'){location.replace('students.html');return}
+ if(me.role==='registrar'||me.role==='teacher'){location.replace(me.role==='teacher'?'teacher.html':'students.html');return}
  $('paste').hidden=true;$('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=$('homeLink').hidden=$('yearsLink').hidden=$('pupilsLink').hidden=me.role!=='owner';show('marks');
 }
 const incoming=readLink(new URLSearchParams(location.search));

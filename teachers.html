@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>المعلمين | إدارة المعهد</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="results.css">
+<link rel="stylesheet" href="manage.css">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+<div class="demo" id="local" hidden>نسخة تجريبية ببيانات وهمية</div>
+<div class="app">
+<aside><div class="brand"><span><img src="logo.png" alt="شعار المعهد"></span>إدارة المعهد</div>
+<a href="dashboard.html" data-own hidden>اللوحة الرئيسية</a><a href="students.html" data-own hidden>الطلاب</a><a href="years.html" data-own hidden>الفصول والسنين</a><a href="teachers.html" aria-current="page">المعلمين</a><a href="results-admin.html">النتائج والحسابات</a></aside>
+<main>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<section id="gate"><h1>المعلمين</h1><p id="why">جاري التأكد من الصلاحية…</p><a id="go" href="results-admin.html" hidden>ادخل من صفحة الإدارة</a></section>
+<div id="work" hidden style="display:contents">
+<div><h1>المعلمين وتسليم الدرجات</h1><p id="sub"></p></div>
+<div class="sum" id="k"></div>
+<p id="noT" class="warn" hidden>لسه مفيش معلمين. ضيفهم الأول من <a href="results-admin.html">الحسابات</a> بصلاحية «معلم»، وبعدها ارجع هنا وحدد موادهم.</p>
+<div class="f"><label for="fc">الفصل<select id="fc"></select></label><label for="ft">المعلم<select id="ft"></select></label><label for="fs">الحالة<select id="fs"><option value="">كل الحالات</option><option value="none">من غير معلم</option><option value="open">بيرصد</option><option value="submitted">سلّم، محتاج مراجعة</option><option value="returned">راجع للمعلم</option><option value="approved">معتمد</option></select></label></div>
+<div class="tw" style="max-height:none"><table style="min-width:780px"><thead><tr><th>الفصل</th><th>المادة</th><th>المعلم</th><th>اترصد</th><th>الحالة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+</main></div>
+<dialog id="rv" class="big" aria-labelledby="rt"><h2 id="rt"></h2><p id="rs" style="margin:6px 0 12px"></p><div class="warn" id="rw" style="margin-bottom:12px" hidden></div>
+<div class="tw" style="max-height:50vh"><table style="min-width:420px"><thead><tr><th>الطالب</th><th>رقم الجلوس</th><th>الدرجة</th></tr></thead><tbody id="rb"></tbody></table></div>
+<div id="ra" style="margin-top:14px"><label for="rn">ملاحظة للمعلم لو هترجّع الكشف<input id="rn" maxlength="300" autocomplete="off"></label><p id="re" role="alert" style="color:var(--red);font-weight:700"></p></div>
+<div class="f" style="margin-top:12px"><button class="btn" id="ok">اعتمد الدرجات</button><button class="btn q" id="ret">رجّع للمعلم</button><button class="btn q" id="rx">قفل</button></div></dialog>
+<script type="module" src="teachers.js"></script>
+</body>
+</html>
