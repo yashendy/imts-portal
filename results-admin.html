@@ -61,7 +61,7 @@ dialog h2{margin:0}dialog .hd{display:flex;justify-content:space-between;align-i
 #dlgCert{margin-top:14px}
 header>div{flex:1}#out{background:none;border:1px solid #ffffff80;color:#fff;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
 .gate{max-width:440px;padding-top:7vh}.gate label{display:block;font-weight:700;margin-top:12px}.gate input{width:100%;height:50px;border:2px solid var(--line);border-radius:9px;padding:0 12px}.gate .btn{margin-top:16px}#gerr{color:var(--red);font-weight:700}
-nav{display:flex;gap:4px;background:#083751;padding:0 16px;overflow-x:auto}nav button{border:0;background:none;color:#d3e5ef;min-height:48px;padding:0 16px;cursor:pointer;border-bottom:4px solid transparent;white-space:nowrap}nav button[aria-current=page]{color:#fff;font-weight:700;border-color:#f0a51e}nav button:focus-visible{outline-offset:-4px}
+nav{display:flex;gap:4px;background:#083751;padding:0 16px;overflow-x:auto}nav button{border:0;background:none;color:#d3e5ef;min-height:48px;padding:0 16px;cursor:pointer;border-bottom:4px solid transparent;white-space:nowrap}nav button[aria-current=page]{color:#fff;font-weight:700;border-color:#f0a51e}nav a{color:#d3e5ef;min-height:48px;padding:0 16px;display:flex;align-items:center;white-space:nowrap}nav button:focus-visible{outline-offset:-4px}
 .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}.links button{border:0;background:none;color:var(--blue);text-decoration:underline;min-height:40px;padding:0;cursor:pointer}
 .fields{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:14px}.fields label{font-weight:700;font-size:15px}.fields input,.fields select,.one input{display:block;width:100%;height:46px;border:2px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;font-weight:400}
 .find{margin:12px 0}.find label{display:block;font-weight:700;font-size:15px;max-width:440px}.find input{display:block;width:100%;height:46px;border:2px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;font-weight:400}#mn{margin-top:8px;color:var(--mid)}
@@ -73,7 +73,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <body>
 <div class="demo" id="local" hidden>تجربة على المحاكي المحلي</div>
 <header><img src="logo.png" alt=""><div><b>إدارة النتائج</b><span id="exam"></span></div><button id="out" hidden>خروج</button></header>
-<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button></nav>
+<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a id="yearsLink" href="years.html" hidden>الفصول والسنين</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a></nav>
 <main id="gate" class="gate">
 <form class="box" id="login"><h1 id="lt">دخول الإدارة</h1><p id="lp" hidden>استخدم البريد اللي المدير أضافه، واختار كلمة سر من 8 حروف أو أكتر.</p><label for="email">البريد</label><input id="email" type="email" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="mode">أول مرة أدخل</button><button type="button" id="forgot">نسيت كلمة السر</button></div></form>
 <form class="box" id="reset" hidden><h1>كلمة سر جديدة</h1><p id="rwho"></p><label for="np">كلمة السر الجديدة</label><input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><label for="np2">اكتبها تاني</label><input id="np2" type="password" autocomplete="new-password" dir="ltr" required><button class="btn">احفظ كلمة السر</button></form>
@@ -110,11 +110,11 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 </section>
 <section class="box" data-page="staff" hidden>
   <h1>الحسابات والصلاحيات</h1>
-  <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء.</p>
-  <form class="fields" id="addStaff"><label>البريد<input id="ne" type="email" dir="ltr" autocomplete="off" required></label><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>الصلاحية<select id="nr"><option value="results">مسؤول نتائج</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
+  <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء. موظف التسجيل يضيف الطلاب ويعدّل بياناتهم، وما يشوفش الدرجات.</p>
+  <form class="fields" id="addStaff"><label>البريد<input id="ne" type="email" dir="ltr" autocomplete="off" required></label><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>الصلاحية<select id="nr"><option value="results">مسؤول نتائج</option><option value="registrar">موظف تسجيل</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
   <div class="wrap"><table class="g wide"><thead><tr><th class="nm">الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
   <h2 style="margin-top:28px">نسخة احتياطية</h2>
-  <p>ملف فيه الطلاب وأرقام الجلوس والدرجات والنتائج والحسابات، من غير كلمات السر. فيه بيانات أطفال، احفظه في مكان آمن وما تبعتوش لحد.</p>
+  <p>ملف فيه الطلاب وأرقام الجلوس والدرجات والنتائج والحسابات، وبيانات أولياء الأمور وسجل التعديلات، من غير كلمات السر. فيه بيانات أطفال، احفظه في مكان آمن وما تبعتوش لحد.</p>
   <div class="row"><button class="btn quiet" id="bk">نزّل نسخة احتياطية</button><span id="bks" role="status"></span></div>
 </section>
 </main>
@@ -125,13 +125,13 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" integrity="sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz" crossorigin="anonymous" defer></script>
 <script type="module">
 import {getAuth,connectAuthEmulator,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,verifyPasswordResetCode,confirmPasswordReset,applyActionCode,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
-import {doc,getDoc,getDocs,collection,query,where,runTransaction,setDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
+import {doc,getDoc,getDocs,collection,query,where,documentId,runTransaction,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
 import {makeBackup} from './backup.js';
 import {EXAM,EXAM_ID,YEAR,ROSTER_YEAR,GRADES,NAMES,MAX,$,esc,compute,render,fitCert} from './results-shared.js';
 $('exam').textContent=EXAM+' '+YEAR;
 const store={};            // كشف كل فصل بعد تحميله: صفوف + رقم نسخة للحماية من تعديل شخصين معًا
-const revs={};
+const revs={},noSeat={};
 let cls='p4-عربي',me=null,tab='marks';
 const key=(c=cls)=>`${c[1]}-${c.endsWith('لغات')?'languages':'arabic'}`;
 const parts=()=>cls.split('-'),lang=()=>parts()[1]==='لغات';
@@ -244,11 +244,14 @@ function write(c,publish,remove){
 function save(){const c=cls;edits++;dirty.add(c);$('saved').textContent='جاري الحفظ…';clearTimeout(timer);timer=setTimeout(()=>write(c,[],[]).catch(e=>{if(c===cls)$('saved').textContent='لسه مش محفوظ';fail(e,'التعديل ما اتحفظش.')}),700)}
 addEventListener('beforeunload',e=>{if(dirty.size)e.preventDefault()});
 async function load(c){
- const q=n=>getDocs(query(collection(db,n),where('classKey','==',key(c))));
- const [en,pu,sh]=await Promise.all([q('imtsPupilEnrollments'),q('imtsPrivatePupils'),getDoc(sheetRef(c))]);
- const names=new Map(pu.docs.map(d=>[d.id,d.data().name])),old=sh.exists()?sh.data():{rev:0,rows:{}};
- revs[c]=old.rev;
- const list=en.docs.map(d=>d.data()).filter(d=>d.year===ROSTER_YEAR&&d.status==='active').sort((a,b)=>a.rosterSerial-b.rosterSerial);
+ const [en,sh]=await Promise.all([getDocs(query(collection(db,'imtsPupilEnrollments'),where('classKey','==',key(c)))),getDoc(sheetRef(c))]);
+ // الأسماء بتيجي برقم الطالب، لأن فصله بيتغير من سنة للتانية. 30 هو أقصى عدد في الطلب الواحد
+ const ids=en.docs.map(d=>d.data()).filter(d=>d.year===ROSTER_YEAR&&d.status==='active').map(d=>d.pupilId),parts=[];while(ids.length)parts.push(ids.splice(0,30));
+ const pu=await Promise.all(parts.map(p=>getDocs(query(collection(db,'imtsPrivatePupils'),where(documentId(),'in',p)))));
+ const P=new Map(pu.flatMap(x=>x.docs).map(d=>[d.id,d.data()])),names=new Map([...P].map(([i,d])=>[i,d.name])),old=sh.exists()?sh.data():{rev:0,rows:{}};
+ revs[c]=old.rev;noSeat[c]=0;
+ const list=en.docs.map(d=>d.data()).filter(d=>d.year===ROSTER_YEAR&&d.status==='active').sort((a,b)=>a.rosterSerial-b.rosterSerial)
+  .filter(d=>{if(d.seat===''){noSeat[c]=(noSeat[c]||0)+1;return false}const p=P.get(d.pupilId);return p?.active!==false||p.inactiveReason==='finished'||old.rows[d.seat]});   // اللي خلّص المرحلة أو له درجات يفضل ظاهر في سنته
  if(list.some(d=>!names.get(d.pupilId)||!/^\d{1,12}$/.test(d.seat)))throw Error('ROSTER');
  store[c]=list.map(d=>{const o=old.rows[d.seat];return{id:d.pupilId,seat:d.seat,name:names.get(d.pupilId),sex:o?.sex||'',held:!!o?.held,pub:o?.pub||null,m:Object.fromEntries(subs(c).map(s=>[s.k,o?.marks?.[s.k]??'']))}});
  check(store[c],c);const seats=new Set(list.map(d=>d.seat));return Object.entries(old.rows).filter(([s,o])=>o.pub&&!seats.has(s)).map(([s])=>s);
@@ -256,7 +259,7 @@ async function load(c){
 async function open(c){
  if(dirty.size){try{await write([...dirty][0],[],[])}catch(e){fail(e,'التعديل الأخير ما اتحفظش، فما اتنقلناش لفصل تاني.');return}}
  cls=c;$('mq').value='';say('');$('saved').textContent='';if(!store[c]){$('review').hidden=true;$('tpl').disabled=$('pick').disabled=true;classes();$('upTitle').textContent='جاري تحميل الكشف…';
-  try{const left=await load(c);if(cls!==c)return;draw();if(!store[c].length)say(`مفيش طلاب مسجلين في ${title()} لسنة ${ROSTER_YEAR}.`);else if(left.length)say(`فيه نتايج منشورة لأرقام مش في الكشف الحالي: ${left.join('، ')}. راجعها.`)}
+  try{const left=await load(c);if(cls!==c)return;draw();if(!store[c].length)say(`مفيش طلاب مسجلين في ${title()} لسنة ${ROSTER_YEAR}.`);else if(left.length)say(`فيه نتايج منشورة لأرقام مش في الكشف الحالي: ${left.join('، ')}. راجعها.`);else if(noSeat[c])say(`فيه ${noSeat[c]} طالب جديد من غير رقم جلوس، فمش ظاهرين هنا. وزّع رقمهم من صفحة الفصول والسنين.`)}
   catch(e){if(cls!==c)return;$('upTitle').textContent=title();delete store[c];e.message==='ROSTER'?say('فيه طالب في الكشف ناقصه اسم أو رقم جلوس. راجع كشف الأسماء.'):fail(e,'الكشف ما اتحمّلش.')}
  }else draw();
 }
@@ -268,7 +271,7 @@ $('renForm').onsubmit=async e=>{e.preventDefault();const{c,r}=renaming,name=Stri
  if(name===r.name){$('ren').close();return}
  if(store[c].some(x=>x!==r&&plain(x.name)===plain(name))){$('renErr').textContent='فيه طالب تاني بنفس الاسم في الفصل ده.';return}
  b.disabled=true;
- try{await updateDoc(doc(db,'imtsPrivatePupils',r.id),{name});r.name=name;$('ren').close();if(c===cls)draw();say(r.pub?`اتصحّح الاسم إلى «${name}». انشر النتيجة تاني عشان يظهر لولي الأمر.`:`اتصحّح الاسم إلى «${name}».`,true)}
+ try{await runTransaction(db,async t=>{t.update(doc(db,'imtsPrivatePupils',r.id),{name});t.set(doc(collection(db,'imtsLog')),{kind:'name',area:'pupil',pupilId:r.id,target:r.id,year:ROSTER_YEAR,title:'تصحيح الاسم',reason:'',changes:[{f:'الاسم',from:r.name,to:name}],by:auth.currentUser.email,at:serverTimestamp()})});r.name=name;$('ren').close();if(c===cls)draw();say(r.pub?`اتصحّح الاسم إلى «${name}». انشر النتيجة تاني عشان يظهر لولي الأمر.`:`اتصحّح الاسم إلى «${name}».`,true)}
  catch(x){console.error(x);$('renErr').textContent=x.code==='permission-denied'?'الحساب مالوش صلاحية.':'الاسم ما اتحفظش. راجع الإنترنت وجرّب تاني.'}
  finally{b.disabled=false}};
 // ===== التنقل بين الصفحات =====
@@ -308,7 +311,7 @@ $('fx').onclick=async()=>{
  ws.columns.forEach((c,i)=>c.width=i===1?34:15);ws.getColumn(14).numFmt='0.0%';ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C4A6E'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});ws.autoFilter={from:'A1',to:'P1'};
  saveFile(await wb.xlsx.writeBuffer(),`كل النتائج ${EXAM}.xlsx`)};
 // ===== الحسابات: للمدير الرئيسي فقط، والقواعد بتأكد ده =====
-const ROLE={owner:'مدير رئيسي',results:'مسؤول نتائج'};let staff=[];
+const ROLE={owner:'مدير رئيسي',results:'مسؤول نتائج',registrar:'موظف تسجيل'};let staff=[];
 const staffRef=e=>doc(db,'imtsAdmins',e),staffDoc=x=>({email:x.email,name:x.name,role:x.role,active:x.active,updatedBy:me.email,updatedAt:serverTimestamp()});
 async function loadStaff(){try{staff=(await getDocs(collection(db,'imtsAdmins'))).docs.map(d=>d.data()).sort((a,b)=>a.email<b.email?-1:1);drawStaff()}catch(e){fail(e,'الحسابات ما اتحمّلتش.')}}
 function drawStaff(){$('sb').innerHTML=staff.map((x,i)=>{const mine=x.email===me.email;return`<tr data-i="${i}"><td class="nm txt">${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${mine?ROLE[x.role]:`<select class="role" aria-label="صلاحية ${esc(x.name)}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${k===x.role?' selected':''}>${v}</option>`).join('')}</select>`}</td><td><span class="tag ${x.active?'g1':'h'}">${x.active?'شغال':'موقوف'}</span></td><td class="act">${mine?'حسابك':`<button type="button">${x.active?'إيقاف':'تشغيل'}</button>`}</td></tr>`}).join('')}
@@ -373,7 +376,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  catch(x){say(/[\u0600-\u06ff]/.test(x.message)?x.message:'حصلت مشكلة في قراءة الملف. راجع القالب وجرّب تاني.')}};
 // ===== نسخة احتياطية: للمدير الرئيسي =====
 $('bk').onclick=async()=>{$('bk').disabled=true;$('bks').textContent='جاري تجهيز النسخة…';
- try{const b=await makeBackup(db,['imtsAdmins','imtsPrivatePupils','imtsPupilEnrollments','imtsMarkSheets','imtsPublicResults'],me.email),u=URL.createObjectURL(new Blob([b.text],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=b.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
+ try{const b=await makeBackup(db,['imtsAdmins','imtsPrivatePupils','imtsPupilEnrollments','imtsMarkSheets','imtsPublicResults','imtsYears','imtsPupilFiles','imtsGuardians','imtsLog'],me.email),u=URL.createObjectURL(new Blob([b.text],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=b.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
   $('bks').textContent=`النسخة نزلت: ${b.counts.imtsPrivatePupils} طالب، ${b.counts.imtsMarkSheets} كشف درجات، ${b.counts.imtsPublicResults} نتيجة منشورة.`}
  catch(e){console.error(e);$('bks').textContent=e.code==='permission-denied'?'النسخة ما اتعملتش. الحساب مالوش صلاحية.':'النسخة ما اتعملتش. راجع الإنترنت وجرّب تاني.'}
  finally{$('bk').disabled=false}};
@@ -421,7 +424,8 @@ async function enter(u){
  if(!u.emailVerified){$('why').textContent='لازم تأكد بريدك الأول.';$('verify').hidden=false;return}
  try{const s=await getDoc(staffRef(u.email));if(!s.exists()||!s.data().active){$('why').textContent=s.exists()?'الحساب ده موقوف. كلّم المدير الرئيسي.':'البريد ده مش من حسابات الإدارة. كلّم المدير الرئيسي يضيفه.';return}me=s.data()}
  catch(e){console.error(e);$('why').textContent='ما قدرناش نتأكد من صلاحية الحساب.';return}
- $('paste').hidden=true;$('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=me.role!=='owner';show('marks');
+ if(me.role==='registrar'){location.replace('students.html');return}
+ $('paste').hidden=true;$('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=$('homeLink').hidden=$('yearsLink').hidden=$('pupilsLink').hidden=me.role!=='owner';show('marks');
 }
 const incoming=readLink(new URLSearchParams(location.search));
 if(incoming){history.replaceState(null,'',location.pathname);useLink(...incoming)}   // نشيل الكود من شريط العنوان

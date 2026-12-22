@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الطلاب | إدارة المعهد</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="results.css">
+<link rel="stylesheet" href="manage.css">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+<div class="demo" id="local" hidden>نسخة تجريبية ببيانات وهمية</div>
+<div class="app">
+<aside><div class="brand"><span><img src="logo.png" alt="شعار المعهد"></span>إدارة المعهد</div>
+<a href="dashboard.html">اللوحة الرئيسية</a><a href="students.html" aria-current="page">الطلاب</a><a href="years.html" data-own hidden>الفصول والسنين</a><a href="results-admin.html" data-own hidden>النتائج والحسابات</a>
+<button class="lnk" id="out" style="color:#fff;padding:0 14px" hidden>خروج</button></aside>
+<main>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<section id="gate"><h1>الطلاب</h1><p id="why">جاري التأكد من الصلاحية…</p><a id="go" href="results-admin.html" hidden>ادخل من صفحة الإدارة</a></section>
+<div id="work" hidden style="display:contents">
+<section id="listPage" style="display:flex;flex-direction:column;gap:16px">
+<div class="head"><div><h1>الطلاب</h1><p id="sub"></p></div><div class="f"><button class="btn q" id="xd">نزّل ملف Excel</button><button class="btn q" id="xu">ارفع الملف</button><input type="file" id="xf" accept=".xlsx" hidden><button class="btn" id="add">إضافة طالب</button></div></div>
+<div class="f"><label class="w" for="q">ابحث بالاسم أو رقم الجلوس أو تليفون ولي الأمر<input id="q" type="search" autocomplete="off"></label><label for="fc">الفصل<select id="fc"></select></label><label for="fs">حالة الملف<select id="fs"><option value="">كل الملفات</option><option value="ok">مكتمل</option><option>التليفون</option><option>تاريخ الميلاد</option><option>النوع</option><option>الأوراق</option><option value="seat">من غير رقم جلوس</option><option value="twin">أسماء متشابهة</option></select></label><label for="fa">التفعيل<select id="fa"><option value="on">مفعل</option><option value="off">غير مفعل</option><option value="">الكل</option></select></label></div>
+<p id="count" role="status"></p>
+<div class="tw"><table><thead><tr><th>الطالب</th><th>الفصل</th><th>رقم الجلوس</th><th>ولي الأمر</th><th>حالة الملف</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section id="filePage" hidden>
+<div style="display:flex;flex-direction:column;gap:18px">
+<a href="#" class="noprint">رجوع لقائمة الطلاب</a>
+<div class="head"><div><h1 id="nm"></h1><p id="meta"></p></div><div class="f"><button class="btn q" id="enr" hidden></button><button class="lnk" id="act" data-own hidden></button><button class="btn" id="edit">تعديل البيانات</button></div></div>
+<div class="tabs" role="group" aria-label="أقسام الملف"><button type="button" data-t="info">البيانات</button><button type="button" data-t="years">السجل الدراسي</button><button type="button" data-t="marks" data-own hidden>النتائج</button><button type="button" data-t="log">سجل التعديلات</button></div>
+<div id="body"></div>
+</div></section>
+</div>
+</main></div>
+<dialog id="ed" class="big" aria-labelledby="et"><form id="ef" autocomplete="off"><h2 id="et"></h2>
+<fieldset><legend>الطالب</legend><label for="e_name">الاسم كامل<input id="e_name" maxlength="120" required></label><label for="e_cls" id="clsL">الفصل<select id="e_cls"></select></label><label for="e_sex">النوع<select id="e_sex"><option value="">لسه</option><option value="male">ذكر</option><option value="female">أنثى</option></select></label><label for="e_birth">تاريخ الميلاد<input id="e_birth" type="date"></label><label for="e_joinedOn">تاريخ الالتحاق<input id="e_joinedOn" type="date"></label><label for="e_address">العنوان<input id="e_address" maxlength="200"></label><label class="ck"><input type="checkbox" id="e_religionExempt">معفى من التربية الدينية</label></fieldset>
+<fieldset><legend>ولي الأمر</legend><label for="g_phone">التليفون<input id="g_phone" type="tel" dir="ltr"></label><label for="g_name">الاسم<input id="g_name" maxlength="120"></label><label for="g_relation">صلة القرابة<input id="g_relation" maxlength="40" placeholder="الأب"></label><label for="g_phone2">تليفون للطوارئ<input id="g_phone2" type="tel" dir="ltr"></label><label for="g_phone2Who">صاحب تليفون الطوارئ<input id="g_phone2Who" maxlength="60" placeholder="الأم"></label><label for="g_pickup">مسموح يستلم الطالب<input id="g_pickup" maxlength="200" placeholder="الأب، الأم"></label></fieldset>
+<div class="warn" id="link" hidden><span id="linkT"></span> <button type="button" class="lnk" id="linkB"></button></div>
+<p id="sib"></p>
+<fieldset><legend>أوراق استلمناها</legend><label class="ck"><input type="checkbox" id="p_civilCopy">صورة البطاقة المدنية</label><label class="ck"><input type="checkbox" id="p_photos">صور شخصية</label><label class="ck"><input type="checkbox" id="p_passCert">بيان نجاح السنة اللي فاتت</label></fieldset>
+<p id="ee" role="alert" style="color:var(--red);font-weight:700"></p>
+<label class="ck" id="dupL" hidden><input type="checkbox" id="dup">ده طالب تاني فعلًا، سجّله</label>
+<div class="f"><button class="btn" id="save">احفظ</button><button type="button" class="btn q" id="ex">رجوع</button></div></form></dialog>
+<dialog id="ac" aria-labelledby="at"><form id="af"><h2 id="at"></h2><p id="ax"></p><label for="ar" id="arL">السبب<select id="ar"><option value="left">ساب المعهد</option><option value="finished">خلّص المرحلة</option><option value="other">سبب تاني</option></select></label><label for="an">ملاحظة<input id="an" maxlength="200" autocomplete="off"></label><p id="ae" role="alert" style="color:var(--red);font-weight:700"></p><div class="f"><button class="btn" id="ay"></button><button type="button" class="btn q" id="axx">رجوع</button></div></form></dialog>
+<dialog id="im" class="big" aria-labelledby="it"><h2 id="it">مراجعة ملف Excel</h2><p id="is" role="status" style="margin:8px 0 12px"></p><ul class="log" id="ie"></ul><div class="tw" id="iw" style="max-height:48vh"><table style="min-width:520px"><thead><tr><th>الطالب</th><th>اللي هيتغيّر</th></tr></thead><tbody id="ib"></tbody></table></div><p style="margin:12px 0">الخانات الفاضية في الملف مش بتمسح البيانات القديمة.</p><div class="f"><button class="btn" id="iy">احفظ التغييرات</button><button type="button" class="btn q" id="ix">رجوع</button></div></dialog>
+<dialog id="en" aria-labelledby="nt"><form id="nf"><h2 id="nt"></h2><label for="nc">الفصل<select id="nc" required></select></label><p id="ne" role="alert" style="color:var(--red);font-weight:700"></p><div class="f"><button class="btn">قيّده</button><button type="button" class="btn q" id="nx">رجوع</button></div></form></dialog>
+<script type="module" src="students.js"></script>
+</body>
+</html>

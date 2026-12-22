@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الفصول والسنين | إدارة المعهد</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="results.css">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="manage.css">
+</head>
+<body>
+<div class="demo" id="local" hidden>نسخة تجريبية ببيانات وهمية</div>
+<div class="app">
+<aside><div class="brand"><span><img src="logo.png" alt="شعار المعهد"></span>إدارة المعهد</div>
+<a href="dashboard.html">اللوحة الرئيسية</a><a href="students.html">الطلاب</a><a href="years.html" aria-current="page">الفصول والسنين</a><a href="results-admin.html">النتائج والحسابات</a></aside>
+<main>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<section id="gate"><h1>الفصول والسنين الدراسية</h1><p id="why">جاري التأكد من الصلاحية…</p><a id="go" href="results-admin.html" hidden>ادخل من صفحة الإدارة، وبعدها ارجع هنا</a></section>
+<div id="work" hidden style="display:contents">
+<div class="head"><div><h1>الفصول والسنين الدراسية</h1><p id="sub"></p></div><div class="f" style="align-items:end"><label for="yr">السنة<select id="yr"></select></label><button class="btn" id="mkNext" hidden></button></div></div>
+<section id="setup" hidden class="bar"><span>السنة الحالية لسه مش متسجلة بمواعيدها.</span><button class="btn" id="mkNow"></button></section>
+<section id="dates"><h2>مواعيد السنة</h2><form class="f" id="df"><label for="ex">أول يوم امتحانات<input id="ex" type="date"></label><label for="tr">آخر يوم لتحويل الشعبة<input id="tr" type="date"></label><button class="btn q">احفظ المواعيد</button></form></section>
+<section id="roll" hidden>
+<h2 id="rt"></h2><p>المنصة رتبت كل الطلاب المفعلين. الدرجات ما بتوقفش الترفيع. راجع اللي ما أدوش الامتحان أو نتيجتهم ناقصة، واعتمد.</p>
+<div class="sum" id="sum" style="margin:14px 0"></div>
+<div class="f" style="margin-bottom:12px"><label class="w" for="q">ابحث بالاسم<input id="q" type="search" autocomplete="off"></label><label for="view">اعرض<select id="view"><option value="ex">الاستثناءات بس</option><option value="all">كل الطلاب</option></select></label></div>
+<div class="tw"><table><thead><tr><th>الطالب</th><th>الصف الحالي</th><th>الامتحانات</th><th>القرار</th><th>الشعبة الجديدة</th><th>السنة الجديدة</th></tr></thead><tbody id="rb"></tbody></table></div>
+<div class="bar" style="margin-top:14px"><span><b id="note"></b><br>قيد السنة القديمة ونتايجها بيفضلوا زي ما هم.</span><button class="btn" id="approve">اعتمد الترحيل</button></div>
+</section>
+<section id="list" hidden>
+<h2>الفصول</h2><div class="sum" id="cls" style="margin:10px 0 18px"></div>
+<div class="bar" id="seatBar" hidden style="margin-bottom:14px"><span id="seatNote"></span><button class="btn" id="seats">وزّع أرقام الجلوس</button></div>
+<div class="f" style="margin-bottom:12px"><label class="w" for="lq">ابحث بالاسم أو رقم الجلوس<input id="lq" type="search" autocomplete="off"></label><label for="lc">الفصل<select id="lc"></select></label></div>
+<div class="tw"><table><thead><tr><th>الطالب</th><th>الفصل</th><th>رقم الجلوس</th><th></th></tr></thead><tbody id="lb"></tbody></table></div>
+</section>
+<section><h2>سجل التعديلات</h2><ul class="log" id="log"></ul></section>
+</div>
+</main></div>
+<dialog id="ask" aria-labelledby="at"><form method="dialog"><h2 id="at"></h2><p id="ax"></p><div class="f"><button class="btn" value="yes" id="yes">أيوه، اعتمد</button><button class="btn q" value="no">رجوع</button></div></form></dialog>
+<dialog id="td" aria-labelledby="tt"><form id="tf"><h2 id="tt">تغيير الشعبة</h2><p id="tw"></p>
+<label for="tk">السبب<select id="tk"><option value="track_change">تحويل للسنة الجديدة بعد تعديل ملف الوزارة</option><option value="correction">الطالب اتسجل غلط</option></select></label>
+<label for="tm" id="tmL">تاريخ تعديل ملف الوزارة<input id="tm" type="date"></label>
+<label for="tn">ملاحظة<input id="tn" maxlength="200" autocomplete="off"></label>
+<p id="te" role="alert" style="color:var(--red);font-weight:700"></p><div class="f"><button class="btn">احفظ</button><button type="button" class="btn q" id="tx">رجوع</button></div></form></dialog>
+<script type="module" src="years.js"></script>
+</body>
+</html>
