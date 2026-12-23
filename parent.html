@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>بوابة ولي الأمر | معهد الدراسات الإدارية والفنية</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="results.css">
+<link rel="icon" href="logo.png">
+<style>
+header{background:#083751;color:#fff}.hd{max-width:600px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.hd span{flex:none;width:48px;height:48px;border-radius:10px;background:#fff;display:grid;place-items:center}.hd img{width:38px;height:40px;object-fit:contain}.hd b{flex:1;font-size:18px}
+main{max-width:600px;margin:0 auto;padding:24px 20px 48px}
+section{display:flex;flex-direction:column;gap:16px}h1{margin:0;font-size:26px;line-height:1.4;color:#083751;text-wrap:balance}h2{margin:0;font-size:21px;line-height:1.5}p{margin:0;color:var(--mid)}
+form{display:flex;flex-direction:column;gap:14px}label{font-weight:600}
+input{display:block;width:100%;height:54px;margin-top:4px;border:2px solid #b5c6d1;border-radius:10px;background:#fff;padding:0 14px;font-weight:400}input[dir=ltr]{text-align:left}
+.code{height:74px;text-align:center!important;font-size:clamp(24px,8vw,34px);font-weight:700;letter-spacing:4px;color:#083751;text-transform:uppercase}
+.btn{display:grid;place-items:center;min-height:54px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;font-size:17px;padding:4px 18px;cursor:pointer;text-decoration:none}.btn:hover{background:#083751}.btn:disabled{background:#5f7482;border-color:#5f7482;cursor:progress}
+.btn.q{background:#fff;color:var(--blue)}.btn.q:hover{background:#e4f0f6}
+.lnk{border:0;background:none;padding:0;min-height:44px;color:var(--blue);font-weight:600;text-decoration:underline;cursor:pointer;align-self:flex-start}.hd .lnk{color:#fff}
+.err{color:var(--red);font-weight:700}.err:empty{display:none}
+.box{background:#f8fafb;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.good{background:#dcf1e7;color:#07543a;border-radius:12px;padding:14px 16px}.good b{display:block;font-size:21px}.warn{background:#fff0cc;color:#5c3a00;border-radius:10px;padding:12px 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.card>div{padding:14px 18px}
+.card button.go{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 18px;border:0;text-align:right;cursor:pointer;background:#f1f4f6;color:var(--ink)}.card button.go b{display:block}.card button.go.pub{background:var(--blue);color:#fff}.card button.go.pub:hover{background:#083751}.go .n{font-size:22px;font-weight:700;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.tabs button{min-height:52px;border:0;border-bottom:4px solid transparent;background:none;color:var(--mid);font-weight:700;cursor:pointer}.tabs [aria-pressed=true]{border-color:#f0a51e;color:#083751}
+#cb{display:flex;flex-direction:column;gap:14px}.slip .who{display:none}
+dl{margin:0}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #e8eef2}dl div:last-child{border:0}dt{color:var(--mid)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e1e8ed}
+.demo{background:#f0a51e;color:#2b1b00;text-align:center;font-weight:700;padding:4px}
+</style>
+</head>
+<body>
+<div class="demo" id="local" hidden>نسخة تجريبية ببيانات وهمية</div>
+<header><div class="hd"><span><img src="logo.png" alt="شعار المعهد"></span><b>بوابة ولي الأمر</b><button class="lnk" id="acc" hidden>حسابي</button></div></header>
+<main>
+<section id="v-wait"><p role="status">جارٍ التحميل…</p></section>
+<section id="v-fail" hidden><h1>تعذّر تحميل الصفحة</h1><p>تحقّق من الاتصال بالإنترنت وأعد المحاولة.</p><button class="btn" id="again">إعادة المحاولة</button><button class="lnk" data-out>تسجيل الخروج</button></section>
+<section id="v-off" hidden><h1>الحساب غير مفعّل</h1><p>إذا أصدرت إدارة المعهد كلمة مرور جديدة، فسجّل الدخول بها. لغير ذلك يرجى مراجعة إدارة المعهد.</p><button class="btn" data-out>تسجيل الدخول من جديد</button></section>
+<section id="v-login" hidden>
+ <h1>تسجيل الدخول</h1>
+ <form id="lf"><label>رقم الهاتف<input id="lp" type="tel" dir="ltr" autocomplete="username" required></label><label>كلمة المرور<input id="lw" type="password" dir="ltr" autocomplete="current-password" required></label><p class="err" id="le" role="alert"></p><button class="btn">دخول</button></form>
+ <button class="lnk" id="forgot">نسيت كلمة المرور</button><p class="box" id="fh" role="status" hidden>يرجى التواصل مع إدارة المعهد لإصدار كلمة مرور جديدة.</p>
+ <h2 style="margin-top:12px">أول مرة؟</h2><button class="btn q" id="toJoin">إنشاء حساب برمز الربط</button><p>تجد الرمز في الورقة التي سلّمها المعهد.</p>
+</section>
+<section id="v-code" hidden>
+ <div><h1 id="ct">أدخل رمز الربط</h1><p>لكل طالب رمز خاص به، ويربط حسابك بملفه.</p></div>
+ <form id="cf"><label>رمز الربط<input class="code" id="cc" dir="ltr" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><p class="err" id="ce" role="alert"></p><button class="btn">متابعة</button></form>
+ <div class="box"><b>لم يصلك الرمز؟</b><p>يرجى طلبه من إدارة المعهد. لا ترسل الرمز إلى أي شخص، فهو يفتح بيانات الطالب.</p></div>
+ <button class="lnk" id="cb0">رجوع</button>
+</section>
+<section id="v-join" hidden>
+ <div class="good"><div>الرمز صحيح. سيُربط الحساب بـ:</div><b id="jn"></b><div id="jc"></div></div>
+ <form id="jf"><h1 style="font-size:22px">بيانات ولي الأمر</h1><label>الاسم<input id="j0" maxlength="80" autocomplete="name" required></label><label>رقم الهاتف، وهو اسم الدخول<input id="j1" type="tel" dir="ltr" autocomplete="username" required></label><label>كلمة المرور، 8 أحرف على الأقل<input id="j2" type="password" dir="ltr" autocomplete="new-password" required></label><label>تأكيد كلمة المرور<input id="j3" type="password" dir="ltr" autocomplete="new-password" required></label></form>
+ <p class="err" id="je" role="alert"></p><button class="btn" id="jb">إنشاء الحساب</button>
+ <button class="lnk" id="jl">لديّ حساب، تسجيل الدخول لإضافة الطالب</button><button class="lnk" id="jx">ليس هذا الطالب، إدخال رمز آخر</button>
+</section>
+<section id="v-home" hidden><div><h1>الأبناء</h1><p id="hy"></p></div><p class="good" id="hm" role="status" hidden></p><div id="kids" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn q" id="add">إضافة ابن آخر</button></section>
+<section id="v-child" hidden><button class="lnk" data-home>العودة إلى الأبناء</button><div><h1 id="kn"></h1><p id="ks"></p></div><div class="tabs" role="group" aria-label="أقسام صفحة الطالب"><button data-t="res">النتيجة</button><button data-t="past">السجل</button><button data-t="info">البيانات</button></div><div id="cb"></div></section>
+<section id="v-acc" hidden><button class="lnk" data-home id="ah">العودة إلى الأبناء</button><div><h1 id="an"></h1><p>اسم الدخول: <bdi dir="ltr" id="ap"></bdi></p></div><p class="warn" id="am" hidden>كلمة المرور الحالية مؤقتة. يرجى اختيار كلمة مرور خاصة بك للمتابعة.</p>
+ <form id="pf"><h2>تغيير كلمة المرور</h2><input id="pu" autocomplete="username" hidden><label>كلمة المرور الحالية<input id="p0" type="password" dir="ltr" autocomplete="current-password" required></label><label>كلمة المرور الجديدة، 8 أحرف على الأقل<input id="p1" type="password" dir="ltr" autocomplete="new-password" required></label><label>تأكيد كلمة المرور الجديدة<input id="p2" type="password" dir="ltr" autocomplete="new-password" required></label><p class="err" id="pe" role="alert"></p><p class="good" id="po" role="status" hidden>تم تغيير كلمة المرور.</p><button class="btn">تغيير كلمة المرور</button></form>
+ <button class="btn q" data-out>تسجيل الخروج</button></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous"></script>
+<script type="module" src="parent.js"></script>
+</body>
+</html>

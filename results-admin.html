@@ -73,7 +73,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <body>
 <div class="demo" id="local" hidden>نسخة تجريبية محلية</div>
 <header><img src="logo.png" alt=""><div><b>إدارة النتائج</b><span id="exam"></span></div><button id="out" hidden>خروج</button></header>
-<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">جميع النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a href="profile.html">حسابي</a><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a href="teachers.html">المعلمون</a><a id="yearsLink" href="years.html" hidden>الفصول والسنوات</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a></nav>
+<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">جميع النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a href="profile.html">حسابي</a><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a href="teachers.html">المعلمون</a><a id="yearsLink" href="years.html" hidden>الفصول والسنوات</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a><a id="codesLink" href="codes.html" hidden>أولياء الأمور</a></nav>
 <main id="gate" class="gate">
 <form class="box" id="login"><h1 id="lt">دخول المعلمين والموظفين</h1><label for="email" id="el">اسم المستخدم أو البريد الإلكتروني</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" dir="ltr" required><label for="pass">كلمة المرور</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="forgot">نسيت كلمة المرور</button></div><p style="margin-top:14px"><a href="results.html">الاستعلام عن نتيجة الطالب برقم الجلوس</a> دون الحاجة إلى تسجيل الدخول</p></form>
 <form class="box" id="reset" hidden><h1>كلمة مرور جديدة</h1><p id="rwho"></p><label for="np">كلمة المرور الجديدة</label><input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><label for="np2">تأكيد كلمة المرور الجديدة</label><input id="np2" type="password" autocomplete="new-password" dir="ltr" required><button class="btn">حفظ كلمة المرور</button></form>
@@ -394,7 +394,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  catch(x){say(/[\u0600-\u06ff]/.test(x.message)?x.message:'حدثت مشكلة أثناء قراءة الملف. يرجى مراجعة القالب وإعادة المحاولة.')}};
 // ===== نسخة احتياطية: للمدير الرئيسي =====
 $('bk').onclick=async()=>{$('bk').disabled=true;$('bks').textContent='جارٍ إعداد النسخة…';
- try{const b=await makeBackup(db,['imtsAdmins','imtsPrivatePupils','imtsPupilEnrollments','imtsMarkSheets','imtsPublicResults','imtsYears','imtsPupilFiles','imtsGuardians','imtsLog','imtsTeacherSheets'],me.email),u=URL.createObjectURL(new Blob([b.text],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=b.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
+ try{const b=await makeBackup(db,['imtsAdmins','imtsPrivatePupils','imtsPupilEnrollments','imtsMarkSheets','imtsPublicResults','imtsYears','imtsPupilFiles','imtsGuardians','imtsLog','imtsTeacherSheets','imtsParents','imtsCodes'],me.email),u=URL.createObjectURL(new Blob([b.text],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=b.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);
   $('bks').textContent=`تم تنزيل النسخة. الطلاب: ${b.counts.imtsPrivatePupils}، كشوف الدرجات: ${b.counts.imtsMarkSheets}، النتائج المنشورة: ${b.counts.imtsPublicResults}.`}
  catch(e){console.error(e);$('bks').textContent=e.code==='permission-denied'?'تعذّر إنشاء النسخة. لا يملك هذا الحساب الصلاحية.':'تعذّر إنشاء النسخة. تحقّق من الاتصال بالإنترنت وأعد المحاولة.'}
  finally{$('bk').disabled=false}};
@@ -442,7 +442,7 @@ async function enter(u){
  catch(e){console.error(e);$('why').textContent='تعذّر التحقق من صلاحية الحساب.';return}
  if(me.mustChange){location.replace('profile.html');return}
  if(me.role==='registrar'||me.role==='teacher'){location.replace(me.role==='teacher'?'teacher.html':'students.html');return}
- $('paste').hidden=true;$('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=$('homeLink').hidden=$('yearsLink').hidden=$('pupilsLink').hidden=me.role!=='owner';show('marks');
+ $('paste').hidden=true;$('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=$('homeLink').hidden=$('yearsLink').hidden=$('codesLink').hidden=$('pupilsLink').hidden=me.role!=='owner';show('marks');
 }
 const incoming=readLink(new URLSearchParams(location.search));
 if(incoming){history.replaceState(null,'',location.pathname);useLink(...incoming)}   // نشيل الكود من شريط العنوان
