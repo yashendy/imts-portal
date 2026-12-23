@@ -6,7 +6,7 @@ export const idOf=y=>y.replace('/','-');
 export const nextYear=y=>{const a=Number(y.slice(0,4))+1;return`${a}/${a+1}`};
 // الدرجات ما بتوقفش الترفيع. اللي بيستنى قرار المدير: غايب في كل مواد الترم، أو نتيجته لسه ما اتنشرتش
 export function outcome(terms,grade,track){
- const subs=Object.keys(MAX[`p${grade}-${TRACK[track]}`]),NAME=['الترم الأول','الترم الثاني'];
+ const subs=Object.keys(MAX[`p${grade}-${TRACK[track]}`]),NAME=['الفصل الدراسي الأول','الفصل الدراسي الثاني'];
  const st=[0,1].map(i=>{const t=terms[i];if(!t)return'none';const v=subs.filter(s=>!(s==='religion'&&t.exempt)).map(s=>t.marks[s]);
   return v.some(x=>x===undefined||x==='')?'none':v.every(x=>x==='غ')?'absent':'took'});
  const out=st.flatMap((x,i)=>x==='absent'?[NAME[i]]:[]);

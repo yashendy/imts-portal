@@ -39,7 +39,7 @@ export function render(r,slip,cert){
  <table><thead><tr><th class="h">المادة</th>${c.rows.map(x=>`<th>${x.name}</th>`).join('')}<th class="tot">المجموع</th></tr></thead><tbody>
  ${row('','الدرجة الكبرى',x=>`<td>${x.max}</td>`,c.max)}${row('','الدرجة الصغرى',x=>`<td>${x.min}</td>`,c.min)}${row('got','درجة '+st,x=>`<td class="${x.low?'lo':''}">${x.show}</td>`,c.got)}</tbody></table>
  <div class="say">${say}${done&&!c.absent?` (<bdi dir="ltr">${c.pct}%</bdi>)`:''}</div>
- <div class="foot"><div class="qr">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}<div><b>الشهادة PDF</b><br>صوّر الرمز للطباعة أو التأكد</div></div><div class="slot">مكان ختم المعهد</div><div class="sign"><b>مديرة المعهد</b><img src="signature.png" alt="توقيع مديرة المعهد"></div></div>`;
+ <div class="foot"><div class="qr">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}<div><b>الشهادة PDF</b><br>امسح الرمز للطباعة أو التحقق</div></div><div class="slot">مكان ختم المعهد</div><div class="sign"><b>مديرة المعهد</b><img src="signature.png" alt="توقيع مديرة المعهد"></div></div>`;
  return done;
 }
 export function fitCert(c,f){if(!f.clientWidth)return;const k=f.clientWidth/c.offsetWidth;c.style.transform=`scale(${k})`;f.style.height=c.offsetHeight*k+'px';}
