@@ -75,7 +75,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <header><img src="logo.png" alt=""><div><b>إدارة النتائج</b><span id="exam"></span></div><button id="out" hidden>خروج</button></header>
 <nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a href="profile.html">حسابي</a><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a href="teachers.html">المعلمين</a><a id="yearsLink" href="years.html" hidden>الفصول والسنين</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a></nav>
 <main id="gate" class="gate">
-<form class="box" id="login"><h1 id="lt">دخول الإدارة</h1><p id="lp" hidden>ده للي المدير ضافه بإيميله. استخدم نفس الإيميل، واختار كلمة سر من 8 حروف أو أكتر.</p><label for="email" id="el">اسم المستخدم أو الإيميل</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="mode">أول دخول بالإيميل</button><button type="button" id="forgot">نسيت كلمة السر</button></div></form>
+<form class="box" id="login"><h1 id="lt">دخول المعلمين والموظفين</h1><label for="email" id="el">اسم المستخدم أو الإيميل</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="forgot">نسيت كلمة السر</button></div><p style="margin-top:14px">ولي أمر؟ <a href="results.html">شوف النتيجة برقم الجلوس</a> من غير حساب.</p></form>
 <form class="box" id="reset" hidden><h1>كلمة سر جديدة</h1><p id="rwho"></p><label for="np">كلمة السر الجديدة</label><input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><label for="np2">اكتبها تاني</label><input id="np2" type="password" autocomplete="new-password" dir="ltr" required><button class="btn">احفظ كلمة السر</button></form>
 <form class="box" id="paste" hidden><p>الرسالة بتوصل خلال دقايق. افتح رابطها، ولو الصفحة قالت إن الرابط منتهي، انسخ الرابط من الرسالة والصقه هنا.</p><label for="plink">الرابط اللي وصلك</label><input id="plink" dir="ltr" autocomplete="off" required><button class="btn">كمّل</button></form>
 <div class="box" id="blocked" hidden><p id="why"></p><div class="row"><button class="btn" id="verify" hidden>ابعت رابط التأكيد</button><button class="btn quiet" id="again">جرّب تاني</button></div></div>
@@ -111,7 +111,7 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <section class="box" data-page="staff" hidden>
   <h1>الحسابات والصلاحيات</h1>
   <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء. موظف التسجيل يضيف الطلاب ويعدّل بياناتهم، وما يشوفش الدرجات. المعلم يرصد درجات مواده بس، وبتحددها من صفحة المعلمين.</p>
-  <form class="fields" id="addStaff"><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label><span id="nl">اسم المستخدم (إنجليزي)</span><input id="ne" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="khadiga" required></label><label>الصلاحية<select id="nr"><option value="teacher">معلم</option><option value="results">مسؤول نتائج</option><option value="registrar">موظف تسجيل</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button><label style="flex-basis:100%;display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="nm" style="width:20px;height:20px;flex:none">يدخل بإيميله بدل اسم مستخدم</label></form>
+  <form class="fields" id="addStaff"><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>اسم المستخدم (إنجليزي)<input id="ne" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="khadiga" required></label><label>الصلاحية<select id="nr"><option value="teacher">معلم</option><option value="results">مسؤول نتائج</option><option value="registrar">موظف تسجيل</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
   <div class="wrap"><table class="g wide"><thead><tr><th class="nm">الاسم</th><th>بيدخل بـ</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
   <h2 style="margin-top:28px">نسخة احتياطية</h2>
   <p>ملف فيه الطلاب وأرقام الجلوس والدرجات والنتائج والحسابات، وبيانات أولياء الأمور وسجل التعديلات، من غير كلمات السر. فيه بيانات أطفال، احفظه في مكان آمن وما تبعتوش لحد.</p>
@@ -227,7 +227,7 @@ async function hold(r){
 // ===== قاعدة البيانات =====
 const sheetRef=c=>doc(db,'imtsMarkSheets',`${EXAM_ID}_${key(c)}`),pubRef=s=>doc(db,'imtsPublicResults',`${EXAM_ID}_${s}`);
 const sigs=new WeakMap();let timer=0,edits=0,chain=Promise.resolve(),dirty=new Set();
-function fail(e,t){console.error(e);say(e.message==='STALE'?'حد تاني عدّل الكشف ده. حدّث الصفحة عشان تشوف آخر نسخة، وبعدها كمّل.':e.code==='permission-denied'?`${t} الحساب مالوش صلاحية.`:`${t} راجع الإنترنت وجرّب تاني.`)}
+function fail(e,t){console.error(e);say(e.message==='STALE'?'حد تاني عدّل الكشف ده. حدّث الصفحة عشان تشوف آخر نسخة، وبعدها كمّل.':e.code==='permission-denied'?`${t} الحساب مالوش صلاحية.`:e.code==='auth/admin-restricted-operation'?`${t} إنشاء الحسابات مقفول من إعدادات Firebase.`:e.code==='auth/too-many-requests'?`${t} محاولات كتير. استنى شوية وجرّب تاني.`:`${t} راجع الإنترنت وجرّب تاني.`)}
 // المسودة والنشر والحجب بيتكتبوا في عملية واحدة: يا كله يتم يا ولا حاجة
 function write(c,publish,remove){
  clearTimeout(timer);
@@ -322,11 +322,7 @@ function drawStaff(){$('sb').innerHTML=staff.map((x,i)=>{const mine=x.email===me
 async function saveStaff(x,done){try{await setDoc(staffRef(x.email),staffDoc(x));await loadStaff();say(done,true)}catch(e){await loadStaff();fail(e,'التعديل ما اتحفظش.')}}
 $('sb').onchange=e=>{const x=staff[e.target.closest('tr').dataset.i];saveStaff({...x,role:e.target.value},`صلاحية ${x.name} بقت: ${ROLE[e.target.value]}.`)};
 $('sb').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const x=staff[e.target.closest('tr').dataset.i];if(e.target.dataset.a==='pw'){$('nt0').textContent=`كلمة سر جديدة لـ ${x.name}؟`;$('ny0').onclick=()=>issue(x);$('np0').showModal();return}saveStaff({...x,active:!x.active},x.active?`اتوقف حساب ${x.name}.`:`اتشغّل حساب ${x.name}.`)};
-$('nm').onchange=()=>{$('nl').textContent=$('nm').checked?'الإيميل':'اسم المستخدم (إنجليزي)';$('ne').placeholder=$('nm').checked?'name@gmail.com':'khadiga'};
 $('addStaff').onsubmit=async e=>{e.preventDefault();const id=$('ne').value.trim().toLowerCase(),name=$('nn').value.replace(/\s+/g,' ').trim(),role=$('nr').value;say('');
- if($('nm').checked){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)||isUser(id)){say('اكتب إيميل صحيح.');return}
-  if(staff.some(y=>y.email===id)){say('الإيميل ده مضاف قبل كده.');return}
-  await saveStaff({email:id,name,role,active:true},`اتضاف ${name}. خليه يفتح الصفحة ويدوس «أول دخول بالإيميل» بنفس الإيميل.`);if(staff.some(y=>y.email===id)){$('addStaff').reset();$('nm').onchange()}return}
  if(!userOk(id)){say('اسم المستخدم 3 حروف أو أكتر، إنجليزي صغير وأرقام بس، وأوله حرف. مثال: khadiga أو khadiga.k');return}
  if(staff.some(y=>y.email===keyFor(id))){say('اسم المستخدم ده موجود. زوّد حرف أو رقم.');return}
  const b=$('addStaff').querySelector('.btn');b.disabled=true;if(await issue({email:keyFor(id),username:id,name,role,active:true,v:0}))$('addStaff').reset();b.disabled=false};
@@ -405,18 +401,13 @@ $('bk').onclick=async()=>{$('bk').disabled=true;$('bks').textContent='جاري �
 // ===== الدخول =====
 const auth=getAuth(app);auth.languageCode='ar';   // رسائل البريد بالعربي
 if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
-let signup=false;
 const AUTHERR={'auth/network-request-failed':'مفيش اتصال بالإنترنت.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرّب تاني.','auth/email-already-in-use':'البريد ده له كلمة سر بالفعل. ادخل بيها، أو دوس «نسيت كلمة السر».','auth/weak-password':'كلمة السر ضعيفة. اختار واحدة أطول.','auth/operation-not-allowed':'الدخول بالبريد مش متفعّل في Firebase. بلّغ المدير.','auth/admin-restricted-operation':'إنشاء الحسابات مقفول في Firebase. بلّغ المدير.'};
-$('mode').onclick=()=>{signup=!signup;$('lt').textContent=signup?'أول دخول':'دخول الإدارة';$('lp').hidden=!signup;$('lb').textContent=signup?'اعمل كلمة السر':'دخول';$('mode').textContent=signup?'عندي كلمة سر':'أول دخول بالإيميل';$('pass').autocomplete=signup?'new-password':'current-password';$('gerr').textContent=''};
 $('login').onsubmit=async e=>{e.preventDefault();$('gerr').textContent='';const who=$('email').value.trim().toLowerCase(),pw=$('pass').value;let mail=who;
- if(signup&&!who.includes('@')){$('gerr').textContent='ده للدخول بالإيميل بس. لو عندك اسم مستخدم، دوس «عندي كلمة سر» وادخل بيه.';return}
- if(signup&&pw.length<8){$('gerr').textContent='كلمة السر لازم تكون 8 حروف أو أكتر.';return}
  $('lb').disabled=true;
  try{await setPersistence(auth,browserSessionPersistence);
   if(!who.includes('@')){if(!userOk(who))throw{code:'user'};const s=await getDoc(doc(db,'imtsLogins',who));mail=loginMail(who,s.exists()?s.data().v:1)}
-  if(signup){const u=(await createUserWithEmailAndPassword(auth,mail,pw)).user;await sendEmailVerification(u);$('paste').hidden=false;$('why').textContent='بعتنالك رابط التأكيد على بريدك. افتحه وارجع دوس «جرّب تاني».'}
-  else await signInWithEmailAndPassword(auth,mail,pw)}
- catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||(signup?'الحساب ما اتعملش. راجع البريد وجرّب تاني.':'اسم المستخدم أو كلمة السر غير صحيحة.')}
+  await signInWithEmailAndPassword(auth,mail,pw)}
+ catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||'اسم المستخدم أو كلمة السر غير صحيحة.'}
  finally{$('lb').disabled=false;$('pass').value=''}};
 $('forgot').onclick=async()=>{const mail=$('email').value.trim();if(!mail){$('gerr').textContent='اكتب اسم المستخدم أو الإيميل فوق الأول.';return}
  if(!mail.includes('@')){$('gerr').textContent='كلّم المدير الرئيسي يطلّع لك كلمة سر جديدة. بتاخد ثواني.';return}
