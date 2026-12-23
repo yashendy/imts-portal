@@ -1,6 +1,7 @@
 import {getAuth,connectAuthEmulator,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,orderBy,limit} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
+import {keyOf,known,show} from './identity.js';
 import {ROSTER_YEAR,EXAM,EXAM_ID,MAX,$,esc} from './results-shared.js';
 import {TRACK,className} from './years-logic.js';
 import {missing,twins} from './students-logic.js';
@@ -9,7 +10,7 @@ const all=(c,...q)=>getDocs(q.length?query(collection(db,c),...q):collection(db,
 onAuthStateChanged(auth,async u=>{
  $('work').hidden=true;$('gate').hidden=false;$('go').hidden=true;
  if(!u){$('why').textContent='محتاج تدخل بحسابك الأول.';$('go').hidden=false;return}
- try{const s=await getDoc(doc(db,'imtsAdmins',u.email)),d=s.exists()?s.data():{};if(!u.emailVerified||!d.active||!['owner','registrar'].includes(d.role)){$('why').textContent='الصفحة دي للمدير الرئيسي وموظف التسجيل بس.';return}
+ try{const s=await getDoc(doc(db,'imtsAdmins',keyOf(u))),d=s.exists()?s.data():{};if(d.mustChange){location.replace('profile.html');return}if(!known(u,d)||!d.active||!['owner','registrar'].includes(d.role)){$('why').textContent='الصفحة دي للمدير الرئيسي وموظف التسجيل بس.';return}
   const own=d.role==='owner';document.querySelectorAll('[data-own]').forEach(x=>x.hidden=!own);$('why').textContent='جاري حساب الأرقام…';await draw(own);$('gate').hidden=true;$('work').hidden=false}
  catch(e){console.error(e);$('why').textContent='الأرقام ما اتحمّلتش. راجع الإنترنت وحدّث الصفحة.'}
 });
@@ -39,5 +40,5 @@ async function draw(own){
  else $('res').innerHTML=`<h2>نتائج ${year}</h2><p>لسه مفيش امتحانات متجهزة للسنة دي.</p>`;
  // العمليات الجماعية زي الاستيراد بتظهر سطر واحد
  const Q=[];for(const x of lg){const p=Q.at(-1);if(p&&p.kind===x.kind&&p.title===x.title&&p.by===x.by&&x.area==='pupil'&&p.last-x.at.toMillis()<12e4){p.ids.add(x.pupilId);p.last=x.at.toMillis()}else Q.push({...x,ids:new Set([x.pupilId]),last:x.at.toMillis()})}
- $('log').innerHTML=Q.slice(0,7).map(x=>{const who=x.area!=='pupil'?'':x.ids.size>1?`، ${x.ids.size} طالب`:['track_change','correction'].includes(x.kind)?'':`، <a href="students.html#p-${esc(x.pupilId)}">${esc(names.get(x.pupilId)||'')}</a>`;return`<li><span>${esc(x.title)}${who}</span><span style="color:var(--mid)"><bdi>${esc(x.by)}</bdi>، ${x.at.toDate().toLocaleString('ar-EG-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}</span></li>`}).join('')||'<li>لسه مفيش تعديلات.</li>';
+ $('log').innerHTML=Q.slice(0,7).map(x=>{const who=x.area!=='pupil'?'':x.ids.size>1?`، ${x.ids.size} طالب`:['track_change','correction'].includes(x.kind)?'':`، <a href="students.html#p-${esc(x.pupilId)}">${esc(names.get(x.pupilId)||'')}</a>`;return`<li><span>${esc(x.title)}${who}</span><span style="color:var(--mid)"><bdi>${esc(show(x.by))}</bdi>، ${x.at.toDate().toLocaleString('ar-EG-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}</span></li>`}).join('')||'<li>لسه مفيش تعديلات.</li>';
 }

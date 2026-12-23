@@ -1,6 +1,7 @@
 import {getAuth,connectAuthEmulator,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
+import {keyOf,known,show} from './identity.js';
 import {EXAM,EXAM_ID,ROSTER_YEAR,$,esc} from './results-shared.js';
 import {classTitle,subjects,sheetId,STATE,done,wrong,list,resync,mergeRows} from './sheets-logic.js';
 const auth=getAuth(app);if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
@@ -11,8 +12,8 @@ const ref=id=>doc(db,'imtsTeacherSheets',id),stamp=()=>({updatedBy:me,updatedAt:
 onAuthStateChanged(auth,async u=>{
  $('work').hidden=true;$('gate').hidden=false;$('go').hidden=true;
  if(!u){$('why').textContent='محتاج تدخل بحسابك الأول.';$('go').hidden=false;return}
- try{const s=await getDoc(doc(db,'imtsAdmins',u.email)),d=s.exists()?s.data():{};if(!u.emailVerified||!d.active||!['owner','results'].includes(d.role)){$('why').textContent='الصفحة دي للمدير الرئيسي ومسؤول النتائج بس.';return}
-  me=u.email;uid=u.uid;own=d.role==='owner';document.querySelectorAll('[data-own]').forEach(x=>x.hidden=!own);await load();$('gate').hidden=true;$('work').hidden=false}
+ try{const s=await getDoc(doc(db,'imtsAdmins',keyOf(u))),d=s.exists()?s.data():{};if(d.mustChange){location.replace('profile.html');return}if(!known(u,d)||!d.active||!['owner','results'].includes(d.role)){$('why').textContent='الصفحة دي للمدير الرئيسي ومسؤول النتائج بس.';return}
+  me=keyOf(u);uid=u.uid;own=d.role==='owner';document.querySelectorAll('[data-own]').forEach(x=>x.hidden=!own);await load();$('gate').hidden=true;$('work').hidden=false}
  catch(e){console.error(e);$('why').textContent='الصفحة ما اتحمّلتش. راجع الإنترنت وحدّث الصفحة.'}
 });
 async function load(){

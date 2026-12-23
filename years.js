@@ -1,6 +1,7 @@
 import {getAuth,connectAuthEmulator,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,orderBy,limit,runTransaction,setDoc,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
+import {keyOf,known,show} from './identity.js';
 import {ROSTER_YEAR,$,esc} from './results-shared.js';
 import {TRACK,className,idOf,nextYear,outcome,suggest,kind,target,byName,assignSeats} from './years-logic.js';
 const auth=getAuth(app);if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
@@ -21,8 +22,8 @@ const confirmBox=(h,t)=>new Promise(ok=>{$('at').textContent=h;$('ax').textConte
 onAuthStateChanged(auth,async u=>{
  $('work').hidden=true;$('gate').hidden=false;$('go').hidden=true;
  if(!u){$('why').textContent='محتاج تدخل بحساب الإدارة الأول.';$('go').hidden=false;return}
- try{const s=await getDoc(doc(db,'imtsAdmins',u.email));if(!u.emailVerified||!s.exists()||!s.data().active||s.data().role!=='owner'){$('why').textContent='الصفحة دي للمدير الرئيسي بس.';return}
-  me=u.email;await start();$('gate').hidden=true;$('work').hidden=false}
+ try{const s=await getDoc(doc(db,'imtsAdmins',keyOf(u)));const d=s.exists()?s.data():null;if(d?.mustChange){location.replace('profile.html');return}if(!known(u,d)||!d?.active||d.role!=='owner'){$('why').textContent='الصفحة دي للمدير الرئيسي بس.';return}
+  me=keyOf(u);await start();$('gate').hidden=true;$('work').hidden=false}
  catch(e){console.error(e);$('why').textContent='الصفحة ما اتحمّلتش. راجع الإنترنت وحدّث الصفحة.'}
 });
 async function start(want){
@@ -47,7 +48,7 @@ async function openYear(){
   plan=rows.filter(r=>r.on).map(r=>{const o=outcome([res.get(`${Y}_t1_${r.seat}`),res.get(`${Y}_t2_${r.seat}`)],r.grade,r.track);return{...r,o,act:suggest(o,r.grade),newTrack:r.track,ministryOn:''}}).sort((a,b)=>a.grade-b.grade||a.track.localeCompare(b.track)||byName(a,b));
   $('rt').textContent=`ترحيل الطلاب من ${src} إلى ${cur.label}`;$('sub').textContent='';drawPlan();
  }else drawList();
- $('log').innerHTML=lg.docs.map(d=>d.data()).map(x=>`<li><span>${esc(x.title)}${x.reason?`<br><span style="color:var(--mid)">${esc(x.reason)}</span>`:''}</span><span style="color:var(--mid)"><bdi>${esc(x.by)}</bdi>، ${x.at.toDate().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</span></li>`).join('')||'<li>لسه مفيش تعديلات.</li>';
+ $('log').innerHTML=lg.docs.map(d=>d.data()).map(x=>`<li><span>${esc(x.title)}${x.reason?`<br><span style="color:var(--mid)">${esc(x.reason)}</span>`:''}</span><span style="color:var(--mid)"><bdi>${esc(show(x.by))}</bdi>، ${x.at.toDate().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</span></li>`).join('')||'<li>لسه مفيش تعديلات.</li>';
 }
 $('yr').onchange=async()=>{say('');cur=years.find(y=>y.label===$('yr').value);$('q').value=$('lq').value=$('lc').value='';shown.clear();$('view').value='ex';try{await openYear()}catch(e){fail(e,'السنة ما اتحمّلتش.')}};
 // ===== السنين والمواعيد =====

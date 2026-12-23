@@ -1,6 +1,7 @@
 import {getAuth,connectAuthEmulator,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
+import {keyOf,known,show} from './identity.js';
 import {ROSTER_YEAR,EXAM_ID,$,esc,compute} from './results-shared.js';
 import {TRACK,className,idOf,byName} from './years-logic.js';
 import {EMPTY,NOG,SEX,flat,phone,phoneOk,PHONEERR,twins,missing,hit,changes} from './students-logic.js';
@@ -18,8 +19,8 @@ $('e_cls').innerHTML='<option value="">اختار الفصل</option>'+KEYS.map(
 onAuthStateChanged(auth,async u=>{
  ready=false;$('work').hidden=true;$('gate').hidden=false;$('go').hidden=true;$('out').hidden=!u;
  if(!u){$('why').textContent='محتاج تدخل بحسابك الأول.';$('go').hidden=false;return}
- try{const s=await getDoc(R('imtsAdmins',u.email)),d=s.exists()?s.data():{};if(!u.emailVerified||!d.active||!['owner','registrar'].includes(d.role)){$('why').textContent='الصفحة دي للمدير الرئيسي وموظف التسجيل بس.';return}
-  me=u.email;own=d.role==='owner';document.querySelectorAll('[data-own]').forEach(x=>x.hidden=!own);await load();ready=true;const Q=new URLSearchParams(location.search);if(Q.get('file'))$('fs').value=Q.get('file');if(Q.get('cls'))$('fc').value=Q.get('cls');$('gate').hidden=true;$('work').hidden=false;route()}
+ try{const s=await getDoc(R('imtsAdmins',keyOf(u))),d=s.exists()?s.data():{};if(d.mustChange){location.replace('profile.html');return}if(!known(u,d)||!d.active||!['owner','registrar'].includes(d.role)){$('why').textContent='الصفحة دي للمدير الرئيسي وموظف التسجيل بس.';return}
+  me=keyOf(u);own=d.role==='owner';document.querySelectorAll('[data-own]').forEach(x=>x.hidden=!own);await load();ready=true;const Q=new URLSearchParams(location.search);if(Q.get('file'))$('fs').value=Q.get('file');if(Q.get('cls'))$('fc').value=Q.get('cls');$('gate').hidden=true;$('work').hidden=false;route()}
  catch(e){console.error(e);$('why').textContent='الصفحة ما اتحمّلتش. راجع الإنترنت وحدّث الصفحة.'}
 });
 $('out').onclick=async()=>{await signOut(auth);location.href='results-admin.html'};
@@ -52,7 +53,7 @@ async function drawFile(){
  B.innerHTML='<p>جاري التحميل…</p>';
  try{
   if(t==='log'){const L=(await getDocs(query(collection(db,'imtsLog'),where('area','==','pupil'),where('pupilId','==',r.id)))).docs.map(d=>d.data()).sort((a,b)=>b.at.toMillis()-a.at.toMillis());if(tab!==t||cur!==r)return;
-   B.innerHTML=`<h2>سجل التعديلات</h2><p>بيتسجل لوحده، ومحدش يقدر يعدّله أو يمسحه.</p><ul class="log">${L.map(x=>`<li><span><b>${esc(x.title)}</b>${x.reason?`<br>${esc(x.reason)}`:''}${(x.changes||[]).map(c=>`<br>${esc(c.f)}: ${esc(c.from)} ← ${esc(c.to)}`).join('')}</span><span style="color:var(--mid)"><bdi>${esc(x.by)}</bdi>، ${when(x.at)}</span></li>`).join('')||'<li>لسه مفيش تعديلات.</li>'}</ul>`;return}
+   B.innerHTML=`<h2>سجل التعديلات</h2><p>بيتسجل لوحده، ومحدش يقدر يعدّله أو يمسحه.</p><ul class="log">${L.map(x=>`<li><span><b>${esc(x.title)}</b>${x.reason?`<br>${esc(x.reason)}`:''}${(x.changes||[]).map(c=>`<br>${esc(c.f)}: ${esc(c.from)} ← ${esc(c.to)}`).join('')}</span><span style="color:var(--mid)"><bdi>${esc(show(x.by))}</bdi>، ${when(x.at)}</span></li>`).join('')||'<li>لسه مفيش تعديلات.</li>'}</ul>`;return}
   const en=(await getDocs(query(collection(db,'imtsPupilEnrollments'),where('pupilId','==',r.id)))).docs.map(d=>d.data()).sort((a,b)=>a.year<b.year?1:-1);if(tab!==t||cur!==r)return;
   if(t==='years'){B.innerHTML=`<h2>السجل الدراسي</h2><p>كل سنة بتفضل محفوظة زي ما هي.</p><div class="tw" style="margin-top:12px"><table style="min-width:420px"><thead><tr><th>السنة</th><th>الفصل</th><th>رقم الجلوس</th></tr></thead><tbody>${en.map(e=>`<tr><th scope="row">${e.year}</th><td>${className(e.grade,e.track)}</td><td>${e.seat||'لسه'}</td></tr>`).join('')||'<tr><td colspan="3">مفيش قيد.</td></tr>'}</tbody></table></div>`;return}
   const T=[['t1','الفصل الدراسي الأول'],['t2','الفصل الدراسي الثاني']],jobs=en.filter(e=>e.seat).flatMap(e=>T.map(([k,n])=>({e,n,ex:`${idOf(e.year)}_${k}`}))),res=await Promise.all(jobs.map(j=>getDoc(R('imtsPublicResults',`${j.ex}_${j.e.seat}`))));if(tab!==t||cur!==r)return;

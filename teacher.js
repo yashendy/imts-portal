@@ -1,6 +1,7 @@
 import {getAuth,connectAuthEmulator,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
+import {keyOf,known,show} from './identity.js';
 import {EXAM,EXAM_ID,$,esc} from './results-shared.js';
 import {classTitle,subjects,STATE,norm,valid,done,wrong,list} from './sheets-logic.js';
 import {hit} from './students-logic.js';
@@ -12,8 +13,8 @@ const subName=x=>subjects(x.classKey).find(s=>s.k===x.subject).name,free=x=>['op
 onAuthStateChanged(auth,async u=>{
  for(const i of['home','sheet','end'])$(i).hidden=true;$('gate').hidden=false;$('go').hidden=true;$('out').hidden=!u;
  if(!u){$('why').textContent='محتاج تدخل بحسابك الأول.';$('go').hidden=false;return}
- try{const s=await getDoc(doc(db,'imtsAdmins',u.email)),d=s.exists()?s.data():{};if(!u.emailVerified||!d.active){$('why').textContent='الحساب ده مش مفعل. كلم إدارة المعهد.';return}
-  me=u.email;$('who').textContent=`${d.name}، ${EXAM}`;await load();home();$('gate').hidden=true}
+ try{const s=await getDoc(doc(db,'imtsAdmins',keyOf(u))),d=s.exists()?s.data():{};if(d.mustChange){location.replace('profile.html');return}if(!known(u,d)||!d.active){$('why').textContent='الحساب ده مش مفعل. كلم إدارة المعهد.';return}
+  me=keyOf(u);$('who').textContent=`${d.name}، ${EXAM}`;await load();home();$('gate').hidden=true}
  catch(e){console.error(e);$('why').textContent='الكشوف ما اتحمّلتش. راجع الإنترنت وحدّث الصفحة.'}
 });
 const load=async()=>{all=(await getDocs(query(collection(db,'imtsTeacherSheets'),where('teacher','==',me)))).docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.examId===EXAM_ID).sort((a,b)=>a.id<b.id?-1:1)};

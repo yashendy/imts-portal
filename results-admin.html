@@ -73,9 +73,9 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <body>
 <div class="demo" id="local" hidden>تجربة على المحاكي المحلي</div>
 <header><img src="logo.png" alt=""><div><b>إدارة النتائج</b><span id="exam"></span></div><button id="out" hidden>خروج</button></header>
-<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a href="teachers.html">المعلمين</a><a id="yearsLink" href="years.html" hidden>الفصول والسنين</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a></nav>
+<nav id="nav" hidden><button type="button" data-tab="marks">الدرجات</button><button type="button" data-tab="all">كل النتائج</button><button type="button" data-tab="staff" id="staffTab">الحسابات</button><a href="profile.html">حسابي</a><a id="homeLink" href="dashboard.html" hidden>اللوحة الرئيسية</a><a href="teachers.html">المعلمين</a><a id="yearsLink" href="years.html" hidden>الفصول والسنين</a><a id="pupilsLink" href="students.html" hidden>الطلاب</a></nav>
 <main id="gate" class="gate">
-<form class="box" id="login"><h1 id="lt">دخول الإدارة</h1><p id="lp" hidden>استخدم البريد اللي المدير أضافه، واختار كلمة سر من 8 حروف أو أكتر.</p><label for="email">البريد</label><input id="email" type="email" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="mode">أول مرة أدخل</button><button type="button" id="forgot">نسيت كلمة السر</button></div></form>
+<form class="box" id="login"><h1 id="lt">دخول الإدارة</h1><p id="lp" hidden>ده للي المدير ضافه بإيميله. استخدم نفس الإيميل، واختار كلمة سر من 8 حروف أو أكتر.</p><label for="email" id="el">اسم المستخدم أو الإيميل</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" dir="ltr" required><label for="pass">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="btn" id="lb">دخول</button><div class="links"><button type="button" id="mode">أول دخول بالإيميل</button><button type="button" id="forgot">نسيت كلمة السر</button></div></form>
 <form class="box" id="reset" hidden><h1>كلمة سر جديدة</h1><p id="rwho"></p><label for="np">كلمة السر الجديدة</label><input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="8" required><label for="np2">اكتبها تاني</label><input id="np2" type="password" autocomplete="new-password" dir="ltr" required><button class="btn">احفظ كلمة السر</button></form>
 <form class="box" id="paste" hidden><p>الرسالة بتوصل خلال دقايق. افتح رابطها، ولو الصفحة قالت إن الرابط منتهي، انسخ الرابط من الرسالة والصقه هنا.</p><label for="plink">الرابط اللي وصلك</label><input id="plink" dir="ltr" autocomplete="off" required><button class="btn">كمّل</button></form>
 <div class="box" id="blocked" hidden><p id="why"></p><div class="row"><button class="btn" id="verify" hidden>ابعت رابط التأكيد</button><button class="btn quiet" id="again">جرّب تاني</button></div></div>
@@ -111,23 +111,27 @@ table.g.wide{min-width:760px}.g .nm.txt{text-align:right}.g td select.role{borde
 <section class="box" data-page="staff" hidden>
   <h1>الحسابات والصلاحيات</h1>
   <p>المدير الرئيسي يعمل كل حاجة ويدير الحسابات. مسؤول النتائج يرصد وينشر ويحجب ويصحّح الأسماء. موظف التسجيل يضيف الطلاب ويعدّل بياناتهم، وما يشوفش الدرجات. المعلم يرصد درجات مواده بس، وبتحددها من صفحة المعلمين.</p>
-  <form class="fields" id="addStaff"><label>البريد<input id="ne" type="email" dir="ltr" autocomplete="off" required></label><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label>الصلاحية<select id="nr"><option value="results">مسؤول نتائج</option><option value="registrar">موظف تسجيل</option><option value="teacher">معلم</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button></form>
-  <div class="wrap"><table class="g wide"><thead><tr><th class="nm">الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
+  <form class="fields" id="addStaff"><label>الاسم<input id="nn" maxlength="80" autocomplete="off" required></label><label><span id="nl">اسم المستخدم (إنجليزي)</span><input id="ne" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="khadiga" required></label><label>الصلاحية<select id="nr"><option value="teacher">معلم</option><option value="results">مسؤول نتائج</option><option value="registrar">موظف تسجيل</option><option value="owner">مدير رئيسي</option></select></label><button class="btn">أضف الحساب</button><label style="flex-basis:100%;display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="nm" style="width:20px;height:20px;flex:none">يدخل بإيميله بدل اسم مستخدم</label></form>
+  <div class="wrap"><table class="g wide"><thead><tr><th class="nm">الاسم</th><th>بيدخل بـ</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
   <h2 style="margin-top:28px">نسخة احتياطية</h2>
   <p>ملف فيه الطلاب وأرقام الجلوس والدرجات والنتائج والحسابات، وبيانات أولياء الأمور وسجل التعديلات، من غير كلمات السر. فيه بيانات أطفال، احفظه في مكان آمن وما تبعتوش لحد.</p>
   <div class="row"><button class="btn quiet" id="bk">نزّل نسخة احتياطية</button><span id="bks" role="status"></span></div>
 </section>
 </main>
 <dialog id="view" aria-labelledby="vt"><div class="hd"><h2 id="vt">اللي ولي الأمر هيشوفه</h2><button class="btn quiet" data-x>اقفل</button></div><div class="slip" id="dlgSlip"></div><div id="dlgCert"><div class="frame" id="frame"><div class="cert" id="cert"></div></div></div></dialog>
+<dialog id="cred" aria-labelledby="ct"><h2 id="ct"></h2><p style="margin:8px 0">كلمة السر دي مؤقتة وبتظهر <b>مرة واحدة</b>. انسخ الرسالة وابعتها لصاحب الحساب لوحده.</p><pre id="cm" style="white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;margin:0 0 12px;user-select:all"></pre><div class="row"><button type="button" class="btn" id="cc">انسخ الرسالة</button><button type="button" class="btn quiet" data-x>قفل</button><span id="cs" role="status"></span></div></dialog>
+<dialog id="np0" aria-labelledby="nt0"><h2 id="nt0"></h2><p style="margin:8px 0 14px">كلمة السر القديمة هتتقفل فورًا، وهتطلع كلمة مؤقتة جديدة. شغله ودرجاته بيفضلوا زي ما هم.</p><div class="row"><button type="button" class="btn" id="ny0">طلّع كلمة سر جديدة</button><button type="button" class="btn quiet" data-x>رجوع</button></div></dialog>
 <dialog id="ren" aria-labelledby="rt"><form id="renForm"><h2 id="rt">تصحيح اسم الطالب</h2><p id="renOld"></p><label class="one">الاسم الصحيح<input id="renNew" maxlength="120" autocomplete="off" required></label><p id="renErr" role="alert" style="color:var(--red)"></p><div class="row"><button class="btn">احفظ الاسم</button><button type="button" class="btn quiet" data-x>رجوع</button></div></form></dialog>
 <dialog id="ask" aria-labelledby="at"><h2 id="at">تأكيد النشر</h2><p id="askText"></p><div class="row"><button class="btn" id="yes">أيوه، انشر</button><button class="btn quiet" data-x>رجوع</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" integrity="sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz" crossorigin="anonymous" defer></script>
 <script type="module">
-import {getAuth,connectAuthEmulator,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,verifyPasswordResetCode,confirmPasswordReset,applyActionCode,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
+import {getAuth,connectAuthEmulator,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,verifyPasswordResetCode,confirmPasswordReset,applyActionCode,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence,inMemoryPersistence,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import {doc,getDoc,getDocs,collection,query,where,documentId,runTransaction,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js';
 import {app,db,LOCAL} from './results-firebase.js';
 import {makeBackup} from './backup.js';
+import {keyOf,known,show as showUser,isUser,userOk,keyFor,loginMail,tempPass} from './identity.js';
+import {initializeApp,deleteApp} from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js';
 import {EXAM,EXAM_ID,YEAR,ROSTER_YEAR,GRADES,NAMES,MAX,$,esc,compute,render,fitCert} from './results-shared.js';
 $('exam').textContent=EXAM+' '+YEAR;
 const store={};            // كشف كل فصل بعد تحميله: صفوف + رقم نسخة للحماية من تعديل شخصين معًا
@@ -271,7 +275,7 @@ $('renForm').onsubmit=async e=>{e.preventDefault();const{c,r}=renaming,name=Stri
  if(name===r.name){$('ren').close();return}
  if(store[c].some(x=>x!==r&&plain(x.name)===plain(name))){$('renErr').textContent='فيه طالب تاني بنفس الاسم في الفصل ده.';return}
  b.disabled=true;
- try{await runTransaction(db,async t=>{t.update(doc(db,'imtsPrivatePupils',r.id),{name});t.set(doc(collection(db,'imtsLog')),{kind:'name',area:'pupil',pupilId:r.id,target:r.id,year:ROSTER_YEAR,title:'تصحيح الاسم',reason:'',changes:[{f:'الاسم',from:r.name,to:name}],by:auth.currentUser.email,at:serverTimestamp()})});r.name=name;$('ren').close();if(c===cls)draw();say(r.pub?`اتصحّح الاسم إلى «${name}». انشر النتيجة تاني عشان يظهر لولي الأمر.`:`اتصحّح الاسم إلى «${name}».`,true)}
+ try{await runTransaction(db,async t=>{t.update(doc(db,'imtsPrivatePupils',r.id),{name});t.set(doc(collection(db,'imtsLog')),{kind:'name',area:'pupil',pupilId:r.id,target:r.id,year:ROSTER_YEAR,title:'تصحيح الاسم',reason:'',changes:[{f:'الاسم',from:r.name,to:name}],by:me.email,at:serverTimestamp()})});r.name=name;$('ren').close();if(c===cls)draw();say(r.pub?`اتصحّح الاسم إلى «${name}». انشر النتيجة تاني عشان يظهر لولي الأمر.`:`اتصحّح الاسم إلى «${name}».`,true)}
  catch(x){console.error(x);$('renErr').textContent=x.code==='permission-denied'?'الحساب مالوش صلاحية.':'الاسم ما اتحفظش. راجع الإنترنت وجرّب تاني.'}
  finally{b.disabled=false}};
 // ===== التنقل بين الصفحات =====
@@ -312,15 +316,33 @@ $('fx').onclick=async()=>{
  saveFile(await wb.xlsx.writeBuffer(),`كل النتائج ${EXAM}.xlsx`)};
 // ===== الحسابات: للمدير الرئيسي فقط، والقواعد بتأكد ده =====
 const ROLE={owner:'مدير رئيسي',results:'مسؤول نتائج',registrar:'موظف تسجيل',teacher:'معلم'};let staff=[];
-const staffRef=e=>doc(db,'imtsAdmins',e),staffDoc=x=>({email:x.email,name:x.name,role:x.role,active:x.active,updatedBy:me.email,updatedAt:serverTimestamp()});
+const staffRef=e=>doc(db,'imtsAdmins',e),staffDoc=x=>({...Object.fromEntries(['username','uid','v','mustChange','contact'].filter(k=>x[k]!==undefined).map(k=>[k,x[k]])),email:x.email,name:x.name,role:x.role,active:x.active,updatedBy:me.email,updatedAt:serverTimestamp()});
 async function loadStaff(){try{staff=(await getDocs(collection(db,'imtsAdmins'))).docs.map(d=>d.data()).sort((a,b)=>a.email<b.email?-1:1);drawStaff()}catch(e){fail(e,'الحسابات ما اتحمّلتش.')}}
-function drawStaff(){$('sb').innerHTML=staff.map((x,i)=>{const mine=x.email===me.email;return`<tr data-i="${i}"><td class="nm txt">${esc(x.name)}</td><td dir="ltr">${esc(x.email)}</td><td>${mine?ROLE[x.role]:`<select class="role" aria-label="صلاحية ${esc(x.name)}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${k===x.role?' selected':''}>${v}</option>`).join('')}</select>`}</td><td><span class="tag ${x.active?'g1':'h'}">${x.active?'شغال':'موقوف'}</span></td><td class="act">${mine?'حسابك':`<button type="button">${x.active?'إيقاف':'تشغيل'}</button>`}</td></tr>`}).join('')}
+function drawStaff(){$('sb').innerHTML=staff.map((x,i)=>{const mine=x.email===me.email;return`<tr data-i="${i}"><td class="nm txt">${esc(x.name)}</td><td dir="ltr">${esc(showUser(x.email))}</td><td>${mine?ROLE[x.role]:`<select class="role" aria-label="صلاحية ${esc(x.name)}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${k===x.role?' selected':''}>${v}</option>`).join('')}</select>`}</td><td><span class="tag ${x.active?'g1':'h'}">${x.active?'شغال':'موقوف'}</span></td><td class="act">${mine?'حسابك':`<button type="button" data-a="on">${x.active?'إيقاف':'تشغيل'}</button>${isUser(x.email)?'<button type="button" data-a="pw">كلمة سر جديدة</button>':''}`}</td></tr>`}).join('')}
 async function saveStaff(x,done){try{await setDoc(staffRef(x.email),staffDoc(x));await loadStaff();say(done,true)}catch(e){await loadStaff();fail(e,'التعديل ما اتحفظش.')}}
 $('sb').onchange=e=>{const x=staff[e.target.closest('tr').dataset.i];saveStaff({...x,role:e.target.value},`صلاحية ${x.name} بقت: ${ROLE[e.target.value]}.`)};
-$('sb').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const x=staff[e.target.closest('tr').dataset.i];saveStaff({...x,active:!x.active},x.active?`اتوقف حساب ${x.name}.`:`اتشغّل حساب ${x.name}.`)};
-$('addStaff').onsubmit=async e=>{e.preventDefault();const x={email:$('ne').value.trim().toLowerCase(),name:$('nn').value.replace(/\s+/g,' ').trim(),role:$('nr').value,active:true};
- if(staff.some(y=>y.email===x.email)){say('البريد ده مضاف قبل كده.');return}
- await saveStaff(x,`اتضاف ${x.name}. خليه يفتح الصفحة ويدوس «أول مرة أدخل» بنفس البريد.`);if(staff.some(y=>y.email===x.email))$('addStaff').reset()};
+$('sb').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const x=staff[e.target.closest('tr').dataset.i];if(e.target.dataset.a==='pw'){$('nt0').textContent=`كلمة سر جديدة لـ ${x.name}؟`;$('ny0').onclick=()=>issue(x);$('np0').showModal();return}saveStaff({...x,active:!x.active},x.active?`اتوقف حساب ${x.name}.`:`اتشغّل حساب ${x.name}.`)};
+$('nm').onchange=()=>{$('nl').textContent=$('nm').checked?'الإيميل':'اسم المستخدم (إنجليزي)';$('ne').placeholder=$('nm').checked?'name@gmail.com':'khadiga'};
+$('addStaff').onsubmit=async e=>{e.preventDefault();const id=$('ne').value.trim().toLowerCase(),name=$('nn').value.replace(/\s+/g,' ').trim(),role=$('nr').value;say('');
+ if($('nm').checked){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)||isUser(id)){say('اكتب إيميل صحيح.');return}
+  if(staff.some(y=>y.email===id)){say('الإيميل ده مضاف قبل كده.');return}
+  await saveStaff({email:id,name,role,active:true},`اتضاف ${name}. خليه يفتح الصفحة ويدوس «أول دخول بالإيميل» بنفس الإيميل.`);if(staff.some(y=>y.email===id)){$('addStaff').reset();$('nm').onchange()}return}
+ if(!userOk(id)){say('اسم المستخدم 3 حروف أو أكتر، إنجليزي صغير وأرقام بس، وأوله حرف. مثال: khadiga أو khadiga.k');return}
+ if(staff.some(y=>y.email===keyFor(id))){say('اسم المستخدم ده موجود. زوّد حرف أو رقم.');return}
+ const b=$('addStaff').querySelector('.btn');b.disabled=true;if(await issue({email:keyFor(id),username:id,name,role,active:true,v:0}))$('addStaff').reset();b.disabled=false};
+// حساب جديد أو كلمة سر جديدة: بنعمل حساب دخول في اتصال منفصل عشان المدير يفضل داخل بحسابه
+async function issue(x){
+ const pw=tempPass(),side=initializeApp(app.options,'maker'+Date.now()),a=getAuth(side);if(LOCAL)connectAuthEmulator(a,'http://127.0.0.1:9099',{disableWarnings:true});$('ny0').disabled=true;
+ try{
+  await setPersistence(a,inMemoryPersistence);let v=x.v+1,u=null;for(;!u;v++){try{u=(await createUserWithEmailAndPassword(a,loginMail(x.username,v),pw)).user;break}catch(e){if(e.code!=='auth/email-already-in-use'||v>x.v+30)throw e}}
+  await runTransaction(db,async t=>{const s=await t.get(staffRef(x.email));if((s.exists()?s.data().v:0)!==x.v)throw Error('STALE');t.set(staffRef(x.email),staffDoc({...(s.exists()?s.data():x),uid:u.uid,v,mustChange:true}));t.set(doc(db,'imtsLogins',x.username),{v})});
+  await loadStaff();$('np0').close();$('ct').textContent=x.v?`كلمة سر جديدة لـ ${x.name}`:`اتعمل حساب ${x.name}`;
+  $('cm').textContent=`السلام عليكم ${x.name}،\nده حسابك على منصة المعهد:\n${location.origin+location.pathname}\nاسم المستخدم: ${x.username}\nكلمة السر المؤقتة: ${pw}\nأول ما تدخل هتختار كلمة سر خاصة بيك. ما تبعتهاش لحد.`;$('cs').textContent='';$('cred').showModal();return true
+ }catch(e){$('np0').close();fail(e,x.v?'كلمة السر ما اتغيرتش.':'الحساب ما اتعملش.');return false}
+ finally{$('ny0').disabled=false;deleteApp(side).catch(()=>{})}
+}
+$('cc').onclick=async()=>{try{await navigator.clipboard.writeText($('cm').textContent);$('cs').textContent='اتنسخت'}catch{$('cs').textContent='حدد النص وانسخه بإيدك'}};
+$('cred').onclose=()=>{$('cm').textContent=''};
 // ===== Excel =====
 function saveFile(buf,name){const u=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 const norm=v=>{const p=plain(v);return['غ','غائب','غايب'].includes(p)?'غ':['معفي','معفاه'].includes(p)?'معفى':clean(v)};
@@ -385,16 +407,19 @@ const auth=getAuth(app);auth.languageCode='ar';   // رسائل البريد ب�
 if(LOCAL){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});$('local').hidden=false}
 let signup=false;
 const AUTHERR={'auth/network-request-failed':'مفيش اتصال بالإنترنت.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرّب تاني.','auth/email-already-in-use':'البريد ده له كلمة سر بالفعل. ادخل بيها، أو دوس «نسيت كلمة السر».','auth/weak-password':'كلمة السر ضعيفة. اختار واحدة أطول.','auth/operation-not-allowed':'الدخول بالبريد مش متفعّل في Firebase. بلّغ المدير.','auth/admin-restricted-operation':'إنشاء الحسابات مقفول في Firebase. بلّغ المدير.'};
-$('mode').onclick=()=>{signup=!signup;$('lt').textContent=signup?'أول دخول':'دخول الإدارة';$('lp').hidden=!signup;$('lb').textContent=signup?'اعمل كلمة السر':'دخول';$('mode').textContent=signup?'عندي كلمة سر':'أول مرة أدخل';$('pass').autocomplete=signup?'new-password':'current-password';$('gerr').textContent=''};
-$('login').onsubmit=async e=>{e.preventDefault();$('gerr').textContent='';const mail=$('email').value.trim().toLowerCase(),pw=$('pass').value;
+$('mode').onclick=()=>{signup=!signup;$('lt').textContent=signup?'أول دخول':'دخول الإدارة';$('lp').hidden=!signup;$('lb').textContent=signup?'اعمل كلمة السر':'دخول';$('mode').textContent=signup?'عندي كلمة سر':'أول دخول بالإيميل';$('pass').autocomplete=signup?'new-password':'current-password';$('gerr').textContent=''};
+$('login').onsubmit=async e=>{e.preventDefault();$('gerr').textContent='';const who=$('email').value.trim().toLowerCase(),pw=$('pass').value;let mail=who;
+ if(signup&&!who.includes('@')){$('gerr').textContent='ده للدخول بالإيميل بس. لو عندك اسم مستخدم، دوس «عندي كلمة سر» وادخل بيه.';return}
  if(signup&&pw.length<8){$('gerr').textContent='كلمة السر لازم تكون 8 حروف أو أكتر.';return}
  $('lb').disabled=true;
  try{await setPersistence(auth,browserSessionPersistence);
+  if(!who.includes('@')){if(!userOk(who))throw{code:'user'};const s=await getDoc(doc(db,'imtsLogins',who));mail=loginMail(who,s.exists()?s.data().v:1)}
   if(signup){const u=(await createUserWithEmailAndPassword(auth,mail,pw)).user;await sendEmailVerification(u);$('paste').hidden=false;$('why').textContent='بعتنالك رابط التأكيد على بريدك. افتحه وارجع دوس «جرّب تاني».'}
   else await signInWithEmailAndPassword(auth,mail,pw)}
- catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||(signup?'الحساب ما اتعملش. راجع البريد وجرّب تاني.':'البريد أو كلمة السر غير صحيحة.')}
+ catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||(signup?'الحساب ما اتعملش. راجع البريد وجرّب تاني.':'اسم المستخدم أو كلمة السر غير صحيحة.')}
  finally{$('lb').disabled=false;$('pass').value=''}};
-$('forgot').onclick=async()=>{const mail=$('email').value.trim();if(!mail){$('gerr').textContent='اكتب بريدك فوق الأول.';return}
+$('forgot').onclick=async()=>{const mail=$('email').value.trim();if(!mail){$('gerr').textContent='اكتب اسم المستخدم أو الإيميل فوق الأول.';return}
+ if(!mail.includes('@')){$('gerr').textContent='كلّم المدير الرئيسي يطلّع لك كلمة سر جديدة. بتاخد ثواني.';return}
  try{await sendPasswordResetEmail(auth,mail);$('gerr').textContent='لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.';$('paste').hidden=false}catch(x){console.error(x.code);$('gerr').textContent=AUTHERR[x.code]||'لو البريد ده له حساب، هيوصله رابط لتغيير كلمة السر.'}};
 $('out').onclick=async()=>{if(dirty.size){try{await write([...dirty][0],[],[])}catch(e){fail(e,'التعديل الأخير ما اتحفظش، فما خرجناش.');return}}await signOut(auth);location.reload()};
 $('again').onclick=async()=>{await auth.currentUser?.reload();await auth.currentUser?.getIdToken(true);enter(auth.currentUser)};
@@ -421,9 +446,10 @@ async function enter(u){
  if(action)return;
  me=null;$('nav').hidden=true;$('work').hidden=true;$('gate').hidden=false;$('login').hidden=!!u;$('blocked').hidden=!u;$('out').hidden=!u;$('verify').hidden=true;$('gerr').textContent='';if(!u)return;
  $('why').textContent='جاري التأكد من الصلاحية…';
- if(!u.emailVerified){$('why').textContent='لازم تأكد بريدك الأول.';$('verify').hidden=false;return}
- try{const s=await getDoc(staffRef(u.email));if(!s.exists()||!s.data().active){$('why').textContent=s.exists()?'الحساب ده موقوف. كلّم المدير الرئيسي.':'البريد ده مش من حسابات الإدارة. كلّم المدير الرئيسي يضيفه.';return}me=s.data()}
+ if(!isUser(u.email)&&!u.emailVerified){$('why').textContent='لازم تأكد بريدك الأول.';$('verify').hidden=false;return}
+ try{const s=await getDoc(staffRef(keyOf(u)));if(!s.exists()||!s.data().active||!known(u,s.data())){$('why').textContent=s.exists()?'الحساب ده موقوف. كلّم المدير الرئيسي.':'البريد ده مش من حسابات الإدارة. كلّم المدير الرئيسي يضيفه.';return}me=s.data()}
  catch(e){console.error(e);$('why').textContent='ما قدرناش نتأكد من صلاحية الحساب.';return}
+ if(me.mustChange){location.replace('profile.html');return}
  if(me.role==='registrar'||me.role==='teacher'){location.replace(me.role==='teacher'?'teacher.html':'students.html');return}
  $('paste').hidden=true;$('gate').hidden=true;$('work').hidden=false;$('nav').hidden=false;$('staffTab').hidden=$('homeLink').hidden=$('yearsLink').hidden=$('pupilsLink').hidden=me.role!=='owner';show('marks');
 }
